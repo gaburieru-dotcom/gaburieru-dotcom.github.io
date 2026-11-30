@@ -12,6 +12,8 @@
 
   <link rel="icon" type="image/png" href="anki_musou_icon.png">
   <link rel="apple-touch-icon" href="anki_musou_icon.png">
+  <meta name="apple-itunes-app" content="app-id=6670315761">
+  <script defer src="assets/js/home.js"></script>
 
   <!-- OGP Meta Tags -->
   <meta property="og:title" content="自分で作る単語帳〜暗記無双〜 | 耳から覚える自動再生・PC連携・習慣化単語帳">
@@ -1486,6 +1488,14 @@
           </div>
           <p class="hero-reassurance">iPhone対応（iOS 17以降）・無料ダウンロード・面倒なアカウント登録不要ですぐ使えます</p>
 
+          <div class="kp-desktop-only" style="display:inline-flex;align-items:center;gap:14px;margin-top:16px;padding:12px 16px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow-sm);">
+            <img src="assets/images/qr/id6670315761.svg" alt="暗記無双 App Store QRコード" width="76" height="76" style="border-radius:8px;border:1px solid #e2e8f0;background:#fff;">
+            <div style="font-size:0.84rem;line-height:1.55;color:var(--text-secondary);">
+              <strong style="display:block;color:var(--text-primary);font-size:0.9rem;">PCで見ている方はこちら</strong>
+              iPhoneのカメラで読み取ると<br>App Storeからすぐ無料DLできます
+            </div>
+          </div>
+
           <div class="app-meta-tags">
             <span class="app-meta-item">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -2223,21 +2233,7 @@
         });
       }
 
-      // === GA4 Conversion Tracking ===
-      document.addEventListener('click', (event) => {
-        const link = event.target.closest('a');
-        if (!link || typeof window.gtag !== 'function') return;
-        const destination = new URL(link.href, location.href);
-        const placement = link.getAttribute('data-cta-placement') || link.closest('section')?.id || 'page';
-        if (destination.hostname === 'apps.apple.com') {
-          window.gtag('event', 'app_store_click', {
-            app_id: destination.pathname.match(/id\d+/)?.[0] || '',
-            placement
-          });
-        } else if (destination.hostname === 'chromewebstore.google.com') {
-          window.gtag('event', 'chrome_store_click', { placement });
-        }
-      });
+      // GA4 conversion tracking is handled centrally by assets/js/home.js
 
       // === Guide Tabs Logic ===
       const guideTabBtns = document.querySelectorAll('.guide-tab-btn');
