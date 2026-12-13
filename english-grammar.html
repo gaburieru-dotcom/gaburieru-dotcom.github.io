@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="暗記無双の英文法Wiki。英文読解で出会う文法・構文・用語を、例文と相互リンクで理解するためのリファレンスです。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sbmgtech.com/english-grammar.html">
+  <title>英文法Wiki | 暗記無双</title>
+  <link rel="icon" type="image/png" href="anki_musou_icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .grammar-shell { max-width: 1120px; margin: 0 auto; padding: 112px 24px 72px; }
+    .grammar-hero { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; padding: 38px; border: 1px solid var(--card-border); background: var(--card-bg); box-shadow: var(--shadow-md); }
+    .eyebrow { color: var(--accent-color); font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
+    .grammar-hero h1 { margin: 8px 0 12px; font-size: clamp(2.2rem, 5vw, 4rem); }
+    .grammar-hero p { max-width: 680px; margin: 0; }
+    .anki-musou-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; padding: 8px 16px 8px 9px; border-radius: 6px; background: var(--primary-color); color: #fff; font-weight: 800; }
+    .anki-musou-link:hover { color: #fff; filter: brightness(.94); }
+    .anki-musou-link img { width: 30px; height: 30px; border-radius: 7px; }
+    .search { width: min(320px, 100%); padding: 13px 15px; border: 1px solid var(--input-border); background: var(--input-bg); border-radius: 6px; }
+    .grammar-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; margin-top: 28px; }
+    .wiki-nav, .wiki-article { border: 1px solid var(--card-border); background: var(--card-bg); }
+    .wiki-nav { align-self: start; position: sticky; top: 96px; padding: 18px; }
+    .wiki-nav h2 { font-size: 1rem; margin: 0 0 10px; }
+    .topic-list { list-style: none; display: grid; gap: 2px; max-height: 67vh; overflow: auto; }
+    .topic-list a { display: block; padding: 8px 9px; color: var(--text-secondary); font-size: .9rem; border-left: 2px solid transparent; }
+    .topic-list a:hover, .topic-list a.active { color: var(--primary-color); background: rgba(var(--primary-rgb), .08); border-left-color: var(--accent-color); }
+    .wiki-article { padding: clamp(24px, 5vw, 48px); min-height: 600px; }
+    .breadcrumb { color: var(--text-muted); font-size: .85rem; margin-bottom: 20px; }
+    .wiki-article h1 { font-size: clamp(2rem, 4vw, 3.3rem); margin: 0 0 10px; }
+    .lead { font-size: 1.12rem; line-height: 1.9; margin: 0 0 28px; }
+    .article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+    .note { padding: 18px; border-left: 3px solid var(--accent-color); background: rgba(var(--accent-rgb), .07); }
+    .formula { margin: 20px 0; padding: 16px 18px; background: var(--bg-color); border: 1px solid var(--card-border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1rem; overflow-x: auto; }
+    .wiki-article h2 { margin: 44px 0 14px; font-size: 1.55rem; }
+    .wiki-article h3 { margin: 24px 0 8px; font-size: 1.14rem; }
+    .example { margin: 12px 0; padding: 16px 18px; border: 1px solid var(--card-border); background: var(--bg-color); }
+    .example strong { display: block; font-size: 1.05rem; margin-bottom: 3px; }
+    .example span { color: var(--text-secondary); }
+    .example small { display: block; margin-top: 8px; color: var(--text-muted); line-height: 1.65; }
+    .mistake { margin: 18px 0; padding: 18px; background: rgba(var(--primary-rgb), .07); border: 1px solid rgba(var(--primary-rgb), .18); }
+    .mistake strong { color: var(--primary-color); }
+    .wiki-link { color: var(--primary-color); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(var(--primary-rgb), .45); text-underline-offset: 3px; }
+    .related { display: flex; flex-wrap: wrap; gap: 8px; }
+    .related a { padding: 7px 11px; color: var(--primary-color); background: rgba(var(--primary-rgb), .09); font-size: .88rem; font-weight: 700; border-radius: 999px; }
+    .empty { padding: 20px; color: var(--text-secondary); }
+    .scramble-card { margin-top: 48px; padding: clamp(20px, 4vw, 30px); border: 1px solid var(--card-border); background: linear-gradient(135deg, rgba(var(--primary-rgb), .10), var(--card-bg) 48%); }
+    .scramble-card h2 { margin-top: 0; }
+    .quiz-meta { color: var(--primary-color); font-size: .82rem; font-weight: 800; letter-spacing: .04em; }
+    .quiz-translation { font-size: 1.08rem; font-weight: 700; color: var(--text-primary); margin: 10px 0 18px; }
+    .quiz-slots, .quiz-pool { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; padding: 12px; border: 1px dashed var(--card-border); background: var(--bg-color); }
+    .quiz-slots { margin-bottom: 10px; }
+    .quiz-slot { min-width: 58px; padding: 9px 12px; border: 1px dashed var(--text-muted); color: var(--text-muted); text-align: center; font-weight: 700; }
+    .quiz-slot.filled { border-style: solid; border-color: #2f855a; background: #2f855a; color: #fff; }
+    .quiz-pool { border-style: solid; background: var(--card-bg); }
+    .quiz-token, .quiz-action { padding: 9px 13px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary); font-weight: 700; cursor: pointer; border-radius: 5px; }
+    .quiz-token:hover { border-color: var(--primary-color); color: var(--primary-color); }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .quiz-action.primary { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+    .quiz-feedback { min-height: 28px; margin: 12px 0 0; font-weight: 700; }
+    .quiz-feedback.error { color: #b42318; } .quiz-feedback.success { color: #18794e; }
+    @media (max-width: 760px) { .grammar-shell { padding: 86px 16px 48px; } .grammar-hero { display:block; padding: 26px; } .search { margin-top: 20px; } .grammar-layout { grid-template-columns: 1fr; } .wiki-nav { position: static; } .topic-list { max-height: 200px; } .article-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><div class="container header-container"><a class="wordmark" href="index.html">kpworks<span class="brand-dot">.</span></a><div class="header-actions"><a class="btn-header-back" href="anki-musou.html">暗記無双</a><button id="theme-toggle" class="theme-toggle" aria-label="表示テーマを切り替える">◐</button></div></div></header>
+  <main class="grammar-shell">
+    <section class="grammar-hero"><div><div class="eyebrow">ANKI MUSOU / ENGLISH GRAMMAR WIKI</div><h1>英文法を、<br>つながりで理解する。</h1><p>「用語を覚える」だけではなく、文の中でどう働くかをたどる英文法リファレンスです。青いリンクから、関連する構文・用語へ進めます。</p><a class="anki-musou-link" href="anki-musou.html"><img src="anki_musou_icon.png" alt="" aria-hidden="true">暗記無双を見てみる →</a></div><input id="search" class="search" type="search" placeholder="例：現在完了、関係詞、補語" aria-label="英文法Wikiを検索"></section>
+    <div class="grammar-layout"><nav class="wiki-nav" aria-label="英文法項目"><h2>文法項目</h2><ul id="topic-list" class="topic-list"></ul></nav><article id="article" class="wiki-article" aria-live="polite"></article></div>
+  </main>
+  <script src="assets/js/home.js"></script>
+  <script>
+  const topics = {
+    'parts-of-speech-nouns': {title:'名詞・冠詞', category:'品詞', lead:'名詞は人・物・事柄の名前です。英語では、数えられるかどうかと、冠詞を付けるかを同時に判断します。', pattern:'a / the / some + noun', point:'単数の可算名詞は、原則として a・an・the などの決定詞を必要とします。', example:['She bought a book.','彼女は本を1冊買った。'], related:['parts-of-speech-adjectives','prepositions']},
+    'parts-of-speech-adjectives': {title:'形容詞', category:'品詞', lead:'形容詞は名詞の性質を説明し、be動詞などの補語にもなります。名詞を修飾する位置と、補語になる位置を見分けます。', pattern:'a useful tool / The tool is useful.', point:'名詞の前では名詞を説明し、be動詞の後では主語の状態を説明します。副詞との取り違えに注意します。', example:['Customer satisfaction is crucial.','顧客満足は極めて重要だ。'], related:['parts-of-speech-adverbs','verb-patterns-complement']},
+    'parts-of-speech-adverbs': {title:'副詞', category:'品詞', lead:'副詞は動詞・形容詞・別の副詞・文全体を修飾します。「どのように」「どの程度」「いつ」を補う語です。', pattern:'work carefully / very useful / Fortunately, ...', point:'動詞を修飾するなら副詞が必要です。形容詞の -ly 形だけでなく、fast や hard のように形容詞と同形の副詞もあります。', example:['The team responded quickly.','チームは素早く対応した。'], related:['parts-of-speech-adjectives','conjunctions']},
+    'verb-patterns-gerund-infinitive': {title:'動名詞・不定詞', category:'動詞の形', lead:'動詞の後には -ing を取るもの、不定詞 to do を取るもの、両方を取れて意味が変わるものがあります。', pattern:'avoid doing / decide to do / remember doing or to do', point:'動詞ごとの型を覚えるだけでなく、「行為を出来事として扱うか」「これから行うことを指すか」を意識すると定着します。', example:['We decided to postpone the meeting.','私たちは会議を延期することに決めた。'], related:['verb-patterns-transitive-intransitive','tenses-progressive']},
+    'verb-patterns-transitive-intransitive': {title:'他動詞・自動詞', category:'動詞の形', lead:'他動詞は目的語を直接取れます。自動詞は目的語を直接取れず、必要なら前置詞を使います。', pattern:'discuss the issue / talk about the issue', point:'日本語訳が似ていても型が異なります。discuss about のように前置詞を重ねないことが重要です。', example:['We discussed the proposal.','私たちは提案について議論した。'], related:['prepositions','verb-patterns-complement']},
+    'verb-patterns-complement': {title:'補語・文型', category:'文の骨格', lead:'補語は主語や目的語の説明を補う要素です。SVC と SVOC を押さえると、形容詞・名詞・不定詞の置き場所が見えます。', pattern:'S + be + C / S + V + O + C', point:'make O C や keep O C では、C が O の状態や変化を表します。', example:['The news made her happy.','その知らせは彼女を幸せにした。'], related:['parts-of-speech-adjectives','passive-voice']},
+    'tenses-present-simple': {title:'現在形', category:'時制', lead:'現在形は「今この瞬間」だけではありません。習慣・一般的事実・予定表・状態を表します。', pattern:'I study every day. / The train leaves at six.', point:'進行形にしにくい状態動詞 know・believe・belong などは、現在形で状態を表します。', example:['The company operates globally.','その会社は世界的に事業を展開している。'], related:['tenses-progressive','tenses-present-perfect']},
+    'tenses-present-perfect': {title:'現在完了', category:'時制', lead:'現在完了は have + 過去分詞で、過去の出来事を現在につなげます。継続・経験・完了・結果を文脈で読み分けます。', pattern:'have / has + past participle', point:'明確な過去の時点を表す yesterday や in 2020 とは通常一緒に使いません。現在との関係が中心です。', example:['She has worked here for ten years.','彼女は10年間ここで働いている。'], related:['tenses-past-simple','tenses-past-perfect','participles']},
+    'tenses-past-simple': {title:'過去形', category:'時制', lead:'過去形は、過去のある時点で完結した出来事を表します。現在完了との違いは「現在とのつながり」を強調するかどうかです。', pattern:'verb-ed / irregular past form', point:'last week、ago、in 2024 など過去を特定する語があれば、まず過去形を検討します。', example:['The store opened last month.','その店は先月開店した。'], related:['tenses-present-perfect','tenses-past-perfect']},
+    'tenses-past-perfect': {title:'過去完了', category:'時制', lead:'過去完了は、過去の基準時よりさらに前の出来事を示します。過去の出来事が二つあるときの時間関係を整理します。', pattern:'had + past participle', point:'before や by the time と組み合わせ、どちらが先に起きたかを明確にします。', example:['The train had left before we arrived.','私たちが着く前に電車は出発していた。'], related:['tenses-past-simple','tenses-present-perfect']},
+    'tenses-progressive': {title:'進行形', category:'時制', lead:'進行形は be + -ing で、進行中の動作だけでなく、一時的な状況や変化の途中も表します。', pattern:'be + verb-ing', point:'状態動詞は通常進行形にしませんが、意図的な一時性や意味の変化で使われる場合があります。', example:['Sales are increasing this quarter.','今四半期、売上は伸びている。'], related:['tenses-present-simple','verb-patterns-gerund-infinitive']},
+    'modals': {title:'助動詞', category:'動詞の形', lead:'can、may、must、should などの助動詞は、可能・義務・推量・助言といった話し手の判断を加えます。', pattern:'modal + base verb', point:'助動詞の後は必ず動詞の原形です。must not は「してはいけない」であり、don’t have to の「する必要がない」と区別します。', example:['You should submit the form today.','今日その書類を提出したほうがよい。'], related:['passive-voice','conditionals']},
+    'passive-voice': {title:'受動態', category:'文の骨格', lead:'受動態は be + 過去分詞で、「誰がしたか」より「何がどうされたか」に焦点を置きます。', pattern:'be + past participle (+ by ...)', point:'動作の受動態と、状態を表す過去分詞を区別します。by 以下は重要でないとき省略されます。', example:['The report was completed yesterday.','報告書は昨日完成した。'], related:['participles','modals']},
+    'relative-clauses': {title:'関係詞', category:'節・修飾', lead:'関係詞は、名詞を後ろから説明する節を作ります。先行詞と節の中で欠けている要素を見つけるのが基本です。', pattern:'the person who ... / the book that ...', point:'関係代名詞の直後の節に主語や目的語が足りないかを確認します。完全な文なら関係副詞や接続詞を疑います。', example:['This is the book that I recommended.','これは私が薦めた本です。'], related:['conjunctions','participial-clauses']},
+    'conditionals': {title:'仮定法・条件文', category:'節・修飾', lead:'条件文は、実現可能な条件と、現実とは距離のある仮定を区別します。時制の形が「現実からの距離」を表します。', pattern:'If + past, would + base verb', point:'仮定法過去の past は、必ずしも過去の意味ではありません。現在の事実に反する仮定を表せます。', example:['If I had more time, I would travel more.','もっと時間があれば、もっと旅行するのに。'], related:['modals','subjunctive']},
+    'participles': {title:'分詞', category:'動詞の形', lead:'現在分詞と過去分詞は、動詞由来の形容詞として名詞を説明します。能動か受動かを見極めます。', pattern:'a growing market / a broken window', point:'-ing は「〜している」、過去分詞は「〜される・〜された」という関係を表すことが基本です。', example:['We need a qualified candidate.','私たちは資格のある候補者を必要としている。'], related:['passive-voice','participial-clauses']},
+    'participial-clauses': {title:'分詞構文', category:'節・修飾', lead:'分詞構文は、接続詞を伴う節を短くし、主節に情報を付け足す表現です。意味上の主語を確認します。', pattern:'Seeing the sign, I stopped. / Built in 1900, ...', point:'分詞構文の主語は原則として主節の主語と同じです。異なる場合は独立分詞構文など別の形を使います。', example:['Based on the data, we revised the plan.','そのデータに基づき、私たちは計画を修正した。'], related:['participles','conjunctions']},
+    'conjunctions': {title:'接続詞', category:'節・修飾', lead:'接続詞は語句ではなく「節」と節をつなぎます。後ろに主語＋動詞が続くかを確認すると前置詞と区別できます。', pattern:'because S + V / although S + V', point:'because of の後ろは名詞、because の後ろは節です。接続詞の意味と文の構造をセットで覚えます。', example:['Although it was late, we continued.','遅かったが、私たちは続けた。'], related:['prepositions','relative-clauses']},
+    'prepositions': {title:'前置詞', category:'節・修飾', lead:'前置詞は名詞と結び、時間・場所・関係を表します。直後には名詞相当語句が来ます。', pattern:'in / on / at / for / with + noun', point:'前置詞の後に動詞を置くなら、原則として動名詞にします。to は前置詞の場合と不定詞の場合があります。', example:['She is responsible for the project.','彼女はそのプロジェクトを担当している。'], related:['conjunctions','verb-patterns-transitive-intransitive']},
+    'comparisons': {title:'比較', category:'修飾', lead:'比較は、二つ以上の対象を比べる表現です。比較級・最上級だけでなく as ... as、the 比較級, the 比較級も含みます。', pattern:'more efficient than / as soon as / the more ..., the more ...', point:'比較対象の形をそろえ、than 以下で何と何を比べているかを確認します。', example:['This method is more efficient than the old one.','この方法は古い方法より効率的だ。'], related:['parts-of-speech-adjectives','parts-of-speech-adverbs']},
+    'questions-and-negatives': {title:'疑問文・否定文', category:'文の骨格', lead:'疑問文と否定文では、助動詞・be動詞・do のどれが文の操作を担うかを見ます。', pattern:'Do you ...? / Is she ...? / Why did ...?', point:'一般動詞の疑問文・否定文では do を使い、後ろの動詞を原形に戻します。', example:['Why did the client cancel the order?','なぜ顧客は注文を取り消したのですか。'], related:['modals','tenses-past-simple']},
+    'reported-speech': {title:'間接話法', category:'節・修飾', lead:'間接話法は、発言内容を文の一部として伝える表現です。時制・代名詞・時を表す語が文脈に応じて変化します。', pattern:'She said that ... / He asked whether ...', point:'say と tell の目的語の取り方、ask の後ろの語順に注意します。', example:['She said that she was busy.','彼女は忙しいと言った。'], related:['conjunctions','tenses-past-perfect']},
+    'subjunctive': {title:'仮定法現在・要求表現', category:'節・修飾', lead:'要求・提案・重要性を表す語の後では、that節の動詞に原形を使うことがあります。', pattern:'suggest that S + base verb', point:'The committee suggested that he be present. の be は原形です。should を伴う形もあります。', example:['It is essential that every member be informed.','全員に知らせることが不可欠だ。'], related:['conditionals','modals']},
+    'emphasis-and-inversion': {title:'強調・倒置', category:'文の骨格', lead:'語順を変えて強調する表現です。否定語句が文頭に出る倒置や、It is ... that の強調構文を扱います。', pattern:'Never have I ... / It was A that ...', point:'文頭の否定表現に続く疑問文型の語順を見落とさないようにします。', example:['Never have I seen such a view.','私はこのような景色を見たことがない。'], related:['questions-and-negatives','tenses-present-perfect']}
+  };
+  const detail = {
+    'tenses-past-simple': { meaning:'過去形が答えるのは「いつ起きたか」です。話し手が出来事を過去の一点として切り出しており、その出来事が今に続いているかは問題にしていません。<br><br>たとえば <em>I lost my key yesterday.</em> は「昨日なくした」という完結した報告です。鍵が今も見つかっていないかどうかは、この形だけでは分かりません。現在とのつながりを伝えたいときは [[tenses-present-perfect|現在完了]] を使います。', contrast:'<strong>過去形:</strong> I lost my key yesterday.（昨日という過去の時点）<br><strong>現在完了:</strong> I have lost my key.（今、鍵がないという結果が重要）', mistake:'<strong>× I have lost my key yesterday.</strong><br>yesterday、last week、three days ago、in 2024 のように完結した過去の時点があるときは、通常 [[tenses-past-simple|過去形]] を使います。', examples:[['We signed the contract on Monday.','署名した時点が月曜と明確なので過去形。'],['Did you see the email I sent?','did の後は動詞の原形 see。過去形 saw にしない。']]},
+    'tenses-present-perfect': { meaning:'[[tenses-present-perfect|現在完了]]は「過去に起きたこと」を、現在の状況に関係づけて述べます。日本語では同じ「〜した」でも、文脈により継続・経験・完了・結果の4つに読み分けます。<br><br><strong>継続</strong>は for / since と共に期間を示し、<strong>経験</strong>は ever / never / before と共に「これまで」を示します。<strong>完了・結果</strong>では already / yet / just が目印になります。', contrast:'<strong>have lived here for ten years</strong> は今も住んでいる継続。<br><strong>lived here for ten years</strong> は、文脈次第で既に住んでいない期間にも使えます。', mistake:'<strong>× I have seen her last week.</strong><br>last week のような完結した過去の時点とは併用しません。過去の一点を言うなら [[tenses-past-simple|過去形]]、過去より前を示すなら [[tenses-past-perfect|過去完了]] を選びます。', examples:[['I have already sent the invoice.','請求書は「今は送付済み」という結果を表す。'],['Have you ever visited Kyoto?','ever は「これまでに」。経験を尋ねる典型。']]},
+    'tenses-past-perfect': { meaning:'[[tenses-past-perfect|過去完了]]は、過去の基準時よりも前に完了していた出来事を表します。過去の出来事が二つ並ぶとき、先に起きたほうを had + 過去分詞 にします。<br><br>ただし、時間の前後が before / after で十分明白なら、必ずしも過去完了にする必要はありません。時間関係を強調・整理したいときに使います。', contrast:'When we arrived, the meeting <strong>had started</strong>. は「到着より前に開始済み」。<br>When we arrived, the meeting <strong>started</strong>. は「到着と同時に始まった」意味になり得ます。', mistake:'<strong>× After he had arrived, he had called me.</strong><br>二つとも過去完了にすると前後が分かりにくくなります。通常、先の出来事だけを過去完了にします。', examples:[['She had left before I called.','電話した時点より前に出発していた。'],['By the time the guests arrived, we had prepared everything.','到着時点までに準備が済んでいた。']]},
+    'verb-patterns-gerund-infinitive': { meaning:'[[verb-patterns-gerund-infinitive|動名詞・不定詞]]は、動詞の後に続く「次の動詞の形」を決める規則です。avoid、enjoy、finish は -ing を取り、decide、hope、plan は to不定詞を取ります。<br><br>remember / stop / try のように、-ing と to不定詞の両方を取れて意味が変わる動詞は、丸暗記よりも「実際にしたこと」か「これからすること」かで捉えます。', contrast:'remember <strong>doing</strong> は「したことを覚えている」。remember <strong>to do</strong> は「するのを忘れない」。', mistake:'<strong>× We decided going by train.</strong><br>decide の後は to do。動詞ごとの型は、[[verb-patterns-transitive-intransitive|他動詞・自動詞]]と同じく「語の意味」ではなく「文型」で覚えます。', examples:[['She avoided talking about the problem.','avoid の後は動名詞。'],['We plan to launch the service in May.','plan の後は to不定詞。']]},
+    'passive-voice': { meaning:'[[passive-voice|受動態]]は、動作を受ける側を主語にして、情報の焦点を移します。誰が行ったかよりも、何が処理されたか・どんな状態かを伝えたいときに使います。<br><br>形は be + [[participles|過去分詞]]。時制は be動詞側に出ます。was approved は過去、has been approved は現在完了、will be approved は未来です。', contrast:'The team completed the report. は「チーム」が主役。<br>The report was completed. は「報告書」の完了状態が主役です。', mistake:'<strong>× The report was completed by yesterday.</strong><br>by yesterday は「昨日までに」なので、通常は had been completed または was completed yesterday を文脈で選びます。', examples:[['The application will be reviewed within five days.','will be + 過去分詞で未来の受動態。'],['All seats have been reserved.','現在完了の受動態。今は予約済みという状態。']]},
+    'relative-clauses': { meaning:'[[relative-clauses|関係詞]]は、前の名詞（先行詞）に説明を追加する節です。まず先行詞を見つけ、次に関係詞の後ろの節で主語・目的語・場所・時のどれが欠けているかを確認します。<br><br>who は人、which は物・事、that は人にも物にも使えます。関係副詞 where / when は後ろに完全文を取ります。', contrast:'the book <strong>that I bought</strong>：bought の目的語が欠けている。<br>the town <strong>where I live</strong>：I live は完全文で、場所を where が補う。', mistake:'<strong>× the book which I bought it</strong><br>which が目的語の役割をしているので it は重複します。関係詞節の中で何が欠けているかを必ず確認します。', examples:[['The person who called you is my manager.','who が called の主語。'],['This is the office where we held the meeting.','where は場所を表し、後ろは完全文。']]},
+    'conditionals': { meaning:'[[conditionals|仮定法・条件文]]では、動詞の過去形が「過去」を意味するとは限りません。現在の事実から距離を取って「もし〜なら」と仮定するとき、If + 過去形、would + 原形を使います。<br><br>過去の事実に反する仮定は If + had + 過去分詞、would have + 過去分詞です。', contrast:'If it rains tomorrow, we will cancel. は実現可能な未来の条件。<br>If it rained tomorrow, we would cancel. は「そうはなさそうだが」という距離感を含みます。', mistake:'<strong>× If I would have time, ...</strong><br>通常 if節に would は置きません。would は主節で使います。助動詞の基本は [[modals|助動詞]]も参照してください。', examples:[['If I were you, I would accept the offer.','現在の事実に反する仮定。were は定型的に使える。'],['If she had studied, she would have passed.','過去の事実に反する仮定。']]},
+    'prepositions': { meaning:'[[prepositions|前置詞]]は、名詞と後ろの語を結び、時間・場所・方向・原因・手段などの関係を作ります。前置詞の後ろには名詞、代名詞、または動名詞が来ます。<br><br>to は「不定詞の to」と「前置詞の to」があります。look forward to の to は前置詞なので、後ろは -ing です。', contrast:'because + 節 に対して、because of + 名詞。<br>interested in + 名詞 / 動名詞 に対して、interested to do は通常別の意味になります。', mistake:'<strong>× She is good at to speak English.</strong><br>at は前置詞なので、動詞なら speaking。接続詞との違いは [[conjunctions|接続詞]]を参照。', examples:[['He is responsible for managing the budget.','for の後なので managing。'],['The meeting starts at nine on Monday.','at は時刻、on は曜日。']]}
+  };
+  const translations = {
+    'We signed the contract on Monday.':'私たちは月曜日に契約書へ署名した。',
+    'Did you see the email I sent?':'私が送ったメールを見ましたか。',
+    'I have already sent the invoice.':'私はすでに請求書を送った。',
+    'Have you ever visited Kyoto?':'これまでに京都を訪れたことがありますか。',
+    'She had left before I called.':'私が電話する前に、彼女は出発していた。',
+    'By the time the guests arrived, we had prepared everything.':'客が到着するまでに、私たちはすべてを準備していた。',
+    'She avoided talking about the problem.':'彼女はその問題について話すのを避けた。',
+    'We plan to launch the service in May.':'私たちは5月にそのサービスを開始する予定だ。',
+    'The application will be reviewed within five days.':'申請書は5日以内に審査される。',
+    'All seats have been reserved.':'すべての座席は予約済みだ。',
+    'The person who called you is my manager.':'あなたに電話した人は私の上司です。',
+    'This is the office where we held the meeting.':'ここが私たちが会議を開いたオフィスです。',
+    'If I were you, I would accept the offer.':'もし私があなたなら、その申し出を受けるだろう。',
+    'If she had studied, she would have passed.':'もし彼女が勉強していたなら、合格していただろう。',
+    'He is responsible for managing the budget.':'彼は予算管理を担当している。',
+    'The meeting starts at nine on Monday.':'会議は月曜日の9時に始まる。'
+  };
+  const quizzes = [
+    ['parts-of-speech-nouns','私は新しいノートパソコンが必要です。','I|need|a|new|laptop'],['parts-of-speech-nouns','書類は机の上にあります。','The|documents|are|on|the|desk'],
+    ['parts-of-speech-adjectives','これは重要な決断です。','This|is|an|important|decision'],['parts-of-speech-adjectives','部屋は静かです。','The|room|is|quiet'],
+    ['parts-of-speech-adverbs','彼女は英語を流ちょうに話す。','She|speaks|English|fluently'],['parts-of-speech-adverbs','電車は遅れて到着した。','The|train|arrived|late'],
+    ['verb-patterns-gerund-infinitive','彼らは会議を延期することに決めた。','They|decided|to|postpone|the|meeting'],['verb-patterns-gerund-infinitive','彼は本を読むのを楽しむ。','He|enjoys|reading|books'],
+    ['verb-patterns-transitive-intransitive','私たちはその問題について議論した。','We|discussed|the|problem'],['verb-patterns-transitive-intransitive','彼女は助言に耳を傾けた。','She|listened|to|the|advice'],
+    ['verb-patterns-complement','その知らせは彼を幸せにした。','The|news|made|him|happy'],['verb-patterns-complement','彼らは彼女を社長に選んだ。','They|elected|her|president'],
+    ['tenses-present-simple','店は9時に開く。','The|store|opens|at|nine'],['tenses-present-simple','彼は自宅で働いている。','He|works|from|home'],
+    ['tenses-present-perfect','私はすでに請求書を送った。','I|have|already|sent|the|invoice'],['tenses-present-perfect','彼女は何年もここに住んでいる。','She|has|lived|here|for|years'],
+    ['tenses-past-simple','私たちは月曜日に契約書へ署名した。','We|signed|the|contract|on|Monday'],['tenses-past-simple','彼らは先週末に私たちを訪ねた。','They|visited|us|last|weekend'],
+    ['tenses-past-perfect','私が電話する前に、彼女は出発していた。','She|had|left|before|I|called'],['tenses-past-perfect','私たちが到着するまでに、会議は始まっていた。','The|meeting|had|started|before|we|arrived'],
+    ['tenses-progressive','私は試験に向けて勉強している。','I|am|studying|for|the|test'],['tenses-progressive','価格は急速に上昇している。','Prices|are|rising|quickly'],
+    ['modals','あなたはヘルメットを着用しなければならない。','You|must|wear|a|helmet'],['modals','私たちは今出発したほうがよい。','We|should|leave|now'],
+    ['passive-voice','申請書は5日以内に審査される。','The|application|will|be|reviewed|within|five|days'],['passive-voice','荷物は今朝配達された。','The|package|was|delivered|this|morning'],
+    ['relative-clauses','あなたに電話した人は私の上司です。','The|person|who|called|you|is|my|manager'],['relative-clauses','私が買った本は高価だった。','The|book|that|I|bought|was|expensive'],
+    ['conditionals','もし私があなたなら、その申し出を受けるだろう。','If|I|were|you|I|would|accept|the|offer'],['conditionals','もし雨が降ったら、私たちは中にいる。','If|it|rains|we|will|stay|inside'],
+    ['participles','成長している市場は投資家を引きつける。','The|growing|market|attracts|investors'],['participles','割れた窓は修理が必要だ。','The|broken|window|needs|repair'],
+    ['participial-clauses','歩いて出勤中に、私はジョンを見かけた。','Walking|to|work|I|saw|John'],['participial-clauses','報告書に基づき、私たちは計画を変更した。','Based|on|the|report|we|changed|the|plan'],
+    ['conjunctions','雨が降っていたので、私たちは家にいた。','Because|it|was|raining|we|stayed|home'],['conjunctions','彼女は疲れていたが、続けた。','Although|she|was|tired|she|continued'],
+    ['prepositions','彼は予算管理を担当している。','He|is|responsible|for|managing|the|budget'],['prepositions','鍵は机の上にある。','The|keys|are|on|the|table'],
+    ['comparisons','この車はあの車より速い。','This|car|is|faster|than|that|one'],['comparisons','私のかばんはあなたのものと同じくらい重い。','My|bag|is|as|heavy|as|yours'],
+    ['questions-and-negatives','あなたは顧客に電話しましたか。','Did|you|call|the|client'],['questions-and-negatives','なぜあなたは遅いのですか。','Why|are|you|late'],
+    ['reported-speech','彼女は忙しいと言った。','She|said|that|she|was|busy'],['reported-speech','彼は私の準備ができているか尋ねた。','He|asked|whether|I|was|ready'],
+    ['subjunctive','彼らは彼が休憩を取るよう勧めた。','They|suggested|that|he|take|a|break'],['subjunctive','彼女が出席することが不可欠だ。','It|is|essential|that|she|be|present'],
+    ['emphasis-and-inversion','私はこれを一度も見たことがない。','Never|have|I|seen|this|before'],['emphasis-and-inversion','私に電話したのはケンだった。','It|was|Ken|that|called|me']
+  ].map(([topic, translation, words]) => ({ topic, translation, answer: words.split('|') }));
+  const list = document.getElementById('topic-list'), article = document.getElementById('article'), search = document.getElementById('search');
+  const keys = Object.keys(topics);
+  const link = id => `<a class="wiki-link" href="?topic=${id}">${topics[id]?.title || id}</a>`;
+  const escapeHtml = text => text.replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+  function wikiText(text) { const protectedLinks = []; let safe = escapeHtml(text).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, id, label) => { const marker = `@@WIKI_LINK_${protectedLinks.length}@@`; protectedLinks.push(`<a class="wiki-link" href="?topic=${id}">${label}</a>`); return marker; }); const names = keys.sort((a,b)=>topics[b].title.length-topics[a].title.length); names.forEach(id => { const title = topics[id].title; safe = safe.replaceAll(title, `<a class="wiki-link" href="?topic=${id}">${title}</a>`); }); protectedLinks.forEach((html, index) => { safe = safe.replace(`@@WIKI_LINK_${index}@@`, html); }); return safe; }
+  function renderList(filter='') { const q = filter.trim().toLowerCase(); list.innerHTML = keys.filter(id => (topics[id].title + topics[id].category).toLowerCase().includes(q)).map(id => `<li><a class="${current()===id?'active':''}" href="?topic=${id}">${topics[id].title}<small>　${topics[id].category}</small></a></li>`).join('') || '<li class="empty">見つかりませんでした</li>'; }
+  function current(){ const id = new URLSearchParams(location.search).get('topic'); return topics[id] ? id : 'tenses-present-perfect'; }
+  let quizState = null;
+  function pickQuiz(topic, previousAnswer = '') { const candidates = quizzes.filter(q => q.topic === topic && q.answer.join(' ') !== previousAnswer); const source = candidates.length ? candidates : quizzes.filter(q => q.topic === topic); return source.length ? source[Math.floor(Math.random() * source.length)] : quizzes[Math.floor(Math.random() * quizzes.length)]; }
+  function shuffle(items) { const copy = [...items]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
+  function quizMarkup() { return `<section class="scramble-card" aria-label="並び替え文法問題"><div class="quiz-meta">暗記無双をお試し</div><h2>単語を正しい順にタップ</h2><p>日本語訳を見て、下の単語を英文の語順どおりに選んでください。間違えた単語は確定せず、もう一度選べます。</p><p class="quiz-translation" id="quiz-translation"></p><div class="quiz-slots" id="quiz-slots"></div><p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p><div class="quiz-pool" id="quiz-pool"></div><div class="quiz-actions"><button class="quiz-action" data-quiz-action="undo">1語戻す</button><button class="quiz-action primary" data-quiz-action="restart">この問題をやり直す</button><button class="quiz-action primary" data-quiz-action="next">次の問題</button></div></section>`; }
+  function renderQuiz() { const slots = document.getElementById('quiz-slots'), pool = document.getElementById('quiz-pool'), feedback = document.getElementById('quiz-feedback'), translation = document.getElementById('quiz-translation'); if (!slots || !quizState) return; const {answer, selected, poolWords, translation:jp, message, status} = quizState; translation.textContent = jp; slots.innerHTML = answer.map((_, i) => `<span class="quiz-slot ${i < selected.length ? 'filled' : ''}">${i < selected.length ? escapeHtml(selected[i]) : '　'}</span>`).join(''); pool.innerHTML = poolWords.map((word, i) => `<button class="quiz-token" data-quiz-token="${i}">${escapeHtml(word)}</button>`).join(''); feedback.textContent = message || `語順通りにタップ（残り${poolWords.length}語）`; feedback.className = `quiz-feedback ${status || ''}`; }
+  function resetQuiz(topic, previousAnswer = '') { const q = pickQuiz(topic, previousAnswer); quizState = {...q, selected:[], poolWords:shuffle(q.answer), message:'', status:''}; renderQuiz(); }
+  function restartCurrentQuiz() { quizState = {...quizState, selected:[], poolWords:shuffle(quizState.answer), message:'', status:''}; renderQuiz(); }
+  function chooseToken(index) { if (!quizState || quizState.status === 'success') return; const word = quizState.poolWords[index], expected = quizState.answer[quizState.selected.length]; if (word !== expected) { quizState.message = `「${word}」は次の語ではありません。日本語訳と空欄の位置を見直してください。`; quizState.status = 'error'; renderQuiz(); return; } quizState.selected.push(word); quizState.poolWords.splice(index, 1); if (quizState.selected.length === quizState.answer.length) { quizState.message = '正解です！英文を完成できました。'; quizState.status = 'success'; } else { quizState.message = '正解です。次の語を選びましょう。'; quizState.status = ''; } renderQuiz(); }
+  function renderArticle(){ const id=current(), t=topics[id], d=detail[id], backlinks=keys.filter(key=>topics[key].related.includes(id)); const examples=d?.examples || [t.example]; document.title=`${t.title} | 英文法Wiki | 暗記無双`; article.innerHTML=`<div class="breadcrumb"><a href="anki-musou.html">暗記無双</a> / 英文法Wiki / ${t.category}</div><h1>${t.title}</h1><p class="lead">${wikiText(t.lead)}</p><div class="note"><strong>まずここを押さえる</strong><br>${wikiText(t.point)}</div><h2>形</h2><div class="formula">${escapeHtml(t.pattern)}</div>${d?`<h2>意味と使い分け</h2><p>${d.meaning}</p><div class="article-grid"><section><h3>似た形との違い</h3><p>${d.contrast}</p></section><section><h3>よくある誤り</h3><div class="mistake">${d.mistake}</div></section></div>`:''}<h2>例文で確認する</h2>${examples.map(x=>`<div class="example"><strong>${escapeHtml(x[0])}</strong><span>訳：${escapeHtml(x[2] || translations[x[0]] || x[1])}</span>${d ? `<small>確認：${wikiText(x[2] || x[1])}</small>` : ''}</div>`).join('')}<h2>関連する文法</h2><div class="related">${t.related.map(link).join('')}</div>${backlinks.length?`<h2>この項目を参照しているページ</h2><div class="related">${backlinks.map(link).join('')}</div>`:''}${quizMarkup()}<h2>暗記無双で練習する</h2><p>Bookモードの詳細解説では、この項目が使われている文にリンクが表示されます。例文を単語帳に保存し、語順並び替えと復習に使ってください。</p>`; resetQuiz(id); }
+  article.addEventListener('click', event => { const token = event.target.closest('[data-quiz-token]'); const action = event.target.closest('[data-quiz-action]'); if (token) chooseToken(Number(token.dataset.quizToken)); if (action && quizState) { if (action.dataset.quizAction === 'undo' && quizState.selected.length) { quizState.poolWords.push(quizState.selected.pop()); quizState.message = ''; quizState.status = ''; renderQuiz(); } if (action.dataset.quizAction === 'restart') restartCurrentQuiz(); if (action.dataset.quizAction === 'next') resetQuiz(current(), quizState.answer.join(' ')); } });
+  search.addEventListener('input', e=>renderList(e.target.value)); renderList(); renderArticle();
+  </script>
+</body>
+</html>
