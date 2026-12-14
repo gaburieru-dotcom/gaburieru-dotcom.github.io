@@ -41,6 +41,10 @@
     .example small { display: block; margin-top: 8px; color: var(--text-muted); line-height: 1.65; }
     .mistake { margin: 18px 0; padding: 18px; background: rgba(var(--primary-rgb), .07); border: 1px solid rgba(var(--primary-rgb), .18); }
     .mistake strong { color: var(--primary-color); }
+    .textbook-note { margin: 20px 0; padding: 20px; border: 1px solid var(--card-border); border-radius: 8px; background: linear-gradient(135deg, rgba(var(--accent-rgb), .09), var(--card-bg) 62%); }
+    .textbook-note p { margin: 0; line-height: 1.85; }
+    .textbook-note ol { margin: 12px 0 0; padding-left: 1.4em; line-height: 1.8; }
+    .textbook-note li + li { margin-top: 7px; }
     .wiki-link { color: var(--primary-color); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(var(--primary-rgb), .45); text-underline-offset: 3px; }
     .related { display: flex; flex-wrap: wrap; gap: 8px; }
     .related a { padding: 7px 11px; color: var(--primary-color); background: rgba(var(--primary-rgb), .09); font-size: .88rem; font-weight: 700; border-radius: 999px; }
@@ -107,6 +111,203 @@
     'conditionals': { meaning:'[[conditionals|仮定法・条件文]]では、動詞の過去形が「過去」を意味するとは限りません。現在の事実から距離を取って「もし〜なら」と仮定するとき、If + 過去形、would + 原形を使います。<br><br>過去の事実に反する仮定は If + had + 過去分詞、would have + 過去分詞です。', contrast:'If it rains tomorrow, we will cancel. は実現可能な未来の条件。<br>If it rained tomorrow, we would cancel. は「そうはなさそうだが」という距離感を含みます。', mistake:'<strong>× If I would have time, ...</strong><br>通常 if節に would は置きません。would は主節で使います。助動詞の基本は [[modals|助動詞]]も参照してください。', examples:[['If I were you, I would accept the offer.','現在の事実に反する仮定。were は定型的に使える。'],['If she had studied, she would have passed.','過去の事実に反する仮定。']]},
     'prepositions': { meaning:'[[prepositions|前置詞]]は、名詞と後ろの語を結び、時間・場所・方向・原因・手段などの関係を作ります。前置詞の後ろには名詞、代名詞、または動名詞が来ます。<br><br>to は「不定詞の to」と「前置詞の to」があります。look forward to の to は前置詞なので、後ろは -ing です。', contrast:'because + 節 に対して、because of + 名詞。<br>interested in + 名詞 / 動名詞 に対して、interested to do は通常別の意味になります。', mistake:'<strong>× She is good at to speak English.</strong><br>at は前置詞なので、動詞なら speaking。接続詞との違いは [[conjunctions|接続詞]]を参照。', examples:[['He is responsible for managing the budget.','for の後なので managing。'],['The meeting starts at nine on Monday.','at は時刻、on は曜日。']]}
   };
+  const textbookDetail = {
+    'parts-of-speech-nouns': {
+      meaning:'名詞は、人・物・概念を指すだけでなく、文の中で「何について述べるか」を定める中心語です。英語では名詞を使うたびに、<strong>数えられるか・単数か複数か・聞き手に特定できるか</strong>を判断します。日本語では省略される冠詞が、英語では情報の新旧を示す重要な印になります。<br><br>単数の可算名詞は、原則として裸では置けません。<em>a book</em>、<em>the book</em>、<em>my book</em> のように、冠詞・所有格・指示詞などの限定詞を一つ置きます。不可算名詞は数そのものを表さないため、必要なら <em>a piece of advice</em> のような単位表現で数えます。',
+      structure:'<p><strong>名詞句の基本形：</strong>限定詞 + 前からの修飾 + 名詞 + 後ろからの修飾。文を読むときは、まず名詞句の最後にある中心語を見つけます。</p><ol><li>名詞の前に a / the / this / my / some があるかを確認する。</li><li>中心名詞が単数可算・複数可算・不可算のどれかを判定する。</li><li>of句・前置詞句・[[relative-clauses|関係詞節]]は、中心名詞の後ろから追加説明していると捉える。</li></ol>',
+      contrast:'<strong>a / an</strong> は「多数のうち一つ・初登場」。<strong>the</strong> は「話し手と聞き手がどれか分かるもの」。複数形・不可算名詞の一般論では冠詞を置かないことがあります。<em>Dogs are friendly.</em> は犬一般、<em>The dogs are friendly.</em> は特定の犬です。',
+      mistake:'<strong>× I bought book.</strong><br>book は単数可算名詞なので、<em>a book</em> などの限定詞が必要です。<br><strong>× an advice</strong><br>advice は不可算名詞です。<em>some advice</em> または <em>a piece of advice</em> と表します。',
+      reading:'<p><strong>英作文の判断：</strong>日本語の「その」「ある」を機械的に the / a にしないでください。聞き手がその名詞を同定できる根拠があるかを先に考えます。</p><p><strong>読解の判断：</strong>初出の a が、次の文では the に変わる流れを追うと、文章内での話題の中心をつかめます。</p>',
+      examples:[['A researcher proposed a new method.','初出の研究者と方法なので a を使う。'],['The method reduced the cost of production.','直前に出た method を the で受け、of句が cost の内容を限定する。']]
+    },
+    'parts-of-speech-adjectives': {
+      meaning:'形容詞は名詞の性質を限定したり、主語・目的語の状態を説明したりする語です。名詞の前に置く用法を<strong>連体用法</strong>、be・become・seem などの後で補語になる用法を<strong>叙述用法</strong>と呼びます。<br><br>同じ意味でも置ける場所が限られる語があります。<em>a former manager</em> の former は通常名詞の前だけ、<em>afraid</em> は通常 be afraid のように補語として使います。語の意味だけでなく、置ける位置まで覚えると誤りを防げます。',
+      structure:'<p><strong>二つの位置：</strong><em>a reliable source</em> では reliable が source を前から限定し、<em>The source is reliable.</em> では source の性質を述べます。</p><ol><li>be動詞や become の後なら、主語を説明する補語か確認する。</li><li>make / find / keep + O + C なら、形容詞が目的語の状態を説明する [[verb-patterns-complement|目的格補語]] である。</li><li>複数の形容詞では、意見・大きさ・年齢・色・原産・材料・名詞のおおまかな順を意識する。</li></ol>',
+      contrast:'<strong>形容詞と副詞：</strong><em>a careful driver</em> の careful は名詞 driver を修飾する形容詞、<em>drive carefully</em> の carefully は動詞 drive を修飾する[[parts-of-speech-adverbs|副詞]]です。<em>friendly</em> や <em>likely</em> は -ly で終わっても形容詞です。',
+      mistake:'<strong>× She speaks English fluent.</strong><br>speaks を説明するので副詞 <em>fluently</em> が必要です。<br><strong>× I am interesting in history.</strong><br>人が「興味を持つ」は <em>interested</em>、物事が「興味深い」は <em>interesting</em> です。',
+      reading:'<p><strong>-ed / -ing の読み分け：</strong>-ing は感情を起こさせる側、-ed は感情を感じる側を表すのが基本です。<em>The lecture was boring.</em> と <em>I was bored.</em> を主語から判定します。</p><p><strong>限定か説明か：</strong>コンマの有無にも注意します。<em>the students who passed</em> は合格した学生に限定し、<em>the students, who passed,</em> は学生全体への補足説明になり得ます。</p>',
+      examples:[['The manager kept the meeting short.','keep + O + C。short は meeting の状態を示す目的格補語。'],['The lecture was interesting, but the students were tired.','interesting は講義の性質、tired は学生の状態を表す。']]
+    },
+    'parts-of-speech-adverbs': {
+      meaning:'副詞は動詞・形容詞・別の副詞・文全体に情報を足します。「どのように」「どの程度」「いつ」「どの立場から」を示すため、文の意味を細かく調整する働きがあります。<br><br>-ly を付ける語が代表的ですが、<em>fast</em>、<em>hard</em>、<em>late</em> のように形容詞と同形の副詞もあります。また <em>hard</em> と <em>hardly</em> のように、形が似ていて意味が大きく変わる組もあります。',
+      structure:'<p><strong>修飾先をたどる：</strong>副詞を見たら、直後の語だけでなく「どの語句の意味を狭めているか」を考えます。</p><ol><li>動詞の近くなら動作の様子・頻度・時を示すか確認する。</li><li>形容詞や副詞の前なら程度を強める <em>very / quite / almost</em> かを確認する。</li><li>文頭の <em>Fortunately</em> や <em>probably</em> は、文全体への話し手の評価・確信度を示す。</li></ol>',
+      contrast:'<strong>hard / hardly：</strong><em>work hard</em> は「熱心に働く」、<em>hardly work</em> は「ほとんど働かない」です。<strong>late / lately：</strong><em>arrive late</em> は「遅れて到着する」、<em>lately</em> は「最近」です。語尾だけで意味を推測しないことが重要です。',
+      mistake:'<strong>× He explained the rule clear.</strong><br>explained を修飾するので <em>clearly</em>。<br><strong>× I very like this book.</strong><br>very は通常形容詞・副詞を修飾します。動詞 like を強めるなら <em>really</em> や <em>like ... very much</em> を使います。',
+      reading:'<p><strong>位置で変わる意味：</strong><em>Only</em> の位置は特に重要です。<em>Only she told me.</em> は「彼女だけが」、<em>She only told me.</em> は「言っただけで、ほかはしなかった」のように焦点が変わります。</p><p><strong>頻度副詞：</strong>always / usually / often は一般動詞の前、be動詞の後が基本です。ただし文頭・文末に置くことで対比や強調を作ることもあります。</p>',
+      examples:[['She almost finished the report.','almost は finished の完了にかかり、「完成しかけた」を表す。'],['Fortunately, the train arrived on time.','Fortunately は出来事全体への話し手の評価を添える文副詞。']]
+    },
+    'verb-patterns-gerund-infinitive': {
+      meaning:'動名詞と to不定詞は、どちらも「動作」を名詞相当の内容として扱えますが、話し手がその動作をどう捉えるかが異なります。動名詞は経験済み・一般的な行為を一まとまりの事実として示しやすく、to不定詞は目的・意図・これから実現する行為へ向かう視点を持ちやすい形です。<br><br>ただし、この意味の傾向だけで全ては決まりません。avoid、enjoy、admit は -ing、decide、hope、refuse は to do のように、動詞ごとの選択制限があります。まず「その動詞がどの補語を取るか」を型として押さえ、その上で意味の違いを理解します。',
+      structure:'<p><strong>動詞の後ろを三分類する：</strong>V + doing、V + to do、V + O + to do のどれかを判定します。文中に二つ目の動詞が出たら、最初の動詞が何を要求するかを確認します。</p><ol><li>avoid / finish / consider の後なら動名詞を疑う。</li><li>decide / plan / manage の後なら to不定詞を疑う。</li><li>want / tell / allow の後に人があれば、O + to do の可能性を確認する。</li></ol>',
+      contrast:'<strong>remember doing / remember to do：</strong>前者は過去にした経験を覚えていること、後者は未来の行為を忘れずに実行すること。<strong>stop doing / stop to do：</strong>前者は行為を中止すること、後者は別の目的のために立ち止まることです。',
+      mistake:'<strong>× We decided going by train.</strong><br>decide は通常 to不定詞を取ります。<br><strong>× I enjoyed to talk with her.</strong><br>enjoy の後は動名詞です。日本語訳だけで判断せず、動詞ごとの型を確認します。',
+      reading:'<p><strong>意味が変わる動詞：</strong>try doing は「試しにしてみる」、try to do は「しようと努力する」。regret doing は過去の行為を後悔する、regret to do は残念ながら今から知らせる、という違いがあります。</p><p><strong>前置詞の後：</strong>前置詞の後に動詞を置くなら、原則は動名詞です。<em>look forward to meeting</em> の to は不定詞ではなく[[prepositions|前置詞]]です。</p>',
+      examples:[['She stopped talking when the meeting began.','stop doing は「話すことをやめた」。'],['She stopped to talk to a customer.','stop to do は「顧客と話すために立ち止まった」。']]
+    },
+    'verb-patterns-transitive-intransitive': {
+      meaning:'他動詞は目的語を直接取る動詞、自動詞は目的語を直接取れない動詞です。日本語ではどちらも「〜について話す」「〜に到着する」と訳せるため、英作文では特に混同しやすい領域です。<br><br><em>discuss the plan</em> の discuss は他動詞なので about を挟みません。一方で <em>talk about the plan</em> の talk は、内容を示すには about が必要です。動詞と前置詞の組を、意味ではなく一つの文型として覚えます。',
+      structure:'<p><strong>目的語の位置を調べる：</strong>動詞の直後に名詞が来たとき、その名詞を直接目的語にできるかを確認します。</p><ol><li>V の直後の名詞を「〜を」と読めるなら他動詞の可能性がある。</li><li>前置詞を挟むなら、自動詞 + 前置詞の組か、他動詞の語法かを辞書で確認する。</li><li>受動態にできるかを試すと、直接目的語の有無を見つけやすい。</li></ol>',
+      contrast:'<strong>arrive at / reach：</strong>arrive は自動詞なので <em>arrive at the station</em>、reach は他動詞なので <em>reach the station</em>。<strong>listen to / hear：</strong>listen to は意識して聞く自動詞句、hear は聞こえる・耳にする他動詞です。',
+      mistake:'<strong>× discuss about the issue</strong><br>discuss 自体が「〜について議論する」他動詞です。<br><strong>× explain me the rule</strong><br>explain は通常 <em>explain the rule to me</em> とし、人を直接目的語にしません。',
+      reading:'<p><strong>受動態の手がかり：</strong><em>The problem was discussed.</em> は可能ですが、<em>The problem was arrived.</em> は不可です。受動態にできる名詞は、能動文で目的語だった可能性が高いと分かります。</p><p><strong>句動詞：</strong>look for、deal with、depend on の前置詞は意味の一部です。単独の動詞だけで訳さず、まとまりで目的語との関係を読みます。</p>',
+      examples:[['We discussed the proposal in detail.','discuss は proposal を直接目的語に取る。'],['The train arrived at the station on time.','arrive の後では場所を前置詞 at で導く。']]
+    },
+    'verb-patterns-complement': {
+      meaning:'補語は、主語または目的語が「何であるか」「どのような状態か」を説明する要素です。SVC では C が S を説明し、SVOC では C が O を説明します。目的語と補語の間に「O は C である／O が C になる」という関係を見つけられるかが核心です。<br><br><em>The news made her happy.</em> では her = happy です。補語は名詞・形容詞・to不定詞・分詞など多様な形を取るため、品詞よりも「誰を説明しているか」で判断します。',
+      structure:'<p><strong>文型の骨組み：</strong>SVC は be / become / remain などの後で主語を説明し、SVOC は make / find / keep / call / elect などの後で目的語を説明します。</p><ol><li>動詞の後に名詞または形容詞があるとき、O = C または S = C が成立するかを試す。</li><li>make O do、ask O to do のように動詞形が来る場合も、O がその行為をする関係を確認する。</li><li>受動態にしたとき C が主語を説明し続けるかを見る。</li></ol>',
+      contrast:'<strong>make O do / make O C：</strong><em>make him work</em> は him が work する、<em>make him happy</em> は him が happy になる関係です。<strong>find O C</strong> は「O が C だと分かる」、<strong>keep O C</strong> は「O を C のままにする」を表します。',
+      mistake:'<strong>× They made him to leave.</strong><br>make の能動文では原形不定詞を使います。<br><strong>× The news made happy her.</strong><br>目的語 her の直後に、その説明 happy を置きます。',
+      reading:'<p><strong>受動態との関係：</strong><em>They elected her president.</em> は受動態で <em>She was elected president.</em> となります。president が主語 She を説明することから、SVOC の構造が確認できます。</p><p><strong>知覚動詞：</strong>see / hear + O + do は動作全体、see / hear + O + doing は進行中の一場面を捉える傾向があります。</p>',
+      examples:[['The committee elected her president.','her = president が成り立つ SVOC。'],['The sky became dark before the storm.','dark は主語 sky の状態を説明する SVC の補語。']]
+    },
+    'tenses-present-simple': {
+      meaning:'現在形は「今この瞬間」を切り取る時制ではありません。習慣、反復する行為、一般的事実、変わりにくい状態、時刻表で決まった予定を、時間の幅を持つものとして表します。<br><br><em>I work from home.</em> は「今まさに働いている」ではなく、普段の勤務形態を述べます。進行中の行為なら [[tenses-progressive|進行形]]、過去から現在まで続く期間なら [[tenses-present-perfect|現在完了]]との対比が必要です。',
+      structure:'<p><strong>現在形の五用法：</strong>習慣、一般的事実、状態、時刻表、物語・解説の現在です。</p><ol><li>every day / usually / often があれば習慣を疑う。</li><li>know、belong、need、contain など状態動詞なら、進行中でも現在形になりやすい。</li><li>train leaves at six のような公式予定は、未来のことでも現在形が使える。</li></ol>',
+      contrast:'<strong>I work / I am working：</strong>前者は恒常的な習慣・職業、後者は一時的・進行中の活動。<strong>I live here / I have lived here for ten years：</strong>前者は現在の居住状態、後者は継続期間を現在に結び付けます。',
+      mistake:'<strong>× I am knowing the answer.</strong><br>know は通常状態動詞なので現在進行形にしません。<br><strong>× The train will leave at six tomorrow.</strong><br>誤りではありませんが、時刻表どおりの予定なら現在形 <em>leaves</em> が自然です。',
+      reading:'<p><strong>三人称単数の -s：</strong>主語が he / she / it または単数名詞なら、現在形の一般動詞には -s が付きます。疑問文・否定文では does がその役割を担うため、動詞は原形に戻ります。</p><p><strong>物語の現在：</strong>要約・実況・手順説明では、過去の出来事でも現在形が使われます。時制の形だけで実際の時間を決めず、ジャンルを確認します。</p>',
+      examples:[['Water boils at 100 degrees Celsius.','自然科学上の一般的事実なので現在形。'],['The conference starts at nine tomorrow.','公式スケジュールによる未来の予定を現在形で表す。']]
+    },
+    'tenses-past-simple': {
+      meaning:'[[tenses-past-simple|過去形]]は、話し手が出来事を「現在とは切り離された過去の場面」として提示するときに使います。重要なのは動作がいつ始まり終わったかよりも、叙述の基準点が現在ではなく過去に置かれていることです。<br><br>yesterday、last year、in 2020、two days ago のように完結した時点・期間が示されると、原則として過去形を使います。過去の習慣には <em>used to</em> や <em>would</em> も使えますが、状態動詞には通常 used to が安全です。',
+      structure:'<p><strong>過去形の形：</strong>規則動詞は -ed、不規則動詞は固有の過去形です。疑問文・否定文では did が時制を受け持つため、本動詞は原形に戻ります。</p><ol><li>過去の時点を示す副詞句があるか確認する。</li><li>did / did not があれば、次の動詞が原形か確認する。</li><li>過去の出来事が二つある場合、先後関係を強調する必要があるかを[[tenses-past-perfect|過去完了]]と比較する。</li></ol>',
+      contrast:'<strong>過去形：</strong><em>I lost my key yesterday.</em> は昨日の出来事。<strong>現在完了：</strong><em>I have lost my key.</em> は今も鍵がない結果が中心です。過去形は出来事を報告し、現在完了は現在とのつながりを残します。',
+      mistake:'<strong>× I have lost my key yesterday.</strong><br>yesterday、last week、three days ago、in 2024 のような完結した過去の時点とは通常併用しません。<br><strong>× Did you saw it?</strong><br>did が過去を表すので、saw ではなく原形 see を使います。',
+      reading:'<p><strong>過去の習慣：</strong><em>When I was a child, I played outside every day.</em> は反復行為。今との対比を強めるなら <em>used to play</em> を使えます。</p><p><strong>物語の時制：</strong>過去形が連続する文章では、出来事が順番に進むのが基本です。説明・背景に移ると過去進行形や過去完了が入り、時間の層が変わります。</p>',
+      examples:[['We signed the contract on Monday.','署名した時点が月曜と明確なので過去形。'],['Did you see the email I sent?','did の後は動詞の原形 see。sent は email を説明する関係詞節の動詞。']]
+    },
+    'tenses-present-perfect': {
+      meaning:'[[tenses-present-perfect|現在完了]]は have / has + 過去分詞で、過去の出来事を現在の話題として扱う形です。単なる「過去の完了」ではなく、今に残る状態・経験・期間・結果を表します。日本語では同じ「〜した」でも、英語では現在との接点を示すかどうかで過去形と使い分けます。<br><br>代表的な意味は<strong>継続・経験・完了・結果</strong>です。for / since は継続、ever / never / before は経験、already / yet / just は完了・結果の目印になります。ただし副詞だけで決めず、文全体が「今」に何を伝えているかを確認します。',
+      structure:'<p><strong>形と時の範囲：</strong>have / has が現在を示し、過去分詞が過去の出来事を示します。過去の時点を明示しないか、未完結の期間内に出来事を置くのが原則です。</p><ol><li>過去の具体的な日付・yesterday があるか確認する。あれば通常は過去形。</li><li>for / since なら「いつから今まで」の継続を確認する。</li><li>already / yet / just があれば、今の完了状態・結果を読む。</li></ol>',
+      contrast:'<strong>have lived here for ten years</strong> は今も住んでいる継続。<strong>lived here for ten years</strong> は、すでに住んでいない期間を述べることもあります。<strong>have gone to</strong> は行って今ここにいない、<strong>have been to</strong> は訪問経験がある、という対比も重要です。',
+      mistake:'<strong>× I have seen her last week.</strong><br>last week のような完結した過去時点とは併用しません。<br><strong>× I have been living here since ten years.</strong><br>起点には since 2016、期間には for ten years を使います。',
+      reading:'<p><strong>継続と進行形：</strong><em>I have lived here for ten years.</em> は安定した状態、<em>I have been living here for ten years.</em> は継続の過程・一時性を意識させることがあります。状態動詞では進行完了形を使わないこともあります。</p><p><strong>現在完了進行形：</strong>活動の継続や最近までの過程を強調するときに使います。結果だけを述べる現在完了と区別して読みます。</p>',
+      examples:[['I have already sent the invoice.','請求書は今「送付済み」という結果を表す。'],['Have you ever visited Kyoto?','ever は「これまでに」。人生経験を尋ねる典型。']]
+    },
+    'tenses-past-perfect': {
+      meaning:'[[tenses-past-perfect|過去完了]]は、過去のある基準時よりもさらに前に成立していた出来事・状態を示します。過去の場面を一度設定し、その場面から振り返って「すでに〜していた」と時間を一段下げる働きをします。<br><br>常に二つの過去形が必要なわけではありません。before / after などで順序が明白なら過去形だけでも足ります。過去完了は、先後関係を誤解なく示したいとき、回想や原因を説明するときに特に有効です。',
+      structure:'<p><strong>時間の基準点を二つ置く：</strong>基準となる過去の出来事を決め、それより前の出来事に had + 過去分詞を使います。</p><ol><li>文章内の「基準となる過去」を探す。</li><li>それ以前に完了・継続していた内容だけを had + 過去分詞にする。</li><li>二つとも過去完了にして時系列を曖昧にしない。</li></ol>',
+      contrast:'<strong>When we arrived, the meeting had started.</strong> は到着前に開始済み。<strong>When we arrived, the meeting started.</strong> は到着と同時に始まった可能性があります。<strong>had been doing</strong> は過去の基準時まで続いた過程を強調します。',
+      mistake:'<strong>× After he had arrived, he had called me.</strong><br>二つとも過去完了にすると、どちらが先かが見えにくくなります。通常は先の出来事だけを過去完了にします。<br><strong>× I had finished yesterday.</strong><br>比較する過去の基準がなければ、通常は I finished yesterday です。',
+      reading:'<p><strong>物語での役割：</strong>過去形で進む物語に過去完了が出たら、読者をさらに前の回想・背景へ戻す合図です。次に過去形へ戻れば、元の時間軸に復帰したと考えます。</p><p><strong>by the time：</strong><em>By the time S + 過去形, S had + 過去分詞</em> は「〜した時までに、すでに…していた」という定番の時間関係です。</p>',
+      examples:[['She had left before I called.','電話した時点より前に出発していた。'],['By the time the guests arrived, we had prepared everything.','到着時点までに準備が済んでいた。']]
+    },
+    'tenses-progressive': {
+      meaning:'[[tenses-progressive|進行形]]は be + -ing で、ある時点で進行中・一時的・変化の途中にある状況を切り取ります。単に「今している」だけでなく、繰り返される一時的行為や、発展途上の傾向を表すこともあります。<br><br><em>Prices are rising.</em> は今この瞬間の値上げだけでなく、価格が上昇傾向にあることを示します。always と組み合わせると、話し手のいらだち・評価を込めた反復を表すことがあります。',
+      structure:'<p><strong>be 動詞が時制を担う：</strong>am / is / are studying、was / were studying、will be studying のように、be の形が時を示し、-ing が進行中の視点を作ります。</p><ol><li>基準時点が「今・当時・将来のある時」のどれかを探す。</li><li>動作を途中から眺めているか、変化の過程を表すかを確認する。</li><li>状態動詞かどうかを確認し、通常の進行形が自然かを判断する。</li></ol>',
+      contrast:'<strong>I work in Tokyo.</strong> は恒常的な勤務先。<strong>I am working in Tokyo this month.</strong> は今月だけの一時的配置です。<strong>I read a book.</strong> は習慣・事実、<strong>I am reading a book.</strong> は読んでいる途中です。',
+      mistake:'<strong>× I am belonging to this club.</strong><br>belong、know、understand、contain などは通常状態動詞で、進行形にしません。<br><strong>× She is always forgets.</strong><br>always と進行形なら <em>is always forgetting</em>。be の後は -ing 形です。',
+      reading:'<p><strong>過去進行形：</strong>過去形が起きた出来事を前へ進めるのに対し、過去進行形はその出来事の背景・途中の場面を描きます。<em>I was walking home when it started to rain.</em> の二層を意識します。</p><p><strong>状態動詞の例外：</strong>think、have、see は意味によって進行形になれます。<em>I think</em> は意見、<em>I am thinking about</em> は検討中です。</p>',
+      examples:[['Prices are rising quickly this year.','上昇という変化の途中・傾向を表す。'],['I was cooking when the phone rang.','was cooking が背景、rang が割り込んだ出来事。']]
+    },
+    'modals': {
+      meaning:'[[modals|助動詞]]は、動作そのものではなく、その動作への話し手の判断を加えます。可能・能力・義務・許可・推量・意志などを示し、後ろには原形動詞を置きます。<br><br>同じ日本語の「〜かもしれない」でも、may は中立的可能性、might はより控えめ・仮定的、must は強い根拠に基づく推量を表すことがあります。助動詞は確率だけでなく、発話の丁寧さや責任の強さも調整します。',
+      structure:'<p><strong>基本形：</strong>modal + 動詞原形。三人称単数でも -s は付かず、疑問文・否定文でも do を使いません。</p><ol><li>助動詞が義務・許可・能力・推量のどれを表すか、文脈から決める。</li><li>後ろが原形か確認する。</li><li>過去形に見える could / would / might が、実際の過去か丁寧さ・仮定かを区別する。</li></ol>',
+      contrast:'<strong>must / have to：</strong>must は話し手・規則による強い必要、have to は外部事情による必要を表しやすい傾向があります。<strong>must not / do not have to：</strong>前者は「してはいけない」、後者は「する必要はない」で正反対です。',
+      mistake:'<strong>× She can sings well.</strong><br>助動詞の後は原形 sing。<br><strong>× You must not to enter.</strong><br>must の後に to は不要です。<br><strong>× He will can come.</strong><br>助動詞を重ねないため、未来の能力は <em>will be able to</em> を使います。',
+      reading:'<p><strong>推量の過去：</strong><em>must have done</em> は「〜したに違いない」、<em>may have done</em> は「〜したかもしれない」、<em>cannot have done</em> は「〜したはずがない」です。完了形が付くことで、推量の対象が過去へ移ります。</p><p><strong>丁寧さ：</strong><em>Could you ...?</em> と <em>Would you ...?</em> は過去の依頼ではなく、直接性を弱めた依頼です。</p>',
+      examples:[['You must wear a helmet in this area.','規則による強い義務を表す。'],['She may have missed the train.','過去の出来事について控えめに推量する。']]
+    },
+    'passive-voice': {
+      meaning:'[[passive-voice|受動態]]は、動作を受ける側や結果として生じた状態を主語にして、情報の焦点を組み替える表現です。誰がしたかより「何が処理されたか」「何が利用できる状態か」を伝えたいときに有効です。事務連絡・研究報告・ニュースでは行為者が不明、不要、一般人であることが多く、受動態が自然になります。<br><br>形は be + [[participles|過去分詞]] で、時制・助動詞・完了は be 側に現れます。<em>was approved</em>、<em>has been approved</em>、<em>will be approved</em> を一つの系列として読むと、複雑な形でも中心が見えます。',
+      structure:'<p><strong>能動文からの変換：</strong>能動文の目的語を主語へ移し、動詞を be + 過去分詞にします。元の主語は必要な場合だけ by句で示します。</p><ol><li>過去分詞の前にある be / been / being を探し、時制を判定する。</li><li>主語が動作をする側か、受ける側かを確認する。</li><li>by句がなければ、行為者を特定しない意図があるかを考える。</li></ol>',
+      contrast:'<strong>受動態と形容詞：</strong><em>The door was closed.</em> は「誰かが閉めた」という出来事にも「閉まっていた」という状態にもなり得ます。<em>was being closed</em> なら進行中の動作、<em>has been closed</em> なら完了した動作が明確です。<strong>get + 過去分詞</strong> は変化・出来事を強調する口語的な受動表現です。',
+      mistake:'<strong>× The report was completed by yesterday.</strong><br>by yesterday は「昨日までに」なので、過去の基準があれば <em>had been completed</em>、単に昨日完了なら <em>was completed yesterday</em> を選びます。<br><strong>× The accident was happened.</strong><br>happen は自動詞で目的語を取らないため、通常受動態にできません。',
+      reading:'<p><strong>二重目的語：</strong><em>They gave me a prize.</em> は <em>I was given a prize.</em> と <em>A prize was given to me.</em> の二通りに受動化できます。どちらを主題にするかで選びます。</p><p><strong>受動態を避ける場面：</strong>行為者が重要で責任の所在を明確にしたいときは、能動態の方が明快です。英語の受動態は「丁寧な言い換え」ではなく、情報構造の選択です。</p>',
+      examples:[['The application will be reviewed within five days.','will be + 過去分詞。誰が審査するかより申請書の処理予定が焦点。'],['All seats have been reserved.','現在完了の受動態。今は全席が予約済みという状態。']]
+    },
+    'relative-clauses': {
+      meaning:'[[relative-clauses|関係詞節]]は、名詞の後ろに節を置いて、その名詞が誰・何・どこ・いつなのかを詳しく示す仕組みです。文を二つに分ければ理解しやすくなります。<em>The book that I bought was expensive.</em> は「その本は高価だった」+「私はその本を買った」です。<br><br>最重要の作業は、関係詞の後ろの節で何が欠けているかを確かめることです。主語・目的語が欠けていれば関係代名詞、場所・時・理由を補えば関係副詞を選びます。',
+      structure:'<p><strong>先行詞 + 関係詞 + 不完全／完全な節：</strong>先行詞をいったん関係詞節の空所へ戻してみると、役割が分かります。</p><ol><li>先行詞が人・物・場所・時のどれかを確認する。</li><li>関係詞の後の節で、主語または目的語が欠けるなら who / which / that を考える。</li><li>節が S + V として完結していれば、where / when / why などの関係副詞を考える。</li></ol>',
+      contrast:'<strong>限定用法と非制限用法：</strong><em>The students who studied passed.</em> は勉強した学生に限定します。<em>The students, who studied hard, passed.</em> は学生全体への補足で、コンマが意味を変えます。that は通常、コンマ付きの非制限用法には使いません。',
+      mistake:'<strong>× the book which I bought it</strong><br>which が目的語の役割をしているので it は重複します。<br><strong>× the town which I live</strong><br>live の後には場所を導く語が必要です。<em>the town where I live</em> または <em>the town which I live in</em> とします。',
+      reading:'<p><strong>長い修飾をほどく：</strong>名詞の直後から関係詞節の終わりまでを一つのかたまりとして括り、先行詞に戻ってから主節を読みます。英文の主語と動詞が遠く離れる最大の原因の一つです。</p><p><strong>省略：</strong>目的格の that / which / who は、限定用法では省略できることがあります。<em>The book I bought</em> のように関係詞が見えなくても、節内の目的語の欠落を手がかりにします。</p>',
+      examples:[['The person who called you is my manager.','who が called の主語。関係詞節内では person に相当する主語が欠けている。'],['This is the office where we held the meeting.','where は場所を表し、we held the meeting は SVO として完結している。']]
+    },
+    'conditionals': {
+      meaning:'[[conditionals|条件文・仮定法]]は、条件が現実的か、事実から距離を取った仮定か、過去に反する想像かによって形を変えます。英語の過去形は常に「過去の時」を意味するのではなく、現実からの心理的距離を表すことがあります。<br><br>実現可能な条件は <em>If it rains, we will stay home.</em>、現在の事実に反する仮定は <em>If I were you, I would ...</em>、過去の事実に反する仮定は <em>If I had known, I would have ...</em> です。時間と現実性を分けて考えるのがコツです。',
+      structure:'<p><strong>条件節と主節を別々に読む：</strong>if節が条件、主節がその条件下での帰結です。まず if節の時制、次に主節の助動詞形を確認します。</p><ol><li>現実的な未来なら If + 現在形、will + 原形。</li><li>現在の非現実なら If + 過去形、would + 原形。</li><li>過去の非現実なら If + had + 過去分詞、would have + 過去分詞。</li></ol>',
+      contrast:'<strong>If it rains tomorrow, ...</strong> は起こり得る予測。<strong>If it rained tomorrow, ...</strong> は起こりにくさ・仮定的な距離を含みます。<strong>unless</strong> は if ... not に近いですが、二重否定にならないよう注意します。',
+      mistake:'<strong>× If I would have time, ...</strong><br>通常の if節には would を置きません。would は主節に置きます。<br><strong>× If I was you, ...</strong><br>口語では聞かれますが、仮定法では定型的に <em>If I were you</em> が標準です。',
+      reading:'<p><strong>混合仮定：</strong><em>If I had taken the job, I would live in London now.</em> は過去の選択が現在の状態に及ぼす仮定です。if節と主節が指す時間が異なることがあります。</p><p><strong>倒置：</strong><em>Had I known, ...</em> は <em>If I had known, ...</em> の if を省いた硬い表現です。[[emphasis-and-inversion|倒置]]として見抜きます。</p>',
+      examples:[['If I were you, I would accept the offer.','現在の事実に反する仮定。were は主語にかかわらず使える。'],['If she had studied, she would have passed.','過去の事実に反する仮定。合格しなかったことを含意する。']]
+    },
+    'participles': {
+      meaning:'[[participles|分詞]]は動詞由来の形を使って、名詞の性質・状態・動作との関係をコンパクトに表します。現在分詞 -ing は原則として能動的・進行的な関係、過去分詞は受動的・完了後の状態を表します。<br><br><em>a growing market</em> は「成長している市場」、<em>a broken window</em> は「壊された／壊れた窓」です。ただし過去分詞は受動だけでなく、<em>a fallen leaf</em> のように自動詞の完了結果も表せます。',
+      structure:'<p><strong>名詞を修飾する位置：</strong>短い分詞は名詞の前、説明が長い分詞句は名詞の後ろに置くことが多いです。</p><ol><li>-ing なら、その名詞が動作をしている側か確認する。</li><li>過去分詞なら、その名詞が動作を受けたか、動作を終えた状態か確認する。</li><li>名詞の後ろの分詞句は、[[relative-clauses|関係詞節]]を縮めた形かを考える。</li></ol>',
+      contrast:'<strong>boring / bored：</strong>boring は退屈させる性質、bored は退屈している状態。<strong>rising / risen：</strong>rising prices は上昇中の価格、risen prices は上昇した後の価格です。動作との時間関係を区別します。',
+      mistake:'<strong>× a breaking window</strong><br>「割れた窓」なら通常 <em>a broken window</em>。breaking は割れている途中の窓という特殊な意味になります。<br><strong>× I am interesting.</strong><br>人の感情なら通常 <em>I am interested.</em> を使います。',
+      reading:'<p><strong>後置分詞：</strong><em>The people waiting outside</em> は <em>the people who are waiting outside</em>、<em>the documents submitted yesterday</em> は <em>the documents that were submitted yesterday</em> に近い形です。</p><p><strong>受動態との見分け：</strong>be + 過去分詞が文の述語なら受動態・状態、名詞を修飾していれば分詞です。どの名詞を説明しているかから判断します。</p>',
+      examples:[['The growing market attracts investors.','growing は market が成長する能動的関係を表す。'],['The documents submitted yesterday are being reviewed.','submitted yesterday は documents を後ろから修飾する過去分詞句。']]
+    },
+    'participial-clauses': {
+      meaning:'[[participial-clauses|分詞構文]]は、接続詞を含む副詞節を短くして、主節に時間・理由・条件・付帯状況を添える表現です。文頭の -ing や過去分詞を見たら、単なる名詞修飾ではなく、主節全体にどういう関係を加えているかを考えます。<br><br>最も重要な原則は、分詞構文の意味上の主語が原則として主節の主語と一致することです。<em>Walking home, I met Ken.</em> なら、歩いていたのも会ったのも I です。',
+      structure:'<p><strong>省略された副詞節を復元する：</strong>接続詞・主語・be動詞などが省略されていることがあります。文脈に合う接続詞を補ってみます。</p><ol><li>分詞構文の直後に来る主節の主語を確認する。</li><li>when / because / if / while / although のどれを補うと自然かを考える。</li><li>過去分詞で始まる場合は、主節主語がその動作を受ける関係か確認する。</li></ol>',
+      contrast:'<strong>Seeing the sign, I stopped.</strong> は「標識を見て」。<strong>Seen from the hill, the town looks small.</strong> は「丘から見ると」で、town が seen の受け手です。<strong>Having finished</strong> は主節より前に完了したことを明示します。',
+      mistake:'<strong>× Walking down the street, the trees looked beautiful.</strong><br>歩いていたのは trees になってしまう懸垂分詞です。<em>Walking down the street, I found the trees beautiful.</em> のように主語を合わせます。',
+      reading:'<p><strong>独立分詞構文：</strong><em>Weather permitting, ...</em> や <em>All things considered, ...</em> のように、分詞構文側に独自の主語を持つ定型表現もあります。原則の例外としてまとまりで覚えます。</p><p><strong>接続詞を残す形：</strong><em>While waiting for the bus</em> のように接続詞を残すと、時間・譲歩の意味がより明確になります。</p>',
+      examples:[['Walking to work, I saw John.','Walking の意味上の主語は主節の I。'],['Based on the report, we changed the plan.','Based on は「報告書に基づいて」という過去分詞由来の定型句。']]
+    },
+    'conjunctions': {
+      meaning:'[[conjunctions|接続詞]]は、語と語ではなく、原則として「主語 + 動詞」を含む節どうしを結びます。理由・譲歩・条件・時・結果といった論理関係を明示するため、長い英文を正確に読むうえで重要です。<br><br>従属接続詞 because、although、if、when の後には節が続きます。and / but / or のような等位接続詞は、文法的に同じ働きをする要素を対等に結びます。どの単位を結んでいるかを確認します。',
+      structure:'<p><strong>接続詞の後ろを確認する：</strong>接続詞の直後に主語と動詞があれば節、名詞だけなら[[prepositions|前置詞]]の可能性が高いです。</p><ol><li>接続詞が導く節の始まりと終わりを括る。</li><li>主節との関係が理由・譲歩・条件・時間のどれかを決める。</li><li>文頭の従属節の後には、通常コンマで主節との境目を示す。</li></ol>',
+      contrast:'<strong>because / because of：</strong>because + 節、because of + 名詞。<strong>although / despite：</strong>although + 節、despite / in spite of + 名詞・動名詞。<strong>so / because：</strong>so は結果を導き、because は理由を導きます。',
+      mistake:'<strong>× Because of it was raining, we stayed home.</strong><br>was raining を含む節なので because を使います。<br><strong>× Although but he was tired, ...</strong><br>although 自体が譲歩を示すため、but を重ねません。',
+      reading:'<p><strong>接続詞の省略・倒置：</strong>硬い文体では <em>Should you need help, ...</em> のように if が省略されることがあります。節の語順が疑問文型でも、質問ではなく条件を表す場合があります。</p><p><strong>名詞節の that：</strong>that は「〜ということ」を導くこともあります。関係代名詞 that と区別するには、that の後の節に欠けた要素があるかを確認します。</p>',
+      examples:[['Although it was late, we continued the discussion.','although が譲歩の節を導き、主節との対比を作る。'],['We stayed inside because it was raining.','because の後には S + V を備えた理由の節が来る。']]
+    },
+    'prepositions': {
+      meaning:'[[prepositions|前置詞]]は、名詞句をほかの語句へ結び付け、場所・時間・方向・原因・手段・抽象的関係を示します。日本語の助詞に近い働きをしますが、英語では動詞や形容詞と結び付く慣用的な組み合わせとして覚える必要があります。<br><br>前置詞の後ろには名詞、代名詞、または動名詞が来ます。<em>to</em> は不定詞の印にも前置詞にもなるため、後ろが原形動詞か名詞相当語かを必ず確認します。',
+      structure:'<p><strong>前置詞句：</strong>前置詞 + 名詞句のまとまりが、動詞・名詞・形容詞を修飾します。長い文では前置詞句を一度括って骨格から外すと主語と動詞が見えます。</p><ol><li>前置詞の後ろが名詞相当語句か確認する。</li><li>その前置詞句が、どの動詞・名詞・形容詞にかかるかを決める。</li><li>動詞・形容詞と固定で結ぶ前置詞か、場所・時間の自由な情報かを区別する。</li></ol>',
+      contrast:'<strong>in / on / at：</strong>in は空間・期間の内部、on は表面・曜日、at は点としての場所・時刻を捉えるのが基本です。<strong>by / until：</strong>by は期限までに完了、until はその時点まで継続を表します。',
+      mistake:'<strong>× She is good at to speak English.</strong><br>at は前置詞なので動詞なら speaking。<br><strong>× I am married with him.</strong><br>married は通常 <em>married to</em>。前置詞は日本語訳ではなく語の結び付きで覚えます。',
+      reading:'<p><strong>to の判定：</strong><em>plan to leave</em> は to不定詞で後ろは原形。<em>look forward to meeting</em> は to が前置詞で後ろは動名詞です。直前の語がどの型を取るかから判断します。</p><p><strong>句動詞：</strong>depend on、apply for、be responsible for の前置詞は意味の中心です。前置詞だけを直訳せず、まとまりを一語の語彙として扱います。</p>',
+      examples:[['He is responsible for managing the budget.','for の後なので managing。be responsible for を一まとまりで覚える。'],['The meeting starts at nine on Monday.','at は時刻、on は曜日。時間を点・面として捉える違い。']]
+    },
+    'comparisons': {
+      meaning:'[[comparisons|比較]]は、二つ以上の対象について程度・量・順序を比べる表現です。比較級・最上級だけでなく、as ... as、less、the 比較級 ..., the 比較級 ...、倍数表現など多様な形があります。<br><br>比較で最も大切なのは、何と何を同じ観点で比べているかです。比較対象の種類や文法上の形がそろっていないと、意味が不自然になります。than 以下は省略されることもあるため、補われた比較対象を文脈から復元します。',
+      structure:'<p><strong>比較の骨組み：</strong>比較級 + than、as + 原級 + as、the + 最上級 + 範囲 を基本形として認識します。</p><ol><li>比較される性質・量を表す形容詞または副詞を探す。</li><li>than / as / in / of の後ろにある比較対象・範囲を確認する。</li><li>主語・目的語など、同じ役割どうしが比較されているか確認する。</li></ol>',
+      contrast:'<strong>more / -er：</strong>短い語は faster、長い語は more efficient が基本ですが、more careful のような例外もあります。<strong>fewer / less：</strong>数えられる複数名詞には fewer、不可算名詞には less を使います。',
+      mistake:'<strong>× This car is more faster.</strong><br>比較級を二重にしません。<em>faster</em> または <em>more fast</em> ではなく前者が自然です。<br><strong>× He is the taller in the class.</strong><br>最上級は通常 <em>the tallest</em>。範囲を示す in the class も必要です。',
+      reading:'<p><strong>as ... as：</strong>否定では <em>not as / so ... as</em> が「〜ほど…でない」。<em>as many as</em> は数、<em>as much as</em> は量を比べます。</p><p><strong>the 比較級, the 比較級：</strong><em>The more you practice, the better you become.</em> は「練習すればするほど、上達する」。二つの変化の相関を表します。</p>',
+      examples:[['This method is more efficient than the old one.','method と old one を同じ効率の観点で比較する。'],['The more carefully you read, the fewer mistakes you make.','carefully は読み方、fewer は可算名詞 mistakes の数を比べる。']]
+    },
+    'questions-and-negatives': {
+      meaning:'[[questions-and-negatives|疑問文・否定文]]では、文の時制・肯定否定を担う「操作語」を文頭へ出す、または not を付けます。be動詞・助動詞があればそれを使い、一般動詞しかなければ do / does / did を補います。<br><br>英語では語順が情報の役割を示すため、疑問文でも主語を尋ねる場合と目的語・場所などを尋ねる場合で形が異なります。do を置くかどうかは、疑問詞が文中で何の役割をしているかで決まります。',
+      structure:'<p><strong>操作語を探す：</strong>be、can、will、have などがあれば前へ出し、なければ do を置きます。</p><ol><li>文の時制を担う語を一つ決める。</li><li>一般動詞なら do / does / did を選び、本動詞を原形に戻す。</li><li>who / what が主語そのものなら、通常 do を置かず語順も変えない。</li></ol>',
+      contrast:'<strong>Who called you?</strong> は who が主語なので did は不要。<strong>Who did you call?</strong> は who が目的語なので did が必要です。<strong>not ... any</strong> と <strong>no</strong> は似ていますが、二重否定を避けます。',
+      mistake:'<strong>× Why did he went home?</strong><br>did が過去を担うので go は原形です。<br><strong>× Who did call you?</strong><br>通常は <em>Who called you?</em>。did を入れると「いったい誰が」と強調する特殊な形になります。',
+      reading:'<p><strong>付加疑問：</strong><em>You are coming, are not you?</em> のように、前半が肯定なら後半は否定、前半が否定なら後半は肯定が基本です。相手の同意を求める機能を持ちます。</p><p><strong>否定の範囲：</strong><em>All students did not pass.</em> は「全員が合格したわけではない」。<em>Not all students passed.</em> のように、not がどこまで否定するかを読み分けます。</p>',
+      examples:[['Why did the client cancel the order?','did が過去を示すため cancel は原形。'],['Who sent this email?','who が主語なので、疑問文でも sent の前に did を置かない。']]
+    },
+    'reported-speech': {
+      meaning:'[[reported-speech|間接話法]]は、他人の発言・質問・依頼を、引用符を使わず自分の文の一部として伝える表現です。発言内容を誰がいつの立場から伝えるかによって、時制・代名詞・指示語・時を表す語が変わることがあります。<br><br>過去の伝達動詞 said / told の後では、内容節の時制を一段過去へずらす「時制の一致」が起こりやすいですが、今も真である事実・普遍的真理では必須ではありません。機械的に変換せず、発話時と報告時の二つの視点を考えます。',
+      structure:'<p><strong>発言・質問・依頼で型を分ける：</strong>say (that) S + V、tell + 人 + (that) S + V、ask + if / whether S + V、tell / ask + 人 + to do が基本です。</p><ol><li>元の発話が平叙文・疑問文・命令文のどれかを判定する。</li><li>伝達動詞が say / tell / ask のどれかで、必要な目的語を確認する。</li><li>代名詞・時・場所の語を報告者の視点へ置き換える。</li></ol>',
+      contrast:'<strong>say / tell：</strong>say は内容を直接目的語に取り、tell は通常人を直接目的語に取ります。<em>say to me</em> は可能でも、基本は <em>tell me</em>。<strong>ask if / whether</strong> は Yes / No 疑問、疑問詞がある質問は疑問詞を残します。',
+      mistake:'<strong>× She told that she was busy.</strong><br>tell の後には通常人が必要です。<em>She told me that ...</em> または <em>She said that ...</em>。<br><strong>× He asked me where was I going.</strong><br>間接疑問では平叙文語順にして <em>where I was going</em>。',
+      reading:'<p><strong>時制の後退：</strong>直接話法の <em>I am tired</em> が、過去の報告では <em>She said that she was tired</em> になりやすい形です。ただし今も疲れていると強調する文脈なら is もあり得ます。</p><p><strong>指示語の変化：</strong>now → then、today → that day、here → there のように、報告時の視点へ移す場合があります。文脈が同じ場所・時なら必ずしも変えません。</p>',
+      examples:[['She said that she was busy.','said が過去なので、元の I am busy が was へ後退している。'],['He asked whether I was ready.','Yes / No 疑問を whether で内容節にし、語順を平叙文に戻す。']]
+    },
+    'subjunctive': {
+      meaning:'[[subjunctive|仮定法現在・要求表現]]は、要求・提案・命令・必要性・重要性を表す語の後で、that節の動詞を原形にする形式です。事実を述べる直説法ではなく、「そうあるべきだ」「そうするよう求める」という非現実的・規範的な内容を示します。<br><br>suggest、demand、recommend、insist や、essential、important、necessary などがきっかけになります。アメリカ英語では原形を使う仮定法現在、イギリス英語では should + 原形が好まれることがあります。',
+      structure:'<p><strong>trigger + that + S + 原形：</strong>that節の主語が三人称単数でも動詞に -s を付けず、be は be のままです。</p><ol><li>主節に要求・提案・必要性を表す語があるか確認する。</li><li>that節の動詞が原形か、should + 原形かを確認する。</li><li>時制ではなく「実現を求める内容」を表す形だと捉える。</li></ol>',
+      contrast:'<strong>suggest that S do</strong> は「Sがするよう提案する」。<strong>suggest that S does</strong> は通常この意味では不自然です。<strong>It is essential that S be informed.</strong> の be は受動態の原形です。',
+      mistake:'<strong>× They suggested that he takes a break.</strong><br>仮定法現在では take と原形にします。<br><strong>× I suggest him to take a break.</strong><br>suggest は通常 <em>suggest that he take</em> または <em>suggest taking</em> を使います。',
+      reading:'<p><strong>仮定法過去との違い：</strong>仮定法現在は要求・必要性、仮定法過去は現在の事実に反する仮定を表します。名前に「現在」とあっても、現在時制の意味だけを示すわけではありません。</p><p><strong>should の省略：</strong>イギリス英語では <em>It is important that he should be informed.</em> が使われます。should を見ても義務の通常用法だけで解釈しないようにします。</p>',
+      examples:[['They suggested that he take a break.','suggest の後の that節で take は原形。'],['It is essential that every member be informed.','be informed は「知らされること」の受動態原形。']]
+    },
+    'emphasis-and-inversion': {
+      meaning:'[[emphasis-and-inversion|強調・倒置]]は、通常の語順を意図的に変え、否定・限定・対比・焦点を際立たせる表現です。会話より文章語・スピーチで目立ちますが、英文読解では文頭に出た語句に引かれて主語と動詞を取り違えないことが重要です。<br><br>文頭の否定語句に伴う倒置、It is / was ... that ... の強調構文、do を使う動詞の強調が代表的です。形を知るだけでなく「何をほかの選択肢から際立たせているか」を読むことで意味が明確になります。',
+      structure:'<p><strong>否定語句の前置と倒置：</strong>Never、Rarely、Only then、Not until などが文頭に来ると、助動詞・be・have が主語の前へ出ることがあります。</p><ol><li>文頭の副詞句が否定・限定を表すか確認する。</li><li>その後の助動詞 + 主語 + 動詞原形／過去分詞を、疑問文ではなく倒置として読む。</li><li>It is / was A that ... なら、A が焦点化された要素だと確認する。</li></ol>',
+      contrast:'<strong>Never have I seen ...</strong> は現在完了の倒置。<strong>I have never seen ...</strong> と基本内容は近いですが、前者は「一度もない」を強く前面に出します。<strong>It was Ken that called me.</strong> は「電話したのはケンだ」で、Ken を対比的に強調します。',
+      mistake:'<strong>× Never I have seen such a view.</strong><br>文頭の否定語句に伴い、have を主語 I の前へ出します。<br><strong>× It was in Tokyo where I met her.</strong><br>強調構文は通常 <em>It was in Tokyo that I met her.</em>。where を使う関係詞節とは別構造です。',
+      reading:'<p><strong>only の倒置：</strong><em>Only after the meeting did I understand.</em> は「会議の後になって初めて理解した」。only が修飾する条件・時点を先に確定してから主節を読みます。</p><p><strong>do 強調：</strong><em>I do appreciate your help.</em> は通常語順のまま do を置き、「本当に感謝している」と肯定を強めます。疑問・否定の do と区別します。</p>',
+      examples:[['Never have I seen such a view.','never が文頭に出たため、have が主語 I の前に倒置する。'],['It was Ken that called me.','Ken を焦点化する強調構文。that 以下は残りの情報を述べる。']]
+    }
+  };
+  Object.entries(textbookDetail).forEach(([id, entry]) => {
+    detail[id] = { ...(detail[id] || {}), ...entry };
+  });
   const translations = {
     'We signed the contract on Monday.':'私たちは月曜日に契約書へ署名した。',
     'Did you see the email I sent?':'私が送ったメールを見ましたか。',
@@ -156,6 +357,7 @@
   const link = id => `<a class="wiki-link" href="?topic=${id}">${topics[id]?.title || id}</a>`;
   const escapeHtml = text => text.replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
   function wikiText(text) { const protectedLinks = []; let safe = escapeHtml(text).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, id, label) => { const marker = `@@WIKI_LINK_${protectedLinks.length}@@`; protectedLinks.push(`<a class="wiki-link" href="?topic=${id}">${label}</a>`); return marker; }); const names = keys.sort((a,b)=>topics[b].title.length-topics[a].title.length); names.forEach(id => { const title = topics[id].title; safe = safe.replaceAll(title, `<a class="wiki-link" href="?topic=${id}">${title}</a>`); }); protectedLinks.forEach((html, index) => { safe = safe.replace(`@@WIKI_LINK_${index}@@`, html); }); return safe; }
+  function wikiHTML(text) { return text.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, id, label) => `<a class="wiki-link" href="?topic=${id}">${label}</a>`); }
   function renderList(filter='') { const q = filter.trim().toLowerCase(); list.innerHTML = keys.filter(id => (topics[id].title + topics[id].category).toLowerCase().includes(q)).map(id => `<li><a class="${current()===id?'active':''}" href="?topic=${id}">${topics[id].title}<small>　${topics[id].category}</small></a></li>`).join('') || '<li class="empty">見つかりませんでした</li>'; }
   function current(){ const id = new URLSearchParams(location.search).get('topic'); return topics[id] ? id : 'tenses-present-perfect'; }
   let quizState = null;
@@ -166,7 +368,7 @@
   function resetQuiz(topic, previousAnswer = '') { const q = pickQuiz(topic, previousAnswer); quizState = {...q, selected:[], poolWords:shuffle(q.answer), message:'', status:''}; renderQuiz(); }
   function restartCurrentQuiz() { quizState = {...quizState, selected:[], poolWords:shuffle(quizState.answer), message:'', status:''}; renderQuiz(); }
   function chooseToken(index) { if (!quizState || quizState.status === 'success') return; const word = quizState.poolWords[index], expected = quizState.answer[quizState.selected.length]; if (word !== expected) { quizState.message = `「${word}」は次の語ではありません。日本語訳と空欄の位置を見直してください。`; quizState.status = 'error'; renderQuiz(); return; } quizState.selected.push(word); quizState.poolWords.splice(index, 1); if (quizState.selected.length === quizState.answer.length) { quizState.message = '正解です！英文を完成できました。'; quizState.status = 'success'; } else { quizState.message = '正解です。次の語を選びましょう。'; quizState.status = ''; } renderQuiz(); }
-  function renderArticle(){ const id=current(), t=topics[id], d=detail[id], backlinks=keys.filter(key=>topics[key].related.includes(id)); const examples=d?.examples || [t.example]; document.title=`${t.title} | 英文法Wiki | 暗記無双`; article.innerHTML=`<div class="breadcrumb"><a href="anki-musou.html">暗記無双</a> / 英文法Wiki / ${t.category}</div><h1>${t.title}</h1><p class="lead">${wikiText(t.lead)}</p><div class="note"><strong>まずここを押さえる</strong><br>${wikiText(t.point)}</div><h2>形</h2><div class="formula">${escapeHtml(t.pattern)}</div>${d?`<h2>意味と使い分け</h2><p>${d.meaning}</p><div class="article-grid"><section><h3>似た形との違い</h3><p>${d.contrast}</p></section><section><h3>よくある誤り</h3><div class="mistake">${d.mistake}</div></section></div>`:''}<h2>例文で確認する</h2>${examples.map(x=>`<div class="example"><strong>${escapeHtml(x[0])}</strong><span>訳：${escapeHtml(x[2] || translations[x[0]] || x[1])}</span>${d ? `<small>確認：${wikiText(x[2] || x[1])}</small>` : ''}</div>`).join('')}<h2>関連する文法</h2><div class="related">${t.related.map(link).join('')}</div>${backlinks.length?`<h2>この項目を参照しているページ</h2><div class="related">${backlinks.map(link).join('')}</div>`:''}${quizMarkup()}<h2>暗記無双で練習する</h2><p>Bookモードの詳細解説では、この項目が使われている文にリンクが表示されます。例文を単語帳に保存し、語順並び替えと復習に使ってください。</p>`; resetQuiz(id); }
+  function renderArticle(){ const id=current(), t=topics[id], d=detail[id], backlinks=keys.filter(key=>topics[key].related.includes(id)); const examples=d?.examples || [t.example]; document.title=`${t.title} | 英文法Wiki | 暗記無双`; article.innerHTML=`<div class="breadcrumb"><a href="anki-musou.html">暗記無双</a> / 英文法Wiki / ${t.category}</div><h1>${t.title}</h1><p class="lead">${wikiText(t.lead)}</p><div class="note"><strong>まずここを押さえる</strong><br>${wikiText(t.point)}</div><h2>形</h2><div class="formula">${escapeHtml(t.pattern)}</div>${d?`<h2>意味と使い分け</h2><p>${wikiHTML(d.meaning)}</p>${d.structure ? `<h2>構文を読む手順</h2><section class="textbook-note">${wikiHTML(d.structure)}</section>` : ''}<div class="article-grid"><section><h3>似た形との違い</h3><p>${wikiHTML(d.contrast)}</p></section><section><h3>よくある誤り</h3><div class="mistake">${wikiHTML(d.mistake)}</div></section></div>${d.reading ? `<h2>読解・英作文での判断</h2><section class="textbook-note">${wikiHTML(d.reading)}</section>` : ''}`:''}<h2>例文で確認する</h2>${examples.map(x=>`<div class="example"><strong>${escapeHtml(x[0])}</strong><span>訳：${escapeHtml(x[2] || translations[x[0]] || x[1])}</span>${d ? `<small>確認：${wikiText(x[2] || x[1])}</small>` : ''}</div>`).join('')}<h2>関連する文法</h2><div class="related">${t.related.map(link).join('')}</div>${backlinks.length?`<h2>この項目を参照しているページ</h2><div class="related">${backlinks.map(link).join('')}</div>`:''}${quizMarkup()}<h2>暗記無双で練習する</h2><p>Bookモードの詳細解説では、この項目が使われている文にリンクが表示されます。例文を単語帳に保存し、語順並び替えと復習に使ってください。</p>`; resetQuiz(id); }
   article.addEventListener('click', event => { const token = event.target.closest('[data-quiz-token]'); const action = event.target.closest('[data-quiz-action]'); if (token) chooseToken(Number(token.dataset.quizToken)); if (action && quizState) { if (action.dataset.quizAction === 'undo' && quizState.selected.length) { quizState.poolWords.push(quizState.selected.pop()); quizState.message = ''; quizState.status = ''; renderQuiz(); } if (action.dataset.quizAction === 'restart') restartCurrentQuiz(); if (action.dataset.quizAction === 'next') resetQuiz(current(), quizState.answer.join(' ')); } });
   search.addEventListener('input', e=>renderList(e.target.value)); renderList(); renderArticle();
   </script>
