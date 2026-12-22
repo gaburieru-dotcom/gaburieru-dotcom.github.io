@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+"""Generate SEO-ready vocabulary list pages and hub page from tangotyou_presets_json."""
+import html
+import json
+import pathlib
+import datetime
+
+WEB_ROOT = pathlib.Path(__file__).resolve().parents[1]
+PRESETS_DIR = WEB_ROOT.parent.parent / "tangotyou" / "tangotyou_presets_json"
+SITE_ORIGIN = "https://sbmgtech.com"
+APP_STORE_URL = "https://apps.apple.com/jp/app/id6670315761"
+TODAY = datetime.date.today().isoformat()
+
+PAGES = [
+    {
+        "slug": "vocab-toeic600.html",
+        "share_id": "TOEIC600",
+        "json_file": "toeic600.json",
+        "title": "TOEIC 600点 基礎英単語一覧（音声・赤シート・4択テスト付き）",
+        "short_title": "TOEIC 600点 基礎英単語",
+        "badge": "TOEIC 600点対策",
+        "desc": "TOEIC 600点を目指す人向けの必須英単語一覧。ブラウザで意味隠し（赤シート）・音声発音・4択テストができ、1タップでiPhoneアプリ「暗記無双」に取り込めます。",
+        "keywords": "TOEIC 600, 英単語, 一覧, 基礎, 単語帳, アプリ, 暗記無双",
+        "summary": "TOEIC L&Rテストで600点突破を目指す上で外せないビジネス・日常基礎単語を厳選収録。スキマ時間にブラウザでチェックし、覚えたくない苦手語だけアプリへ送れます。",
+    },
+    {
+        "slug": "vocab-toeic730.html",
+        "share_id": "TOEIC730",
+        "json_file": "toeic730.json",
+        "title": "TOEIC 730点 頻出英単語一覧（音声・赤シート・4択テスト付き）",
+        "short_title": "TOEIC 730点 頻出英単語",
+        "badge": "TOEIC 730点対策",
+        "desc": "TOEIC 730点突破に必要な中級・頻出英単語一覧。意味隠し・発音再生・5問ミニテストに対応し、そのままiPhoneアプリ「暗記無双」に丸ごと取り込めます。",
+        "keywords": "TOEIC 730, 英単語, 一覧, 頻出, 中級, 暗記無双",
+        "summary": "Part 5〜7の長文・メール・アナウンスで頻出する中級語彙を網羅。知らない単語だけチェックして自分専用の苦手単語帳としてアプリへインポートできます。",
+    },
+    {
+        "slug": "vocab-toeic860.html",
+        "share_id": "TOEIC860",
+        "json_file": "toeic860.json",
+        "title": "TOEIC 860点 上級英単語一覧（音声・赤シート・4択テスト付き）",
+        "short_title": "TOEIC 860点 上級英単語",
+        "badge": "TOEIC 860点対策",
+        "desc": "TOEIC 860点以上を狙う上級者向けの難関・ハイスコア英単語一覧。検索・意味隠し・音声再生付きで、アプリへの1タップ取り込みにも対応しています。",
+        "keywords": "TOEIC 860, TOEIC 900, 上級英単語, 一覧, 難単語, 暗記無双",
+        "summary": "高得点帯の壁を超えるためのビジネス上級語彙・言い換え表現を収録。未習得の単語だけをチェックして効率よくSNSロック解除クイズに組み込めます。",
+    },
+    {
+        "slug": "vocab-high-school.html",
+        "share_id": "HIGHSCHOOL",
+        "json_file": "high_school.json",
+        "title": "高校・大学受験 基礎英単語一覧（音声・赤シート・4択テスト付き）",
+        "short_title": "高校・大学受験 英単語",
+        "badge": "高校・大学受験",
+        "desc": "共通テスト・大学受験・高校英語で頻出の基礎〜標準英単語一覧。ブラウザで赤シート復習・発音チェックができ、1タップで「暗記無双」に取り込めます。",
+        "keywords": "高校英単語, 大学受験, 共通テスト, 英単語一覧, 暗記無双",
+        "summary": "高校定期テストから共通テスト・私大入試の土台となる重要英単語を収録。知らない単語だけを選んでiPhoneへ送り、通学中の聞き流しやアラーム復習に活用できます。",
+    },
+    {
+        "slug": "vocab-junior-high.html",
+        "share_id": "JUNIORHIGH",
+        "json_file": "junior_high.json",
+        "title": "中学必修 英単語一覧（音声・赤シート・4択テスト付き）",
+        "short_title": "中学必修 英単語",
+        "badge": "中学英語・やり直し",
+        "desc": "中学英語の必修英単語を一覧で総復習。発音再生・意味隠し・4択クイズ付きで、英語のやり直しや高校入試対策に最適。1タップでアプリに取り込めます。",
+        "keywords": "中学英単語, 必修, 英単語一覧, 基礎英語, 暗記無双",
+        "summary": "英語の基礎を固める中学必修単語をまとめて確認できます。発音を聴きながら赤シートでチェックし、苦手な単語だけをアプリへ送信できます。",
+    },
+    {
+        "slug": "vocab-phrasal.html",
+        "share_id": "PHRASAL",
+        "json_file": "phrasal.json",
+        "title": "英語 重要句動詞・熟語一覧（音声・赤シート・4択テスト付き）",
+        "short_title": "重要句動詞・熟語",
+        "badge": "句動詞・熟語",
+        "desc": "会話・ニュース・TOEICでよく出る英語の句動詞・イディオム一覧。動詞＋前置詞のニュアンスを確認しながら1タップで「暗記無双」に取り込めます。",
+        "keywords": "英語 句動詞, 英熟語 一覧, イディオム, TOEIC, 暗記無双",
+        "summary": "take in, come across, look forward to など、単語単体では意味が取りにくい重要句動詞・熟語を厳選しました。",
+    },
+    {
+        "slug": "vocab-daily-travel.html",
+        "share_id": "DAILYTRAVEL",
+        "json_file": "daily_travel.json",
+        "title": "日常会話・海外旅行 英単語・フレーズ一覧（音声・赤シート付き）",
+        "short_title": "日常会話・海外旅行",
+        "badge": "日常会話・旅行",
+        "desc": "海外旅行や日常英会話ですぐ使える英単語・フレーズ一覧。音声発音の確認と赤シート復習ができ、そのままiPhoneアプリ「暗記無双」に取り込めます。",
+        "keywords": "日常英会話, 海外旅行, 英単語 一覧, フレーズ, 暗記無双",
+        "summary": "空港・ホテル・レストラン・街歩きなど、海外旅行や日常会話でそのまま役立つ実践的な表現を収録しています。",
+    },
+]
+
+COMMON_HEAD_STYLES = """
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans JP', sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
+    .topbar-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #0f172a; font-weight: 800; font-size: 15px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+    .nav-links a { color: #4338ca; text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 96px; }
+    .hero { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border-radius: 24px; padding: 28px 24px; box-shadow: 0 14px 36px rgba(79,70,229,0.22); }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    h1 { margin: 0 0 10px; font-size: clamp(22px, 3.6vw, 30px); line-height: 1.3; }
+    .hero p { margin: 0 0 18px; font-size: 14.5px; opacity: 0.94; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; border: none; }
+    .btn-white { background: #fff; color: #4338ca; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.38); }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-input { flex: 1; min-width: 200px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; }
+    .pill-btn { padding: 9px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; color: #334155; }
+    .pill-btn.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    .word-grid { display: grid; gap: 8px; margin-top: 14px; }
+    .word-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; transition: background .15s; }
+    .word-item:hover { background: #f8fafc; }
+    .word-check { width: 19px; height: 19px; accent-color: #4f46e5; cursor: pointer; flex-shrink: 0; }
+    .word-num { font-size: 12px; font-weight: 700; color: #94a3b8; width: 34px; flex-shrink: 0; }
+    .word-main { flex: 1; min-width: 0; }
+    .word-en { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .word-ja { font-size: 13.5px; color: #475569; margin-top: 2px; transition: filter .15s; }
+    .hide-meanings .word-ja { filter: blur(6px); user-select: none; cursor: pointer; }
+    .hide-meanings .word-ja.revealed { filter: none; }
+    .speak-btn { border: none; background: #eef2ff; color: #4338ca; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .quiz-box { background: linear-gradient(135deg, #eef2ff, #faf5ff); border: 1.5px solid #c7d2fe; border-radius: 18px; padding: 18px; margin-top: 20px; }
+    .choice-btn { width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .choice-btn.ok { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+    .choice-btn.ng { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+    .floating-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; width: min(620px, calc(100% - 24px)); background: #1e1b4b; color: #fff; border-radius: 18px; padding: 12px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 16px 40px rgba(15,23,42,0.35); }
+    .floating-bar.show { display: flex; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 20px; }
+    .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 18px; text-decoration: none; color: inherit; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+    .hub-card:hover { border-color: #6366f1; }
+    .hub-count { font-size: 12px; font-weight: 800; color: #4f46e5; background: #eef2ff; padding: 3px 9px; border-radius: 999px; display: inline-block; }
+  </style>
+"""
+
+
+def build_detail_page(cfg: dict) -> dict:
+    data = json.loads((PRESETS_DIR / cfg["json_file"]).read_text(encoding="utf-8"))
+    words = [w for w in data.get("words", []) if w.get("word") and w.get("meaning")]
+    count = len(words)
+    canonical = f"{SITE_ORIGIN}/{cfg['slug']}"
+    share_url = f"{SITE_ORIGIN}/s/{cfg['share_id']}"
+
+    item_list_elements = [
+        {"@type": "ListItem", "position": idx + 1, "name": f"{w['word']}（{w['meaning']}）"}
+        for idx, w in enumerate(words[:50])
+    ]
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "ItemList",
+                    "name": cfg["short_title"],
+                    "url": canonical,
+                    "numberOfItems": count,
+                    "itemListElement": item_list_elements,
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": f"{cfg['short_title']}（全{count}語）は無料でアプリに取り込めますか？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": f"はい。ページ上部の「暗記無双に取り込む」ボタンから、全{count}語をそのまま無料iPhoneアプリ「暗記無双」へ1タップで追加できます。",
+                            },
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "覚えていない単語だけを選んでアプリに送ることはできますか？",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "はい。各単語の左にあるチェックボックスで未習得の単語だけを選択し、画面下の「選んだ単語を暗記無双へ送る」を押すと自分専用の単語帳として取り込めます。",
+                            },
+                        },
+                    ],
+                },
+            ],
+        },
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+
+    rows_html = "\n".join(
+        f"""      <div class="word-item" data-search="{html.escape((w['word'] + ' ' + w['meaning']).lower())}">
+        <input type="checkbox" class="word-check" data-w="{html.escape(w['word'])}" data-m="{html.escape(w['meaning'])}" aria-label="{html.escape(w['word'])}を選択" />
+        <div class="word-num">{idx + 1}</div>
+        <div class="word-main">
+          <div class="word-en">{html.escape(w['word'])}</div>
+          <div class="word-ja">{html.escape(w['meaning'])}</div>
+        </div>
+        <button type="button" class="speak-btn" data-speak="{html.escape(w['word'])}">🔊 発音</button>
+      </div>"""
+        for idx, w in enumerate(words)
+    )
+
+    quiz_json = json.dumps(
+        [{"w": w["word"], "m": w["meaning"]} for w in words[:200]],
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+
+    other_links = "".join(
+        f'<a class="hub-card" href="{p["slug"]}"><div style="font-weight:800;font-size:15px;">{html.escape(p["short_title"])}</div><div style="font-size:12.5px;color:#64748b;">一覧・テスト・取込 →</div></a>'
+        for p in PAGES
+        if p["slug"] != cfg["slug"]
+    )
+
+    page_html = f"""<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{html.escape(cfg['title'])} | 暗記無双</title>
+  <meta name="description" content="{html.escape(cfg['desc'])}" />
+  <meta name="keywords" content="{html.escape(cfg['keywords'])}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="icon" type="image/png" href="anki_musou_icon.png" />
+  <link rel="apple-touch-icon" href="anki_musou_icon.png" />
+  <meta name="apple-itunes-app" content="app-id=6670315761" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="自分で作る単語帳〜暗記無双〜" />
+  <meta property="og:title" content="{html.escape(cfg['title'])}" />
+  <meta property="og:description" content="{html.escape(cfg['desc'])}" />
+  <meta property="og:url" content="{canonical}" />
+  <meta property="og:image" content="{SITE_ORIGIN}/anki_musou_icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2KWG97NY59"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-2KWG97NY59');</script>
+  <script defer src="assets/js/home.js"></script>
+  <script type="application/ld+json">{json_ld}</script>
+  {COMMON_HEAD_STYLES}
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="anki-musou.html"><img src="anki_musou_icon.png" alt="暗記無双" /><span>暗記無双</span></a>
+      <nav class="nav-links">
+        <a href="vocab-lists.html">単語一覧まとめ</a>
+        <a href="vocab-check.html">30秒テスト</a>
+        <a href="discover.html">長文教材</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">{html.escape(cfg['badge'])} • 全 {count} 語</div>
+      <h1>{html.escape(cfg['short_title'])} 一覧</h1>
+      <p>{html.escape(cfg['summary'])}</p>
+      <div class="cta-row">
+        <a class="btn btn-white" href="{share_url}">📲 全{count}語を「暗記無双」に取り込む</a>
+        <a class="btn btn-ghost" href="{APP_STORE_URL}" target="_blank" rel="noopener">App Store で無料ダウンロード</a>
+      </div>
+    </section>
+
+    <section class="quiz-box" id="mini-quiz-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:15px;color:#312e81;">⚡️ この単語帳から5問ミニテスト</strong>
+        <span id="mq-prog" style="font-size:12px;font-weight:800;color:#4f46e5;">1 / 5</span>
+      </div>
+      <div id="mq-body" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <input id="vocabSearch" class="search-input" type="search" placeholder="単語や日本語の意味で絞り込み..." />
+        <button type="button" id="btnToggleHide" class="pill-btn">🔴 意味を隠す（赤シート）</button>
+        <button type="button" id="btnClearChecks" class="pill-btn">選択をクリア</button>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;color:#64748b;">
+        💡 知らない単語にチェックを入れると、画面下のボタンから<strong>選んだ単語だけ</strong>を「暗記無双」へ送れます（表示中: <span id="visibleCount">{count}</span>語）。
+      </div>
+      <div id="wordGrid" class="word-grid">
+{rows_html}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 6px;font-size:17px;">📚 他のレベル・目的別 英単語一覧</h2>
+      <div class="hub-grid">{other_links}</div>
+    </section>
+  </main>
+
+  <div id="floatingSendBar" class="floating-bar">
+    <div>
+      <div style="font-weight:800;font-size:14px;"><span id="selectedCount">0</span>語を選択中</div>
+      <div style="font-size:11.5px;opacity:0.85;">自分専用の単語帳として暗記無双へ送れます</div>
+    </div>
+    <button type="button" id="btnSendSelected" class="btn btn-white" style="padding:10px 14px;font-size:13px;">📲 選んだ単語を取り込む</button>
+  </div>
+
+  <script>
+  (function() {{
+    const listTitle = {json.dumps(cfg['short_title'] + '（抜粋）', ensure_ascii=False)};
+    const grid = document.getElementById('wordGrid');
+    const search = document.getElementById('vocabSearch');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const btnHide = document.getElementById('btnToggleHide');
+    const btnClear = document.getElementById('btnClearChecks');
+    const bar = document.getElementById('floatingSendBar');
+    const selectedCountEl = document.getElementById('selectedCount');
+    const btnSend = document.getElementById('btnSendSelected');
+
+    function updateSelectedBar() {{
+      const checked = grid.querySelectorAll('.word-check:checked');
+      selectedCountEl.textContent = String(checked.length);
+      bar.classList.toggle('show', checked.length > 0);
+    }}
+
+    grid.addEventListener('change', (e) => {{
+      if (e.target.classList.contains('word-check')) updateSelectedBar();
+    }});
+
+    grid.addEventListener('click', (e) => {{
+      const spk = e.target.closest('.speak-btn');
+      if (spk && window.speechSynthesis) {{
+        const u = new SpeechSynthesisUtterance(spk.dataset.speak || '');
+        u.lang = 'en-US';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+        return;
+      }}
+      const ja = e.target.closest('.word-ja');
+      if (ja && grid.classList.contains('hide-meanings')) {{
+        ja.classList.toggle('revealed');
+      }}
+    }});
+
+    search.addEventListener('input', () => {{
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      grid.querySelectorAll('.word-item').forEach((row) => {{
+        const ok = !q || row.dataset.search.includes(q);
+        row.style.display = ok ? 'flex' : 'none';
+        if (ok) shown++;
+      }});
+      visibleCountEl.textContent = String(shown);
+    }});
+
+    btnHide.addEventListener('click', () => {{
+      const active = grid.classList.toggle('hide-meanings');
+      btnHide.classList.toggle('active', active);
+      btnHide.textContent = active ? '👀 意味をすべて表示' : '🔴 意味を隠す（赤シート）';
+      if (!active) {{
+        grid.querySelectorAll('.word-ja.revealed').forEach((el) => el.classList.remove('revealed'));
+      }}
+    }});
+
+    btnClear.addEventListener('click', () => {{
+      grid.querySelectorAll('.word-check:checked').forEach((cb) => {{ cb.checked = false; }});
+      updateSelectedBar();
+    }});
+
+    btnSend.addEventListener('click', async () => {{
+      const checked = Array.from(grid.querySelectorAll('.word-check:checked')).slice(0, 300);
+      if (!checked.length) return;
+      btnSend.disabled = true;
+      btnSend.textContent = '送信リンクを作成中...';
+      try {{
+        const res = await fetch('{SITE_ORIGIN}/api/public-share', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{
+            title: listTitle,
+            words: checked.map((cb) => ({{ word: cb.dataset.w, meaning: cb.dataset.m }}))
+          }})
+        }});
+        const json = await res.json();
+        if (json && json.success && json.shareUrl) {{
+          window.location.href = json.shareUrl;
+        }} else {{
+          alert((json && json.error) || '取り込みリンクの作成に失敗しました。');
+        }}
+      }} catch (_) {{
+        alert('通信エラーが発生しました。少し時間をおいてお試しください。');
+      }} finally {{
+        btnSend.disabled = false;
+        btnSend.textContent = '📲 選んだ単語を取り込む';
+      }}
+    }});
+
+    // 5問ミニテスト
+    const quizData = {quiz_json};
+    const qBody = document.getElementById('mq-body');
+    const qProg = document.getElementById('mq-prog');
+    if (quizData.length >= 4) {{
+      const shuffle = (a) => {{
+        const arr = a.slice();
+        for (let i = arr.length - 1; i > 0; i--) {{
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }}
+        return arr;
+      }};
+      let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
+      function renderQ() {{
+        if (qi >= qs.length) {{
+          qProg.textContent = '完了';
+          qBody.innerHTML = `<div style="text-align:center;padding:8px 0;"><div style="font-size:24px;font-weight:900;color:#4f46e5;">${{score}} / ${{qs.length}} 正解！</div><p style="font-size:13px;color:#475569;margin:6px 0 12px;">「暗記無双」に取り込むと、InstagramやYouTubeを開く前にこの単語でロック解除テストができます。</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><a class="btn" style="background:#4f46e5;color:#fff;" href="{share_url}">📲 全{count}語を取り込む</a><button type="button" id="mq-retry" class="pill-btn">もう一度</button></div></div>`;
+          document.getElementById('mq-retry').onclick = () => {{ qs = shuffle(quizData).slice(0, 5); qi = 0; score = 0; renderQ(); }};
+          return;
+        }}
+        qProg.textContent = `${{qi + 1}} / ${{qs.length}}`;
+        const cur = qs[qi];
+        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
+        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${{cur.w}}</div><div id="mq-choices"></div>`;
+        const box = document.getElementById('mq-choices');
+        let locked = false;
+        choices.forEach((ch) => {{
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice-btn';
+          b.textContent = ch;
+          b.onclick = () => {{
+            if (locked) return;
+            locked = true;
+            if (ch === cur.m) {{ b.classList.add('ok'); score++; }}
+            else {{
+              b.classList.add('ng');
+              Array.from(box.children).forEach((x) => {{ if (x.textContent === cur.m) x.classList.add('ok'); }});
+            }}
+            setTimeout(() => {{ qi++; renderQ(); }}, 600);
+          }};
+          box.appendChild(b);
+        }});
+      }}
+      renderQ();
+    }}
+  }})();
+  </script>
+</body>
+</html>
+"""
+    (WEB_ROOT / cfg["slug"]).write_text(page_html, encoding="utf-8")
+    return {"slug": cfg["slug"], "short_title": cfg["short_title"], "badge": cfg["badge"], "count": count, "share_id": cfg["share_id"], "desc": cfg["desc"]}
+
+
+def build_hub_page(items: list):
+    canonical = f"{SITE_ORIGIN}/vocab-lists.html"
+    cards_html = "\n".join(
+        f"""      <div class="hub-card">
+        <div>
+          <span class="hub-count">{html.escape(it['badge'])} • {it['count']}語</span>
+          <h2 style="margin:8px 0 6px;font-size:18px;">{html.escape(it['short_title'])}</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">{html.escape(it['desc'])}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="{it['slug']}">一覧・テストを見る</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="{SITE_ORIGIN}/s/{it['share_id']}">📲 アプリへ取込</a>
+        </div>
+      </div>"""
+        for it in items
+    )
+
+    hub_html = f"""<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>無料・レベル別 英単語一覧まとめ（TOEIC・大学受験・中学・句動詞）| 暗記無双</title>
+  <meta name="description" content="TOEIC 600/730/860、大学受験、中学必修、句動詞、日常英会話の英単語一覧まとめ。ブラウザで音声・赤シート・4択テストを試して、1タップでiPhoneアプリ「暗記無双」に取り込めます。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="icon" type="image/png" href="anki_musou_icon.png" />
+  <link rel="apple-touch-icon" href="anki_musou_icon.png" />
+  <meta name="apple-itunes-app" content="app-id=6670315761" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="無料・レベル別 英単語一覧まとめ | 暗記無双" />
+  <meta property="og:description" content="TOEIC・大学受験・中学英語・句動詞の英単語をブラウザで確認し、そのままiPhoneアプリ「暗記無双」に取り込めます。" />
+  <meta property="og:url" content="{canonical}" />
+  <meta property="og:image" content="{SITE_ORIGIN}/anki_musou_icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2KWG97NY59"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-2KWG97NY59');</script>
+  <script defer src="assets/js/home.js"></script>
+  {COMMON_HEAD_STYLES}
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="anki-musou.html"><img src="anki_musou_icon.png" alt="暗記無双" /><span>暗記無双</span></a>
+      <nav class="nav-links">
+        <a href="anki-musou.html">アプリ紹介</a>
+        <a href="vocab-check.html">30秒レベル診断</a>
+        <a href="discover.html">長文教材</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">📚 登録不要・無料公開</div>
+      <h1>レベル別・目的別 英単語一覧まとめ</h1>
+      <p>ブラウザで発音・赤シート暗記・4択テストを試して、気に入った単語帳や知らない単語だけをそのままiPhoneアプリ「暗記無双」に取り込めます。</p>
+      <div class="cta-row">
+        <a class="btn btn-white" href="{APP_STORE_URL}" target="_blank" rel="noopener">App Store で「暗記無双」を入手</a>
+        <a class="btn btn-ghost" href="vocab-check.html">30秒 英単語レベル診断へ</a>
+      </div>
+    </section>
+    <section class="hub-grid">
+{cards_html}
+    </section>
+  </main>
+</body>
+</html>
+"""
+    (WEB_ROOT / "vocab-lists.html").write_text(hub_html, encoding="utf-8")
+
+
+def update_sitemap(slugs: list):
+    sitemap_path = WEB_ROOT / "sitemap.xml"
+    text = sitemap_path.read_text(encoding="utf-8")
+    additions = []
+    for slug in slugs:
+        loc = f"{SITE_ORIGIN}/{slug}"
+        if loc in text:
+            continue
+        additions.append(
+            f"""  <url>
+    <loc>{loc}</loc>
+    <lastmod>{TODAY}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>"""
+        )
+    if additions:
+        text = text.replace("</urlset>", "\n".join(additions) + "\n</urlset>")
+        sitemap_path.write_text(text, encoding="utf-8")
+
+
+def main():
+    items = [build_detail_page(cfg) for cfg in PAGES]
+    build_hub_page(items)
+    update_sitemap(["vocab-lists.html"] + [cfg["slug"] for cfg in PAGES])
+    print(f"Generated vocab-lists.html + {len(items)} vocab pages.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>無料・レベル別 英単語一覧まとめ（TOEIC・大学受験・中学・句動詞）| 暗記無双</title>
+  <meta name="description" content="TOEIC 600/730/860、大学受験、中学必修、句動詞、日常英会話の英単語一覧まとめ。ブラウザで音声・赤シート・4択テストを試して、1タップでiPhoneアプリ「暗記無双」に取り込めます。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sbmgtech.com/vocab-lists.html" />
+  <link rel="icon" type="image/png" href="anki_musou_icon.png" />
+  <link rel="apple-touch-icon" href="anki_musou_icon.png" />
+  <meta name="apple-itunes-app" content="app-id=6670315761" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="無料・レベル別 英単語一覧まとめ | 暗記無双" />
+  <meta property="og:description" content="TOEIC・大学受験・中学英語・句動詞の英単語をブラウザで確認し、そのままiPhoneアプリ「暗記無双」に取り込めます。" />
+  <meta property="og:url" content="https://sbmgtech.com/vocab-lists.html" />
+  <meta property="og:image" content="https://sbmgtech.com/anki_musou_icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2KWG97NY59"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2KWG97NY59');</script>
+  <script defer src="assets/js/home.js"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans JP', sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
+    .topbar-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #0f172a; font-weight: 800; font-size: 15px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+    .nav-links a { color: #4338ca; text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 96px; }
+    .hero { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border-radius: 24px; padding: 28px 24px; box-shadow: 0 14px 36px rgba(79,70,229,0.22); }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    h1 { margin: 0 0 10px; font-size: clamp(22px, 3.6vw, 30px); line-height: 1.3; }
+    .hero p { margin: 0 0 18px; font-size: 14.5px; opacity: 0.94; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; border: none; }
+    .btn-white { background: #fff; color: #4338ca; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.38); }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-input { flex: 1; min-width: 200px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; }
+    .pill-btn { padding: 9px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; color: #334155; }
+    .pill-btn.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    .word-grid { display: grid; gap: 8px; margin-top: 14px; }
+    .word-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; transition: background .15s; }
+    .word-item:hover { background: #f8fafc; }
+    .word-check { width: 19px; height: 19px; accent-color: #4f46e5; cursor: pointer; flex-shrink: 0; }
+    .word-num { font-size: 12px; font-weight: 700; color: #94a3b8; width: 34px; flex-shrink: 0; }
+    .word-main { flex: 1; min-width: 0; }
+    .word-en { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .word-ja { font-size: 13.5px; color: #475569; margin-top: 2px; transition: filter .15s; }
+    .hide-meanings .word-ja { filter: blur(6px); user-select: none; cursor: pointer; }
+    .hide-meanings .word-ja.revealed { filter: none; }
+    .speak-btn { border: none; background: #eef2ff; color: #4338ca; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .quiz-box { background: linear-gradient(135deg, #eef2ff, #faf5ff); border: 1.5px solid #c7d2fe; border-radius: 18px; padding: 18px; margin-top: 20px; }
+    .choice-btn { width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .choice-btn.ok { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+    .choice-btn.ng { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+    .floating-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; width: min(620px, calc(100% - 24px)); background: #1e1b4b; color: #fff; border-radius: 18px; padding: 12px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 16px 40px rgba(15,23,42,0.35); }
+    .floating-bar.show { display: flex; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 20px; }
+    .hub-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 18px; text-decoration: none; color: inherit; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+    .hub-card:hover { border-color: #6366f1; }
+    .hub-count { font-size: 12px; font-weight: 800; color: #4f46e5; background: #eef2ff; padding: 3px 9px; border-radius: 999px; display: inline-block; }
+  </style>
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="anki-musou.html"><img src="anki_musou_icon.png" alt="暗記無双" /><span>暗記無双</span></a>
+      <nav class="nav-links">
+        <a href="anki-musou.html">アプリ紹介</a>
+        <a href="vocab-check.html">30秒レベル診断</a>
+        <a href="discover.html">長文教材</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">📚 登録不要・無料公開</div>
+      <h1>レベル別・目的別 英単語一覧まとめ</h1>
+      <p>ブラウザで発音・赤シート暗記・4択テストを試して、気に入った単語帳や知らない単語だけをそのままiPhoneアプリ「暗記無双」に取り込めます。</p>
+      <div class="cta-row">
+        <a class="btn btn-white" href="https://apps.apple.com/jp/app/id6670315761" target="_blank" rel="noopener">App Store で「暗記無双」を入手</a>
+        <a class="btn btn-ghost" href="vocab-check.html">30秒 英単語レベル診断へ</a>
+      </div>
+    </section>
+    <section class="hub-grid">
+      <div class="hub-card">
+        <div>
+          <span class="hub-count">TOEIC 600点対策 • 495語</span>
+          <h2 style="margin:8px 0 6px;font-size:18px;">TOEIC 600点 基礎英単語</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">TOEIC 600点を目指す人向けの必須英単語一覧。ブラウザで意味隠し（赤シート）・音声発音・4択テストができ、1タップでiPhoneアプリ「暗記無双」に取り込めます。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="vocab-toeic600.html">一覧・テストを見る</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="https://sbmgtech.com/s/TOEIC600">📲 アプリへ取込</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <div>
+          <span class="hub-count">TOEIC 730点対策 • 900語</span>
+          <h2 style="margin:8px 0 6px;font-size:18px;">TOEIC 730点 頻出英単語</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">TOEIC 730点突破に必要な中級・頻出英単語一覧。意味隠し・発音再生・5問ミニテストに対応し、そのままiPhoneアプリ「暗記無双」に丸ごと取り込めます。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="vocab-toeic730.html">一覧・テストを見る</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="https://sbmgtech.com/s/TOEIC730">📲 アプリへ取込</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <div>
+          <span class="hub-count">TOEIC 860点対策 • 1600語</span>
+          <h2 style="margin:8px 0 6px;font-size:18px;">TOEIC 860点 上級英単語</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">TOEIC 860点以上を狙う上級者向けの難関・ハイスコア英単語一覧。検索・意味隠し・音声再生付きで、アプリへの1タップ取り込みにも対応しています。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="vocab-toeic860.html">一覧・テストを見る</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="https://sbmgtech.com/s/TOEIC860">📲 アプリへ取込</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <div>
+          <span class="hub-count">高校・大学受験 • 617語</span>
+          <h2 style="margin:8px 0 6px;font-size:18px;">高校・大学受験 英単語</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">共通テスト・大学受験・高校英語で頻出の基礎〜標準英単語一覧。ブラウザで赤シート復習・発音チェックができ、1タップで「暗記無双」に取り込めます。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="vocab-high-school.html">一覧・テストを見る</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="https://sbmgtech.com/s/HIGHSCHOOL">📲 アプリへ取込</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <div>
+          <span class="hub-count">中学英語・やり直し • 1222語</span>
+          <h2 style="margin:8px 0 6px;font-size:18px;">中学必修 英単語</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">中学英語の必修英単語を一覧で総復習。発音再生・意味隠し・4択クイズ付きで、英語のやり直しや高校入試対策に最適。1タップでアプリに取り込めます。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="vocab-junior-high.html">一覧・テストを見る</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="https://sbmgtech.com/s/JUNIORHIGH">📲 アプリへ取込</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <div>
+          <span class="hub-count">句動詞・熟語 • 140語</span>
+          <h2 style="margin:8px 0 6px;font-size:18px;">重要句動詞・熟語</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">会話・ニュース・TOEICでよく出る英語の句動詞・イディオム一覧。動詞＋前置詞のニュアンスを確認しながら1タップで「暗記無双」に取り込めます。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="vocab-phrasal.html">一覧・テストを見る</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="https://sbmgtech.com/s/PHRASAL">📲 アプリへ取込</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <div>
+          <span class="hub-count">日常会話・旅行 • 291語</span>
+          <h2 style="margin:8px 0 6px;font-size:18px;">日常会話・海外旅行</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">海外旅行や日常英会話ですぐ使える英単語・フレーズ一覧。音声発音の確認と赤シート復習ができ、そのままiPhoneアプリ「暗記無双」に取り込めます。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="vocab-daily-travel.html">一覧・テストを見る</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="https://sbmgtech.com/s/DAILYTRAVEL">📲 アプリへ取込</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
