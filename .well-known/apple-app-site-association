@@ -3,8 +3,12 @@
     "apps": [],
     "details": [
       {
+        "appID": "29MM5CLFW4.com.keita.tangotyou",
+        "paths": [ "/s/*", "/invite/*" ]
+      },
+      {
         "appID": "GRR39JR3V2.keita.torerink",
-        "paths": [ "*" ]
+        "paths": [ "NOT /s/*", "NOT /invite/*", "*" ]
       }
     ]
   }
