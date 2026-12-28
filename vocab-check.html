@@ -198,6 +198,9 @@
     button:disabled {cursor:default}
     .opt-btn,.btn-retry,.start-cta,.quiz-speak {min-height:44px}
     .fallback {background:#fff;padding:20px;margin-top:12px}
+    /* Keep the practice session unobstructed; the optional install link appears in results. */
+    body .kp-sticky-bar { display:none !important; }
+    body.kp-has-sticky { padding-bottom:0 !important; }
     @media(max-width:680px){.tier-grid{grid-template-columns:1fr}.stage-card{padding:18px 14px}.wrap{padding-inline:16px}.review-item .tag{float:none;display:block}.quiz-top{flex-wrap:wrap}}
   </style>
 </head>
