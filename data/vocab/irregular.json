@@ -1,0 +1,299 @@
+{
+  "words": [
+    {
+      "word": "be",
+      "meaning": "〜である（was/were・been）",
+      "example": "I was at home yesterday."
+    },
+    {
+      "word": "become",
+      "meaning": "〜になる（became・become）",
+      "example": "She became a teacher."
+    },
+    {
+      "word": "begin",
+      "meaning": "始める（began・begun）",
+      "example": "The lesson began at nine."
+    },
+    {
+      "word": "break",
+      "meaning": "壊す（broke・broken）",
+      "example": "He broke the cup."
+    },
+    {
+      "word": "bring",
+      "meaning": "持ってくる（brought・brought）",
+      "example": "I brought some fruit."
+    },
+    {
+      "word": "build",
+      "meaning": "建てる（built・built）",
+      "example": "They built a small house."
+    },
+    {
+      "word": "buy",
+      "meaning": "買う（bought・bought）",
+      "example": "We bought a bicycle."
+    },
+    {
+      "word": "catch",
+      "meaning": "捕まえる（caught・caught）",
+      "example": "He caught the ball."
+    },
+    {
+      "word": "choose",
+      "meaning": "選ぶ（chose・chosen）",
+      "example": "She chose the blue one."
+    },
+    {
+      "word": "come",
+      "meaning": "来る（came・come）",
+      "example": "They came to our town."
+    },
+    {
+      "word": "cut",
+      "meaning": "切る（cut・cut）",
+      "example": "I cut the paper."
+    },
+    {
+      "word": "do",
+      "meaning": "する（did・done）",
+      "example": "I did my homework."
+    },
+    {
+      "word": "draw",
+      "meaning": "描く（drew・drawn）",
+      "example": "She drew a horse."
+    },
+    {
+      "word": "drink",
+      "meaning": "飲む（drank・drunk）",
+      "example": "We drank some tea."
+    },
+    {
+      "word": "drive",
+      "meaning": "運転する（drove・driven）",
+      "example": "He drove to the station."
+    },
+    {
+      "word": "eat",
+      "meaning": "食べる（ate・eaten）",
+      "example": "I ate a sandwich."
+    },
+    {
+      "word": "fall",
+      "meaning": "落ちる（fell・fallen）",
+      "example": "A leaf fell from the tree."
+    },
+    {
+      "word": "feel",
+      "meaning": "感じる（felt・felt）",
+      "example": "I felt tired last night."
+    },
+    {
+      "word": "find",
+      "meaning": "見つける（found・found）",
+      "example": "She found her glasses."
+    },
+    {
+      "word": "fly",
+      "meaning": "飛ぶ（flew・flown）",
+      "example": "The bird flew away."
+    },
+    {
+      "word": "forget",
+      "meaning": "忘れる（forgot・forgotten）",
+      "example": "I forgot the time."
+    },
+    {
+      "word": "get",
+      "meaning": "得る・手に入れる（got・got/gotten）",
+      "example": "We got a message."
+    },
+    {
+      "word": "give",
+      "meaning": "与える（gave・given）",
+      "example": "He gave me a pen."
+    },
+    {
+      "word": "go",
+      "meaning": "行く（went・gone）",
+      "example": "I went to the library."
+    },
+    {
+      "word": "grow",
+      "meaning": "育つ（grew・grown）",
+      "example": "The plant grew quickly."
+    },
+    {
+      "word": "have",
+      "meaning": "持つ（had・had）",
+      "example": "We had a good lunch."
+    },
+    {
+      "word": "hear",
+      "meaning": "聞こえる（heard・heard）",
+      "example": "I heard a loud noise."
+    },
+    {
+      "word": "hold",
+      "meaning": "持つ・握る（held・held）",
+      "example": "She held my hand."
+    },
+    {
+      "word": "keep",
+      "meaning": "保つ・持ち続ける（kept・kept）",
+      "example": "He kept the old photo."
+    },
+    {
+      "word": "know",
+      "meaning": "知る（knew・known）",
+      "example": "I knew the answer."
+    },
+    {
+      "word": "leave",
+      "meaning": "去る（left・left）",
+      "example": "We left the park at five."
+    },
+    {
+      "word": "lend",
+      "meaning": "貸す（lent・lent）",
+      "example": "She lent me a pencil."
+    },
+    {
+      "word": "let",
+      "meaning": "〜させる（let・let）",
+      "example": "They let us use the room."
+    },
+    {
+      "word": "lose",
+      "meaning": "なくす（lost・lost）",
+      "example": "I lost my ticket."
+    },
+    {
+      "word": "make",
+      "meaning": "作る（made・made）",
+      "example": "We made cookies."
+    },
+    {
+      "word": "meet",
+      "meaning": "会う（met・met）",
+      "example": "I met him after school."
+    },
+    {
+      "word": "pay",
+      "meaning": "支払う（paid・paid）",
+      "example": "She paid for the meal."
+    },
+    {
+      "word": "put",
+      "meaning": "置く（put・put）",
+      "example": "He put the book on the desk."
+    },
+    {
+      "word": "read",
+      "meaning": "読む（read・read）",
+      "example": "I read the news yesterday."
+    },
+    {
+      "word": "ride",
+      "meaning": "乗る（rode・ridden）",
+      "example": "We rode our bikes."
+    },
+    {
+      "word": "run",
+      "meaning": "走る（ran・run）",
+      "example": "He ran to the bus stop."
+    },
+    {
+      "word": "say",
+      "meaning": "言う（said・said）",
+      "example": "She said hello."
+    },
+    {
+      "word": "see",
+      "meaning": "見る（saw・seen）",
+      "example": "I saw a rainbow."
+    },
+    {
+      "word": "sell",
+      "meaning": "売る（sold・sold）",
+      "example": "They sold their old car."
+    },
+    {
+      "word": "send",
+      "meaning": "送る（sent・sent）",
+      "example": "He sent a letter."
+    },
+    {
+      "word": "sing",
+      "meaning": "歌う（sang・sung）",
+      "example": "We sang together."
+    },
+    {
+      "word": "sit",
+      "meaning": "座る（sat・sat）",
+      "example": "I sat near the window."
+    },
+    {
+      "word": "sleep",
+      "meaning": "眠る（slept・slept）",
+      "example": "She slept well."
+    },
+    {
+      "word": "speak",
+      "meaning": "話す（spoke・spoken）",
+      "example": "He spoke slowly."
+    },
+    {
+      "word": "stand",
+      "meaning": "立つ（stood・stood）",
+      "example": "We stood by the door."
+    },
+    {
+      "word": "swim",
+      "meaning": "泳ぐ（swam・swum）",
+      "example": "They swam in the ocean."
+    },
+    {
+      "word": "take",
+      "meaning": "取る（took・taken）",
+      "example": "I took a picture."
+    },
+    {
+      "word": "teach",
+      "meaning": "教える（taught・taught）",
+      "example": "She taught us math."
+    },
+    {
+      "word": "tell",
+      "meaning": "伝える（told・told）",
+      "example": "He told me a story."
+    },
+    {
+      "word": "think",
+      "meaning": "考える（thought・thought）",
+      "example": "I thought about your idea."
+    },
+    {
+      "word": "understand",
+      "meaning": "理解する（understood・understood）",
+      "example": "She understood the question."
+    },
+    {
+      "word": "wear",
+      "meaning": "身につける（wore・worn）",
+      "example": "I wore a jacket."
+    },
+    {
+      "word": "win",
+      "meaning": "勝つ（won・won）",
+      "example": "Our team won the game."
+    },
+    {
+      "word": "write",
+      "meaning": "書く（wrote・written）",
+      "example": "He wrote a short poem."
+    }
+  ]
+}

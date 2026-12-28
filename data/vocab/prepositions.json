@@ -1,0 +1,229 @@
+{
+  "words": [
+    {
+      "word": "at",
+      "meaning": "（場所・時刻）〜で・〜に",
+      "example": "Meet me at the station at nine."
+    },
+    {
+      "word": "in",
+      "meaning": "（範囲・空間）〜の中に",
+      "example": "The keys are in the drawer."
+    },
+    {
+      "word": "on",
+      "meaning": "（接触・曜日）〜の上に・〜に",
+      "example": "The book is on the desk."
+    },
+    {
+      "word": "under",
+      "meaning": "〜の下に",
+      "example": "The dog is under the chair."
+    },
+    {
+      "word": "over",
+      "meaning": "〜の上方に・越えて",
+      "example": "The plane flew over the city."
+    },
+    {
+      "word": "above",
+      "meaning": "〜より上方に",
+      "example": "A light hangs above the door."
+    },
+    {
+      "word": "below",
+      "meaning": "〜より下方に",
+      "example": "The village lies below the hill."
+    },
+    {
+      "word": "near",
+      "meaning": "〜の近くに",
+      "example": "We live near the school."
+    },
+    {
+      "word": "by",
+      "meaning": "〜のそばに・〜によって",
+      "example": "She sat by the window."
+    },
+    {
+      "word": "beside",
+      "meaning": "〜のすぐ横に",
+      "example": "He put his bag beside the chair."
+    },
+    {
+      "word": "between",
+      "meaning": "（二つのものの）〜の間に",
+      "example": "The cafe is between two shops."
+    },
+    {
+      "word": "among",
+      "meaning": "（複数のものの）〜の中に",
+      "example": "The house is among the trees."
+    },
+    {
+      "word": "behind",
+      "meaning": "〜の後ろに",
+      "example": "My bicycle is behind the door."
+    },
+    {
+      "word": "in front of",
+      "meaning": "〜の前に",
+      "example": "We waited in front of the library."
+    },
+    {
+      "word": "across",
+      "meaning": "〜を横切って・向こう側に",
+      "example": "She walked across the bridge."
+    },
+    {
+      "word": "along",
+      "meaning": "〜に沿って",
+      "example": "We walked along the river."
+    },
+    {
+      "word": "through",
+      "meaning": "〜の内部を通って",
+      "example": "We drove through the tunnel."
+    },
+    {
+      "word": "past",
+      "meaning": "〜を通り過ぎて",
+      "example": "He ran past our house."
+    },
+    {
+      "word": "around",
+      "meaning": "〜の周りに・約",
+      "example": "They sat around the table."
+    },
+    {
+      "word": "toward",
+      "meaning": "〜の方へ",
+      "example": "The cat ran toward the garden."
+    },
+    {
+      "word": "to",
+      "meaning": "〜へ・〜まで",
+      "example": "I am going to the station."
+    },
+    {
+      "word": "from",
+      "meaning": "〜から",
+      "example": "This letter is from a friend."
+    },
+    {
+      "word": "into",
+      "meaning": "〜の中へ",
+      "example": "Put the toys into the box."
+    },
+    {
+      "word": "out of",
+      "meaning": "〜の外へ",
+      "example": "She walked out of the room."
+    },
+    {
+      "word": "off",
+      "meaning": "〜から離れて",
+      "example": "Keep your feet off the table."
+    },
+    {
+      "word": "onto",
+      "meaning": "〜の上へ",
+      "example": "The cat jumped onto the sofa."
+    },
+    {
+      "word": "up",
+      "meaning": "〜を上って",
+      "example": "They climbed up the hill."
+    },
+    {
+      "word": "down",
+      "meaning": "〜を下って",
+      "example": "We walked down the stairs."
+    },
+    {
+      "word": "for",
+      "meaning": "〜のために・〜の間",
+      "example": "This cake is for you."
+    },
+    {
+      "word": "of",
+      "meaning": "〜の",
+      "example": "The color of the wall is blue."
+    },
+    {
+      "word": "with",
+      "meaning": "〜と一緒に・〜を使って",
+      "example": "I went with my sister."
+    },
+    {
+      "word": "without",
+      "meaning": "〜なしに",
+      "example": "He left without an umbrella."
+    },
+    {
+      "word": "about",
+      "meaning": "〜について・約",
+      "example": "We talked about our trip."
+    },
+    {
+      "word": "before",
+      "meaning": "〜より前に",
+      "example": "Wash your hands before dinner."
+    },
+    {
+      "word": "after",
+      "meaning": "〜の後に",
+      "example": "We played after school."
+    },
+    {
+      "word": "during",
+      "meaning": "〜の間に",
+      "example": "I took notes during the lesson."
+    },
+    {
+      "word": "until",
+      "meaning": "〜までずっと",
+      "example": "The library is open until six."
+    },
+    {
+      "word": "since",
+      "meaning": "〜以来",
+      "example": "I have lived here since April."
+    },
+    {
+      "word": "within",
+      "meaning": "〜の範囲内に",
+      "example": "Please reply within a week."
+    },
+    {
+      "word": "against",
+      "meaning": "〜に反対して・〜に接して",
+      "example": "He leaned against the wall."
+    },
+    {
+      "word": "despite",
+      "meaning": "〜にもかかわらず",
+      "example": "We walked despite the rain."
+    },
+    {
+      "word": "instead of",
+      "meaning": "〜の代わりに",
+      "example": "I drank water instead of soda."
+    },
+    {
+      "word": "because of",
+      "meaning": "〜のために・〜が原因で",
+      "example": "The train was late because of snow."
+    },
+    {
+      "word": "according to",
+      "meaning": "〜によれば",
+      "example": "According to the map, the park is near."
+    },
+    {
+      "word": "apart from",
+      "meaning": "〜を除いて・〜とは別に",
+      "example": "The room is empty apart from a chair."
+    }
+  ]
+}

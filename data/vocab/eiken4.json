@@ -1,0 +1,279 @@
+{
+  "words": [
+    {
+      "word": "arrive",
+      "meaning": "到着する",
+      "example": "We arrived at the station early."
+    },
+    {
+      "word": "leave",
+      "meaning": "去る・出発する",
+      "example": "I leave home at seven."
+    },
+    {
+      "word": "begin",
+      "meaning": "始める・始まる",
+      "example": "The movie begins at six."
+    },
+    {
+      "word": "finish",
+      "meaning": "終える",
+      "example": "I finished my homework."
+    },
+    {
+      "word": "visit",
+      "meaning": "訪れる",
+      "example": "We will visit our aunt tomorrow."
+    },
+    {
+      "word": "travel",
+      "meaning": "旅行する",
+      "example": "They travel by train."
+    },
+    {
+      "word": "bring",
+      "meaning": "持ってくる",
+      "example": "Please bring your notebook."
+    },
+    {
+      "word": "take",
+      "meaning": "持っていく・取る",
+      "example": "Take an umbrella with you."
+    },
+    {
+      "word": "borrow",
+      "meaning": "借りる",
+      "example": "May I borrow your pen?"
+    },
+    {
+      "word": "lend",
+      "meaning": "貸す",
+      "example": "I can lend you my book."
+    },
+    {
+      "word": "buy",
+      "meaning": "買う",
+      "example": "She wants to buy a new bag."
+    },
+    {
+      "word": "sell",
+      "meaning": "売る",
+      "example": "The shop sells flowers."
+    },
+    {
+      "word": "choose",
+      "meaning": "選ぶ",
+      "example": "Choose your favorite picture."
+    },
+    {
+      "word": "decide",
+      "meaning": "決める",
+      "example": "We decided to stay home."
+    },
+    {
+      "word": "practice",
+      "meaning": "練習する",
+      "example": "He practices the piano daily."
+    },
+    {
+      "word": "learn",
+      "meaning": "学ぶ",
+      "example": "I want to learn French."
+    },
+    {
+      "word": "teach",
+      "meaning": "教える",
+      "example": "My uncle teaches science."
+    },
+    {
+      "word": "help",
+      "meaning": "助ける・手伝う",
+      "example": "Can you help me cook?"
+    },
+    {
+      "word": "wait",
+      "meaning": "待つ",
+      "example": "Please wait here."
+    },
+    {
+      "word": "meet",
+      "meaning": "会う",
+      "example": "I met my cousin at the park."
+    },
+    {
+      "word": "remember",
+      "meaning": "覚えている・思い出す",
+      "example": "Do you remember her name?"
+    },
+    {
+      "word": "forget",
+      "meaning": "忘れる",
+      "example": "Don't forget your lunch."
+    },
+    {
+      "word": "find",
+      "meaning": "見つける",
+      "example": "I found a coin on the floor."
+    },
+    {
+      "word": "lose",
+      "meaning": "なくす・負ける",
+      "example": "I lost my key yesterday."
+    },
+    {
+      "word": "need",
+      "meaning": "必要とする",
+      "example": "We need more cups."
+    },
+    {
+      "word": "want",
+      "meaning": "欲しい・〜したい",
+      "example": "I want to take a picture."
+    },
+    {
+      "word": "hope",
+      "meaning": "願う",
+      "example": "I hope it is sunny tomorrow."
+    },
+    {
+      "word": "plan",
+      "meaning": "計画する",
+      "example": "We plan to go camping."
+    },
+    {
+      "word": "try",
+      "meaning": "試す・努力する",
+      "example": "Try this game with me."
+    },
+    {
+      "word": "understand",
+      "meaning": "理解する",
+      "example": "I understand the question."
+    },
+    {
+      "word": "weather",
+      "meaning": "天気",
+      "example": "The weather changes quickly."
+    },
+    {
+      "word": "season",
+      "meaning": "季節",
+      "example": "Spring is my favorite season."
+    },
+    {
+      "word": "mountain",
+      "meaning": "山",
+      "example": "We climbed a small mountain."
+    },
+    {
+      "word": "river",
+      "meaning": "川",
+      "example": "There is a bridge over the river."
+    },
+    {
+      "word": "station",
+      "meaning": "駅",
+      "example": "The station is across the street."
+    },
+    {
+      "word": "airport",
+      "meaning": "空港",
+      "example": "We went to the airport by bus."
+    },
+    {
+      "word": "hospital",
+      "meaning": "病院",
+      "example": "The hospital is very close."
+    },
+    {
+      "word": "library",
+      "meaning": "図書館",
+      "example": "I borrowed books from the library."
+    },
+    {
+      "word": "museum",
+      "meaning": "博物館・美術館",
+      "example": "The museum opens at ten."
+    },
+    {
+      "word": "kitchen",
+      "meaning": "台所",
+      "example": "My father is in the kitchen."
+    },
+    {
+      "word": "restaurant",
+      "meaning": "レストラン",
+      "example": "We had lunch at a restaurant."
+    },
+    {
+      "word": "ticket",
+      "meaning": "切符・入場券",
+      "example": "I bought a train ticket."
+    },
+    {
+      "word": "holiday",
+      "meaning": "休日・休暇",
+      "example": "We went fishing on a holiday."
+    },
+    {
+      "word": "weekend",
+      "meaning": "週末",
+      "example": "I played soccer last weekend."
+    },
+    {
+      "word": "easy",
+      "meaning": "簡単な",
+      "example": "This question is easy."
+    },
+    {
+      "word": "difficult",
+      "meaning": "難しい",
+      "example": "The last problem was difficult."
+    },
+    {
+      "word": "busy",
+      "meaning": "忙しい",
+      "example": "My mother is busy today."
+    },
+    {
+      "word": "early",
+      "meaning": "早く・早い",
+      "example": "I got up early."
+    },
+    {
+      "word": "late",
+      "meaning": "遅く・遅い",
+      "example": "Don't be late for school."
+    },
+    {
+      "word": "usually",
+      "meaning": "たいてい",
+      "example": "I usually eat breakfast at home."
+    },
+    {
+      "word": "sometimes",
+      "meaning": "時々",
+      "example": "We sometimes play cards."
+    },
+    {
+      "word": "never",
+      "meaning": "一度も〜ない・決して〜ない",
+      "example": "I never drink coffee."
+    },
+    {
+      "word": "already",
+      "meaning": "すでに",
+      "example": "I have already eaten."
+    },
+    {
+      "word": "together",
+      "meaning": "一緒に",
+      "example": "Let's study together."
+    },
+    {
+      "word": "because",
+      "meaning": "〜なので",
+      "example": "I stayed home because it rained."
+    }
+  ]
+}
