@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>無料・30秒英単語レベル診断（TOEIC / 大学受験）＆SNSロック解除体験 | kpworks</title>
-  <meta name="description" content="登録不要・30秒で実力がわかる無料英単語テスト（TOEIC 600 / TOEIC 800 / 大学受験）。SNSを開く前に単語クイズでロックを解除する「暗記無双」の仕組みもそのまま体験できます。">
+  <title>無料英単語レベルチェック｜18問・基礎から応用まで | 暗記無双</title>
+  <meta name="description" content="登録不要・無料の英単語テスト18問。基礎・標準・応用の3段階を例文つきでチェックし、間違えた単語を復習。結果から自分に合う英単語帳を探せます。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://sbmgtech.com/vocab-check.html">
   <link rel="icon" href="anki_musou_icon.png">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="kpworks">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="無料・30秒英単語レベル診断（TOEIC / 大学受験）＆SNSロック体験">
-  <meta property="og:description" content="30秒・5問で英単語力をチェック。SNSを開く前にクイズでロック解除する習慣化体験もできます。">
+  <meta property="og:title" content="無料英単語レベルチェック｜18問・基礎から応用まで">
+  <meta property="og:description" content="例文付き18問で語彙の得意・苦手を確認。結果に合わせた英単語帳を無料で復習できます。">
   <meta property="og:url" content="https://sbmgtech.com/vocab-check.html">
   <meta property="og:image" content="https://sbmgtech.com/anki_musou_icon.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,41 +23,7 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2KWG97NY59');</script>
   <script defer src="assets/js/home.js"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "30秒・英単語レベル＆SNSロック体験診断",
-        "url": "https://sbmgtech.com/vocab-check.html",
-        "description": "登録不要で今すぐ試せる無料英単語テスト（TOEIC 600 / 800 / 大学受験）とSNSロック解除クイズ体験。",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "この英単語診断は無料で何回でも受けられますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "はい。登録不要・完全無料で、TOEIC 600・TOEIC 800・大学受験の3コースを何度でも受けられます。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "実際のiPhoneでもInstagramやXを開く前に英単語クイズを出せますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "はい。無料iPhoneアプリ「自分で作る単語帳〜暗記無双〜」のアプリ制限機能を使うと、Instagram・X・YouTubeなどをロックし、自分で登録した苦手単語に正解したときだけ解除できるようになります。"
-            }
-          }
-        ]
-      }
-    ]
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"無料英単語レベルチェック","url":"https://sbmgtech.com/vocab-check.html","description":"基礎・標準・応用の18問を例文付きで練習する無料英単語テスト。","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
   </script>
   <style>
     :root { --paper: #f5f3ed; --ink: #242c28; --muted: #606760; --green: #254d3e; --line: #d4d7cc; --sky: #0284c7; --orange: #ea580c; }
@@ -120,7 +86,7 @@
     .start-cta:hover { background: #193b2d; }
 
     /* Quiz view */
-    .lock-banner {
+    .level-banner {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -206,269 +172,257 @@
       .related-links { grid-template-columns: 1fr; }
       header nav .hide-mobile { display: none; }
     }
+  
+    .tier-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0 24px }
+    .tier-card {background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:12px}
+    .tier-card h3,.tier-card p {margin:0}
+    .tier-card p {font-size:13px;color:var(--muted)}
+    .content-card {margin-top:24px}
+    .content-card h2 {margin:0 0 8px}
+    .text-link {color:#254d3e;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+    .quiz-example {font-size:17px;margin:8px auto;overflow-wrap:anywhere}
+    .quiz-progress-bar {width:100%;height:10px;accent-color:var(--green);margin:0 0 15px}
+    .feedback {margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#f5f3ed}
+    .feedback p {margin:4px 0}
+    .feedback[hidden] {display:none}
+    .review-item {display:block}
+    .review-item p {margin:2px 0}
+    .review-item .translation {color:var(--muted)}
+    .review-item .tag {float:right;font-weight:700}
+    .recommendation {background:#e9f2e7;margin:18px 0;padding:18px;border-radius:12px}
+    .recommendation h3,.recommendation p {margin:0 0 8px}
+    .result-summary {font-size:14px;color:var(--muted)}
+    .quiz-top {gap:8px}
+    .next-row {margin-top:14px}
+    button:focus-visible,a:focus-visible {outline:3px solid var(--sky);outline-offset:3px}
+    button:disabled {cursor:default}
+    .opt-btn,.btn-retry,.start-cta,.quiz-speak {min-height:44px}
+    .fallback {background:#fff;padding:20px;margin-top:12px}
+    @media(max-width:680px){.tier-grid{grid-template-columns:1fr}.stage-card{padding:18px 14px}.wrap{padding-inline:16px}.review-item .tag{float:none;display:block}.quiz-top{flex-wrap:wrap}}
   </style>
 </head>
 <body>
   <header class="masthead wrap">
     <a class="wordmark" href="./">kpworks<span class="brand-dot">.</span></a>
-    <nav>
-      <a class="hide-mobile" href="anki-musou.html">暗記無双とは</a>
-      <a class="hide-mobile" href="screentime-bypass-study-guide.html">スマホ制限ガイド</a>
-      <a class="hide-mobile" href="slashtyper/">英語タイピング</a>
-      <a class="nav-dl" href="https://apps.apple.com/jp/app/%E8%87%AA%E5%88%86%E3%81%A7%E4%BD%9C%E3%82%8B%E5%8D%98%E8%AA%9E%E5%B8%B3-%E6%9A%97%E8%A8%98%E7%84%A1%E5%8F%8C/id6670315761" target="_blank" rel="noopener noreferrer" data-cta-placement="vocab_header">iPhoneアプリ無料DL ↗</a>
-    </nav>
+    <nav><a class="text-link" href="vocab-lists.html">英単語一覧</a><a class="hide-mobile" href="anki-musou.html">暗記無双とは</a></nav>
   </header>
-
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">FREE 30-SECOND TEST / VOCABULARY &amp; SNS LOCK</p>
-      <h1>30秒・英単語レベル診断<br>＆SNSロック解除体験</h1>
-      <p class="lead">登録不要・全5問。ついつい開いてしまうSNSを「英単語クイズでロック解除」する暗記無双の仕組みを、今ここで体験できます。</p>
-      <p>テストの前後に復習したい方は、<a href="vocab-lists.html">TOEIC・中学・高校などの英単語一覧</a>をご覧ください。</p>
+      <p class="eyebrow">FREE VOCABULARY PRACTICE / 18 QUESTIONS</p>
+      <h1>無料英単語レベルチェック</h1>
+      <p class="lead">基礎・標準・応用の18問。例文から意味を選び、苦手な語彙を見つけよう。登録不要で、結果に合った英単語帳も無料で復習できます。</p>
     </section>
-
-    <section class="stage-card">
-      <!-- Setup Screen -->
+    <section class="stage-card" aria-label="英単語テスト">
       <div id="view-setup">
-        <p class="step-label">STEP 1：診断レベルを選ぶ</p>
-        <div class="pill-row" id="level-picks">
-          <button type="button" class="pick-btn active" data-level="toeic600">TOEIC 600目安<small>頻出ビジネス基礎</small></button>
-          <button type="button" class="pick-btn" data-level="toeic800">TOEIC 800目安<small>上級・差がつく語彙</small></button>
-          <button type="button" class="pick-btn" data-level="univ">大学受験・共通テスト<small>長文読解の必須語彙</small></button>
+        <h2>3段階の英単語テスト</h2>
+        <p>各6問、全18問に答えます。制限時間はありません。発音や例文も確認できます。</p>
+        <div class="tier-grid">
+          <div class="tier-card"><h3>基礎 6問</h3><p>日常の動作・学校生活</p></div>
+          <div class="tier-card"><h3>標準 6問</h3><p>会話・仕事・一般的な英文</p></div>
+          <div class="tier-card"><h3>応用 6問</h3><p>抽象的な表現・長文読解</p></div>
         </div>
-
-        <p class="step-label">STEP 2：つい開いてしまうSNSを選ぶ（ロック体験用）</p>
-        <div class="pill-row" id="app-picks">
-          <button type="button" class="pick-btn active" data-sns="Instagram">📸 Instagram</button>
-          <button type="button" class="pick-btn" data-sns="X（旧Twitter）">𝕏 X（旧Twitter）</button>
-          <button type="button" class="pick-btn" data-sns="YouTube">▶️ YouTube</button>
-        </div>
-
-        <button type="button" class="start-cta" id="btn-start-quiz">ロック解除テストを開始する（全5問・30秒） →</button>
+        <button type="button" class="start-cta" id="btn-start-quiz">英単語チェックを始める（18問）</button>
+        <p class="result-summary">このページ独自の練習問題です。英検・TOEIC等の公式テストではなく、語彙数やスコアを推定するものではありません。</p>
       </div>
-
-      <!-- Quiz Screen -->
       <div id="view-quiz" hidden>
-        <div class="quiz-top">
-          <span class="lock-banner" id="lock-banner">🔒 Instagram ロック中</span>
-          <span id="quiz-progress">1 / 5問</span>
-        </div>
+        <div class="quiz-top"><span class="level-banner" id="quiz-tier"></span><span id="quiz-progress" aria-live="polite"></span></div>
+        <progress id="progress-bar" class="quiz-progress-bar" max="18" value="0" aria-label="回答済みの問題数"></progress>
         <div class="quiz-word-box">
-          <div class="quiz-word" id="quiz-word">implement</div>
-          <button type="button" class="quiz-speak" id="btn-speak">🔊 発音を聴く</button>
+          <h2 class="quiz-word" id="quiz-word" lang="en" tabindex="-1"></h2>
+          <p class="quiz-example" id="quiz-example" lang="en"></p>
+          <button type="button" class="quiz-speak" id="btn-speak">🔊 単語の発音を聴く</button>
         </div>
+        <p>例文中の英単語の意味を選んでください。</p>
         <div class="options-grid" id="quiz-options"></div>
+        <div class="feedback" id="feedback" role="status" hidden><p id="feedback-title"></p><p id="feedback-translation"></p></div>
+        <div class="next-row"><button type="button" id="btn-next" class="start-cta" hidden>次の問題へ</button></div>
       </div>
-
-      <!-- Result Screen -->
       <div id="view-result" hidden>
-        <div class="result-head">
-          <span class="rank-badge" id="result-rank">🔓 ロック解除完了！</span>
-          <div class="score-num" id="result-score">4 / 5</div>
-          <p id="result-comment" style="margin:6px 0 0;font-size:14px;color:var(--muted);"></p>
-        </div>
-
+        <div class="result-head"><h2 id="result-heading" tabindex="-1">チェック結果</h2><div class="score-num" id="result-score"></div><p class="result-summary">この18問の正答数です。資格試験の点数や総語彙数を示すものではありません。</p></div>
+        <div class="tier-grid" id="tier-scores"></div>
+        <section class="recommendation" aria-labelledby="rec-heading">
+          <h3 id="rec-heading">次に復習する単語帳</h3><p id="rec-text"></p>
+          <a class="btn-dl" id="rec-link" href="vocab-lists.html">おすすめの単語帳を開く →</a>
+          <a class="btn-outline" href="vocab-lists.html">すべての単語帳</a>
+        </section>
+        <h3>解答と例文を復習</h3>
+        <p id="review-intro"></p>
         <ul class="review-list" id="review-list"></ul>
-
-        <div class="share-row">
-          <a id="btn-share-x" class="btn-x" target="_blank" rel="noopener noreferrer">Xで結果をシェアする ↗</a>
-          <button type="button" class="btn-retry" id="btn-retry">別コースでもう一度挑戦</button>
-        </div>
-
-        <div class="result-app-cta">
-          <h3 id="result-cta-title">間違えた単語を、毎日のSNS起動前に自動で復習しませんか？</h3>
-          <p>iPhoneアプリ「<strong>自分で作る単語帳〜暗記無双〜</strong>」なら、Instagram・X・YouTubeを開く前に苦手な英単語だけを強制出題。PC・YouTube字幕のChrome拡張同期や耳からの自動聞き流しにも対応しています。</p>
-          <div class="cta-btns">
-            <a class="btn-dl" href="https://apps.apple.com/jp/app/%E8%87%AA%E5%88%86%E3%81%A7%E4%BD%9C%E3%82%8B%E5%8D%98%E8%AA%9E%E5%B8%B3-%E6%9A%97%E8%A8%98%E7%84%A1%E5%8F%8C/id6670315761" target="_blank" rel="noopener noreferrer" data-cta-placement="vocab_check_result">App Storeで無料ダウンロード ↗</a>
-            <button type="button" class="kp-qr-trigger" data-qr-app="6670315761">iPhone用QRコード</button>
-            <a class="btn-outline" href="https://chromewebstore.google.com/detail/%E6%9A%97%E8%A8%98%E7%84%A1%E5%8F%8C-%E5%8D%98%E8%AA%9E%E5%B8%B3%E9%80%A3%E6%90%BA-%E8%8B%B1%E6%96%87%E7%BF%BB%E8%A8%B3%EF%BC%86%E9%87%8D%E8%A6%81%E5%8D%98%E8%AA%9E%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF/cgiacdldilfeaoaladapdggbhmjjadhf?hl=ja" target="_blank" rel="noopener noreferrer" data-cta-placement="vocab_check_chrome">Chrome拡張機能 ↗</a>
-          </div>
+        <div class="share-row"><button type="button" class="btn-retry" id="btn-retry">もう一度チェックする</button><button type="button" class="btn-retry" id="btn-copy">結果をコピー</button></div><p id="copy-status" role="status"></p><textarea id="share-text" aria-label="共有用の結果テキスト" readonly rows="4" style="width:100%;font:inherit" hidden></textarea>
+        <div class="result-app-cta" style="margin-top:20px">
+          <h3>スマホで苦手単語を復習したい方へ</h3>
+          <p>暗記無双は覚えたい単語を自分で登録できるiPhoneアプリです。ダウンロードしなくても、Webの単語帳は利用できます。</p>
+          <div class="cta-btns"><a class="btn-dl" href="https://apps.apple.com/jp/app/id6670315761" target="_blank" rel="noopener noreferrer" data-cta-placement="vocab_check_result">App Storeで無料ダウンロード ↗</a><a class="btn-outline" href="anki-musou.html">機能を見る</a></div>
         </div>
       </div>
+      <noscript><p class="fallback">テストにはJavaScriptが必要です。<a class="text-link" href="vocab-lists.html">英単語一覧</a>から単語の意味を確認できます。</p></noscript>
     </section>
-
+    <section class="content-card" aria-labelledby="method-heading">
+      <h2 id="method-heading">英単語力のチェックに使う方法</h2>
+      <p>英単語の意味を覚えているか確かめるには、単語だけでなく例文も読んで、文中での意味を思い出すのがおすすめです。正解した単語も、意味をすぐ思い出せなかった場合は復習しましょう。</p>
+      <h3>結果に合わせて学習する</h3>
+      <ul>
+        <li>基礎の間違いが多い方：<a class="text-link" href="vocab-junior-high.html">中学英単語一覧</a>から復習を始める。</li>
+        <li>標準の間違いが多い方：<a class="text-link" href="vocab-high-school.html">高校英単語一覧</a>、<a class="text-link" href="vocab-toeic600.html">TOEIC 600点対策の自主学習用単語帳</a>で語彙を広げる。</li>
+        <li>応用の間違いが多い方：<a class="text-link" href="vocab-toeic730.html">TOEIC 730点対策の自主学習用単語帳</a>等で長文や仕事の語彙を練習する。</li>
+      </ul>
+      <p>テストの難易度区分は本ページ独自の目安です。試験で必要な語彙を網羅するものではありません。<a class="text-link" href="vocab-lists.html">目的別の無料英単語一覧</a>もご覧ください。</p>
+    </section>
     <div class="related-links">
-      <a href="anki-musou.html">
-        <h3>暗記無双の機能・画面を見る →</h3>
-        <p>SNSロック解除・目覚ましクイズ・PC同期・自動聞き流しの全機能紹介。</p>
-      </a>
-      <a href="screentime-bypass-study-guide.html">
-        <h3>スクリーンタイムの抜け道を封じる方法 →</h3>
-        <p>「制限を無視」を押してしまう人向けの、意志力ゼロのスマホ制限術。</p>
-      </a>
-      <a href="slashtyper/">
-        <h3>英語タイピング（SlashTyper） →</h3>
-        <p>英文を意味のまとまりで読みながら打つ無料ブラウザ学習ツール。</p>
-      </a>
+      <a href="anki-musou.html"><h3>暗記無双の機能・画面を見る →</h3><p>自作単語帳・聞き流し・アプリ制限。</p></a>
+      <a href="english-grammar.html"><h3>英文法Wiki →</h3><p>単語を文の中で使うための文法知識。</p></a>
+      <a href="slashtyper/"><h3>英語タイピング →</h3><p>英文を読みながら打つ無料学習ツール。</p></a>
     </div>
   </main>
-
-  <footer class="wrap">
-    <a class="wordmark" href="./">kpworks<span class="brand-dot">.</span></a>
-    <span>© 2026 kpworks</span>
-    <a href="index.html">ホームへ戻る</a>
-  </footer>
-
-  <script>
-    (() => {
-      const BANK = {
-        toeic600: {
-          label: 'TOEIC 600目安',
-          items: [
-            { w: 'implement', a: '実行する・導入する', c: ['実行する・導入する', '延期する', '拒絶する', '推測する'] },
-            { w: 'accommodate', a: '収容する・要望に応じる', c: ['伴う', '収容する・要望に応じる', '蓄積する', '承認する'] },
-            { w: 'reimburse', a: '払い戻す・精算する', c: ['補強する', '再配置する', '払い戻す・精算する', '思い出す'] },
-            { w: 'mandatory', a: '必須の・義務的な', c: ['任意の', '一時的な', '必須の・義務的な', '手作業の'] },
-            { w: 'substantially', a: '大幅に・実質的に', c: ['わずかに', '偶然に', '大幅に・実質的に', '即座に'] }
-          ]
-        },
-        toeic800: {
-          label: 'TOEIC 800目安',
-          items: [
-            { w: 'unanimous', a: '満場一致の', c: ['匿名の', '満場一致の', 'あいまいな', '前例のない'] },
-            { w: 'contingent', a: '〜次第の・不測の', c: ['継続的な', '隣接した', '〜次第の・不測の', '十分な'] },
-            { w: 'lucrative', a: '利益の上がる・儲かる', c: ['贅沢な', '利益の上がる・儲かる', '不安定な', '法的な'] },
-            { w: 'alleviate', a: '緩和する・和らげる', c: ['悪化させる', '割り当てる', '緩和する・和らげる', '主張する'] },
-            { w: 'discrepancy', a: '食い違い・相違', c: ['裁量', '食い違い・相違', '効率性', '欠乏'] }
-          ]
-        },
-        univ: {
-          label: '大学受験・共通テスト',
-          items: [
-            { w: 'inevitable', a: '避けられない', c: ['避けられない', '目に見えない', '不可欠な', '無関心な'] },
-            { w: 'fluctuate', a: '変動する・上下する', c: ['繁栄する', '変動する・上下する', '挫折させる', '浸透する'] },
-            { w: 'perspective', a: '視点・見通し', c: ['説得力', '持続性', '視点・見通し', '知覚'] },
-            { w: 'attribute', a: '〜のせいにする・帰する', c: ['貢献する', '分配する', '〜のせいにする・帰する', '引き付ける'] },
-            { w: 'compromise', a: '妥協する・損なう', c: ['構成する', '妥協する・損なう', '比較する', '包含する'] }
-          ]
+  <footer class="wrap"><a class="wordmark" href="./">kpworks<span class="brand-dot">.</span></a><span>© 2026 kpworks</span><a href="index.html">ホームへ戻る</a></footer>
+<script>
+(() => {
+  'use strict';
+  const BANK = [["basic","borrow","I need to borrow a pen.","借りる","貸す","壊す","選ぶ","ペンを借りる必要があります。"],["basic","arrive","We arrive at school at eight.","到着する","出発する","待つ","戻る","私たちは8時に学校に着きます。"],["basic","quiet","Please keep the room quiet.","静かな","明るい","広い","暖かい","部屋を静かにしてください。"],["basic","usually","I usually walk to the station.","たいてい","決して","突然","まもなく","私はたいてい駅まで歩きます。"],["basic","enough","We have enough time.","十分な","余分な","少ない","同じ","私たちには十分な時間があります。"],["basic","choose","Choose a book you like.","選ぶ","運ぶ","探す","読む","好きな本を選んでください。"],["middle","improve","Practice helps you improve your English.","向上させる","説明する","交換する","減らす","練習は英語力を向上させるのに役立ちます。"],["middle","available","The tickets are still available.","入手できる","売り切れた","高価な","限られた","チケットはまだ入手できます。"],["middle","require","This job requires training.","必要とする","拒む","省く","許可する","この仕事には研修が必要です。"],["middle","schedule","We changed the meeting schedule.","予定表","請求書","説明書","報告書","会議の予定を変更しました。"],["middle","compare","Compare the two prices.","比較する","支払う","計算する","返品する","2つの価格を比較してください。"],["middle","prevent","A helmet can help prevent injuries.","防ぐ","発見する","治療する","報告する","ヘルメットはけがの防止に役立ちます。"],["advanced","assess","We need to assess the risks.","評価する","隠す","回避する","忘れる","リスクを評価する必要があります。"],["advanced","substantial","The project made substantial progress.","かなりの","わずかな","一時的な","不明な","計画はかなり進展しました。"],["advanced","consequence","The decision had an unexpected consequence.","結果","理由","条件","提案","その決定には予想外の結果がありました。"],["advanced","maintain","The team works to maintain quality.","維持する","測定する","疑う","犠牲にする","チームは品質の維持に努めます。"],["advanced","clarify","Could you clarify your instructions?","明確にする","取り消す","追加する","遅らせる","指示を明確にしていただけますか。"],["advanced","allocate","The office will allocate funds to training.","割り当てる","返却する","借り入れる","記録する","事務所は研修に資金を割り当てます。"]];
+  const TIERS = {
+    basic: {label:'基礎', name:'中学英単語一覧', link:'vocab-junior-high.html'},
+    middle: {label:'標準', name:'高校英単語一覧', link:'vocab-high-school.html'},
+    advanced: {label:'応用', name:'TOEIC 730点対策の自主学習用単語帳', link:'vocab-toeic730.html'}
+  };
+  const el = id => document.getElementById(id);
+  let idx = 0, results = [], answered = false, shareText = '';
+  function show(name) {
+    ['setup','quiz','result'].forEach(view => el('view-'+view).hidden = view !== name);
+  }
+  function shuffle(values) {
+    const a = values.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function track(name, fields) {
+    if (typeof window.gtag === 'function') window.gtag('event',name,fields);
+  }
+  function node(tag, text, cls) {
+    const n = document.createElement(tag);
+    n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function speakWord(word) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = 'en-US';
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+  function showQuestion() {
+    answered = false;
+    const [tier, word, example, answer, ...rest] = BANK[idx];
+    const [d1,d2,d3,translation] = rest;
+    el('quiz-tier').textContent = TIERS[tier].label;
+    el('quiz-progress').textContent = (idx+1)+' / '+BANK.length+'問';
+    el('progress-bar').value = idx;
+    el('quiz-word').textContent = word;
+    el('quiz-example').textContent = example;
+    el('quiz-options').replaceChildren();
+    el('feedback').hidden = true;
+    el('btn-next').hidden = true;
+    for (const choice of shuffle([answer,d1,d2,d3])) {
+      const button = node('button',choice,'opt-btn');
+      button.type = 'button';
+      button.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const ok = choice === answer;
+        results.push({tier,word,example,answer,choice,translation,ok});
+        for (const b of el('quiz-options').querySelectorAll('button')) {
+          b.disabled = true;
+          if (b.textContent === answer) b.classList.add('correct');
+          else if (b === button) b.classList.add('wrong');
         }
-      };
-
-      let level = 'toeic600';
-      let sns = 'Instagram';
-      let idx = 0;
-      let results = [];
-
-      const viewSetup = document.getElementById('view-setup');
-      const viewQuiz = document.getElementById('view-quiz');
-      const viewResult = document.getElementById('view-result');
-      const lockBanner = document.getElementById('lock-banner');
-      const quizProgress = document.getElementById('quiz-progress');
-      const quizWord = document.getElementById('quiz-word');
-      const quizOptions = document.getElementById('quiz-options');
-
-      function speakWord(word) {
-        try {
-          if (!('speechSynthesis' in window)) return;
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(word);
-          u.lang = 'en-US';
-          window.speechSynthesis.speak(u);
-        } catch {}
-      }
-
-      document.querySelectorAll('#level-picks .pick-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#level-picks .pick-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          level = btn.dataset.level;
-        });
+        el('feedback-title').textContent = (ok ? '正解！' : '不正解。')+' '+word+'：'+answer;
+        el('feedback-translation').textContent = '例文の意味：'+translation;
+        el('feedback').hidden = false;
+        el('progress-bar').value = idx+1;
+        el('btn-next').textContent = idx+1 === BANK.length ? '結果を見る' : '次の問題へ';
+        el('btn-next').hidden = false;
+        el('btn-next').focus();
       });
-
-      document.querySelectorAll('#app-picks .pick-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#app-picks .pick-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          sns = btn.dataset.sns;
-        });
-      });
-
-      function showQuestion() {
-        const set = BANK[level].items;
-        const item = set[idx];
-        lockBanner.textContent = `🔒 ${sns} ロック中`;
-        quizProgress.textContent = `${idx + 1} / ${set.length}問`;
-        quizWord.textContent = item.w;
-        quizOptions.innerHTML = '';
-        item.c.forEach((choice) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'opt-btn';
-          btn.textContent = choice;
-          btn.addEventListener('click', () => {
-            const isCorrect = choice === item.a;
-            results.push({ word: item.w, answer: item.a, ok: isCorrect });
-            quizOptions.querySelectorAll('button').forEach((b) => {
-              b.disabled = true;
-              if (b.textContent === item.a) b.classList.add('correct');
-              else if (b === btn && !isCorrect) b.classList.add('wrong');
-            });
-            setTimeout(() => {
-              idx += 1;
-              if (idx < set.length) showQuestion();
-              else showResult();
-            }, 520);
-          });
-          quizOptions.appendChild(btn);
-        });
-      }
-
-      function showResult() {
-        viewQuiz.hidden = true;
-        viewResult.hidden = false;
-        const okCount = results.filter((r) => r.ok).length;
-        const missCount = results.length - okCount;
-        document.getElementById('result-score').textContent = `${okCount} / ${results.length}`;
-        const label = BANK[level].label;
-        const comment = okCount === 5
-          ? `素晴らしい！${label}の語彙がしっかり定着しています。`
-          : okCount >= 3
-            ? `あと一歩！間違えた${missCount}語を反復するだけで一気に伸びます。`
-            : `伸びしろ大！間違えた${missCount}語を毎日のスキマ時間で自動化しましょう。`;
-        document.getElementById('result-comment').textContent = comment;
-        document.getElementById('result-rank').textContent = `🔓 ${sns} ロック解除完了（${label}）`;
-
-        const list = document.getElementById('review-list');
-        list.innerHTML = results.map((r) => `
-          <li class="review-item ${r.ok ? '' : 'miss'}">
-            <span><strong>${r.word}</strong> — ${r.answer}</span>
-            <span>${r.ok ? '✅ 正解' : '❌ 要復習'}</span>
-          </li>
-        `).join('');
-
-        document.getElementById('result-cta-title').textContent = missCount > 0
-          ? `間違えた${missCount}語を、SNSを開く前のクイズで確実に定着させませんか？`
-          : '全問正解！さらに上のレベルの単語をSNS起動前に自動で回しませんか？';
-
-        const shareText = encodeURIComponent(`【30秒英単語診断】${label}で ${okCount}/5問正解！\n${sns}を開く前に単語クイズでロック解除する体験、これ習慣化に効きそう…\nhttps://sbmgtech.com/vocab-check.html #暗記無双 #英語学習`);
-        document.getElementById('btn-share-x').href = `https://twitter.com/intent/tweet?text=${shareText}`;
-
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'vocab_check_complete', { level, score: okCount });
-        }
-      }
-
-      document.getElementById('btn-start-quiz').addEventListener('click', () => {
-        idx = 0;
-        results = [];
-        viewSetup.hidden = true;
-        viewResult.hidden = true;
-        viewQuiz.hidden = false;
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'vocab_check_start', { level, sns });
-        }
-        showQuestion();
-      });
-
-      document.getElementById('btn-speak').addEventListener('click', () => {
-        speakWord(quizWord.textContent);
-      });
-
-      document.getElementById('btn-retry').addEventListener('click', () => {
-        viewResult.hidden = true;
-        viewSetup.hidden = false;
-      });
-    })();
-  </script>
+      el('quiz-options').appendChild(button);
+    }
+    el('quiz-word').focus();
+  }
+  function showResult() {
+    show('result');
+    const keys = Object.keys(TIERS);
+    const scores = Object.fromEntries(keys.map(t => [t,results.filter(r=>r.tier===t&&r.ok).length]));
+    const total = results.filter(r=>r.ok).length;
+    el('result-score').textContent = total+' / '+BANK.length+'問 正解';
+    el('tier-scores').replaceChildren();
+    for (const t of keys) {
+      const card = node('div','','tier-card');
+      card.append(node('h3',TIERS[t].label),node('p',scores[t]+' / 6問 正解'));
+      el('tier-scores').appendChild(card);
+    }
+    // Recommend the earliest level with more than one miss, or review the
+    // weakest tier if each is nearly mastered. A perfect score gets extension.
+    const low = keys.find(t=>scores[t]<5) || keys.reduce((a,b)=>scores[a]<=scores[b]?a:b);
+    const rec = total===BANK.length
+      ? {name:'TOEIC 860点対策の自主学習用単語帳',link:'vocab-toeic860.html',text:'全問正解です。今回の18問の範囲ではよくできました。さらに語彙を広げてみましょう。'}
+      : {...TIERS[low],text:TIERS[low].label+'の語彙を復習するのがおすすめです。間違えた単語の例文も確認しましょう。'};
+    el('rec-text').textContent = rec.text;
+    el('rec-link').textContent = rec.name+'を開く →';
+    el('rec-link').href = rec.link;
+    const misses = results.filter(r=>!r.ok);
+    el('review-intro').textContent = misses.length
+      ? '間違えた'+misses.length+'語を先に表示しています。選んだ意味と正解、例文の訳を確認してください。'
+      : '全問正解！例文と意味を読み直して定着を確認できます。';
+    el('review-list').replaceChildren();
+    for (const r of [...misses,...results.filter(r=>r.ok)]) {
+      const li = node('li','','review-item'+(r.ok?'':' miss'));
+      const wordNode = node('strong',r.word); wordNode.lang = 'en';
+      li.append(wordNode,node('span',r.ok?'正解':'要復習','tag'),node('p','正解：'+r.answer));
+      if (!r.ok) li.append(node('p','あなたの回答：'+r.choice));
+      const ex = node('p',r.example); ex.lang='en';
+      li.append(ex,node('p',r.translation,'translation'));
+      el('review-list').appendChild(li);
+    }
+    shareText = '英単語チェック：'+total+'/18問正解（基礎 '+scores.basic+'/6・標準 '+scores.middle+'/6・応用 '+scores.advanced+'/6）\nhttps://sbmgtech.com/vocab-check.html';
+    el('copy-status').textContent = '';
+    el('share-text').hidden = true;
+    el('share-text').value = '';
+    track('vocab_check_complete',{level:'mixed18',score:total,question_count:18});
+    el('result-heading').focus();
+  }
+  el('btn-start-quiz').addEventListener('click', () => {
+    idx=0; results=[]; show('quiz');
+    track('vocab_check_start',{level:'mixed18',question_count:18});
+    showQuestion();
+  });
+  el('btn-next').addEventListener('click', () => {
+    if (!answered) return;
+    answered=false;
+    idx++;
+    if (idx < BANK.length) showQuestion(); else showResult();
+  });
+  el('btn-speak').addEventListener('click',()=>speakWord(BANK[idx][1]));
+  if (!('speechSynthesis' in window)) el('btn-speak').hidden=true;
+  el('btn-retry').addEventListener('click', () => {
+    idx=0;results=[];answered=false;show('setup');el('btn-start-quiz').focus();
+  });
+  el('btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(shareText);
+      el('copy-status').textContent='結果とページのリンクをコピーしました。';
+    } catch {
+      el('share-text').hidden=false;
+      el('share-text').value=shareText;
+      el('share-text').focus();
+      el('share-text').select();
+      el('copy-status').textContent='共有用のテキストを選択しました。手動でコピーできます。';
+    }
+  });
+})();
+</script>
 </body>
 </html>
