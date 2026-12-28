@@ -1,0 +1,304 @@
+{
+  "words": [
+    {
+      "word": "agree",
+      "meaning": "賛成する・同意する",
+      "example": "I agree with your idea."
+    },
+    {
+      "word": "explain",
+      "meaning": "説明する",
+      "example": "Can you explain the rule?"
+    },
+    {
+      "word": "suggest",
+      "meaning": "提案する",
+      "example": "She suggested a new place to visit."
+    },
+    {
+      "word": "consider",
+      "meaning": "よく考える・検討する",
+      "example": "We considered several plans."
+    },
+    {
+      "word": "continue",
+      "meaning": "続ける",
+      "example": "Please continue your work."
+    },
+    {
+      "word": "improve",
+      "meaning": "改善する・上達する",
+      "example": "Reading helps improve my English."
+    },
+    {
+      "word": "prepare",
+      "meaning": "準備する",
+      "example": "I prepared a lunch for the trip."
+    },
+    {
+      "word": "return",
+      "meaning": "戻る・返す",
+      "example": "Return the book by Friday."
+    },
+    {
+      "word": "receive",
+      "meaning": "受け取る",
+      "example": "I received a letter from my friend."
+    },
+    {
+      "word": "send",
+      "meaning": "送る",
+      "example": "Please send me a photo."
+    },
+    {
+      "word": "answer",
+      "meaning": "答える",
+      "example": "He answered the question."
+    },
+    {
+      "word": "believe",
+      "meaning": "信じる",
+      "example": "I believe you can do it."
+    },
+    {
+      "word": "expect",
+      "meaning": "予想する・期待する",
+      "example": "We expect snow tomorrow."
+    },
+    {
+      "word": "seem",
+      "meaning": "〜のように思われる",
+      "example": "The story seems interesting."
+    },
+    {
+      "word": "change",
+      "meaning": "変える・変わる",
+      "example": "She changed her plan."
+    },
+    {
+      "word": "collect",
+      "meaning": "集める",
+      "example": "We collect used bottles."
+    },
+    {
+      "word": "protect",
+      "meaning": "守る",
+      "example": "Trees help protect the soil."
+    },
+    {
+      "word": "save",
+      "meaning": "節約する・救う",
+      "example": "Turn off the light to save energy."
+    },
+    {
+      "word": "reduce",
+      "meaning": "減らす",
+      "example": "We can reduce waste at school."
+    },
+    {
+      "word": "reuse",
+      "meaning": "再利用する",
+      "example": "I reuse shopping bags."
+    },
+    {
+      "word": "repair",
+      "meaning": "修理する",
+      "example": "My aunt can repair this bicycle."
+    },
+    {
+      "word": "discover",
+      "meaning": "発見する",
+      "example": "They discovered a new path."
+    },
+    {
+      "word": "develop",
+      "meaning": "発達する・開発する",
+      "example": "Children develop new skills."
+    },
+    {
+      "word": "introduce",
+      "meaning": "紹介する",
+      "example": "Let me introduce my friend."
+    },
+    {
+      "word": "invite",
+      "meaning": "招待する",
+      "example": "I invited her to my party."
+    },
+    {
+      "word": "join",
+      "meaning": "参加する",
+      "example": "He joined our club."
+    },
+    {
+      "word": "share",
+      "meaning": "共有する",
+      "example": "Let's share the snacks."
+    },
+    {
+      "word": "care",
+      "meaning": "気にかける",
+      "example": "We care about our town."
+    },
+    {
+      "word": "allow",
+      "meaning": "許す",
+      "example": "The school allows students to use tablets."
+    },
+    {
+      "word": "avoid",
+      "meaning": "避ける",
+      "example": "I avoid busy roads when cycling."
+    },
+    {
+      "word": "happen",
+      "meaning": "起こる",
+      "example": "What happened yesterday?"
+    },
+    {
+      "word": "experience",
+      "meaning": "経験",
+      "example": "It was a useful experience."
+    },
+    {
+      "word": "opinion",
+      "meaning": "意見",
+      "example": "What is your opinion?"
+    },
+    {
+      "word": "reason",
+      "meaning": "理由",
+      "example": "Tell me the reason."
+    },
+    {
+      "word": "example",
+      "meaning": "例",
+      "example": "Here is an example."
+    },
+    {
+      "word": "problem",
+      "meaning": "問題",
+      "example": "We solved the problem together."
+    },
+    {
+      "word": "solution",
+      "meaning": "解決策",
+      "example": "Think of a simple solution."
+    },
+    {
+      "word": "environment",
+      "meaning": "環境",
+      "example": "We should care for the environment."
+    },
+    {
+      "word": "energy",
+      "meaning": "エネルギー",
+      "example": "Wind can provide energy."
+    },
+    {
+      "word": "culture",
+      "meaning": "文化",
+      "example": "I want to learn about Japanese culture."
+    },
+    {
+      "word": "language",
+      "meaning": "言語",
+      "example": "English is an international language."
+    },
+    {
+      "word": "future",
+      "meaning": "未来",
+      "example": "I have plans for the future."
+    },
+    {
+      "word": "history",
+      "meaning": "歴史",
+      "example": "He is interested in local history."
+    },
+    {
+      "word": "information",
+      "meaning": "情報",
+      "example": "We found useful information online."
+    },
+    {
+      "word": "communication",
+      "meaning": "意思疎通",
+      "example": "Good communication helps a team."
+    },
+    {
+      "word": "chance",
+      "meaning": "機会・可能性",
+      "example": "This is a chance to learn."
+    },
+    {
+      "word": "success",
+      "meaning": "成功",
+      "example": "Practice can lead to success."
+    },
+    {
+      "word": "important",
+      "meaning": "重要な",
+      "example": "Sleep is important for health."
+    },
+    {
+      "word": "necessary",
+      "meaning": "必要な",
+      "example": "Water is necessary for life."
+    },
+    {
+      "word": "possible",
+      "meaning": "可能な",
+      "example": "Is it possible to leave early?"
+    },
+    {
+      "word": "different",
+      "meaning": "異なる",
+      "example": "We have different ideas."
+    },
+    {
+      "word": "similar",
+      "meaning": "似ている",
+      "example": "The two pictures are similar."
+    },
+    {
+      "word": "popular",
+      "meaning": "人気のある",
+      "example": "This park is popular with children."
+    },
+    {
+      "word": "dangerous",
+      "meaning": "危険な",
+      "example": "It is dangerous to cross here."
+    },
+    {
+      "word": "useful",
+      "meaning": "役に立つ",
+      "example": "This map is useful."
+    },
+    {
+      "word": "enough",
+      "meaning": "十分な",
+      "example": "We have enough time."
+    },
+    {
+      "word": "especially",
+      "meaning": "とくに",
+      "example": "I enjoy fruit, especially apples."
+    },
+    {
+      "word": "however",
+      "meaning": "しかしながら",
+      "example": "It was cold. However, we went outside."
+    },
+    {
+      "word": "perhaps",
+      "meaning": "おそらく",
+      "example": "Perhaps we can meet tomorrow."
+    },
+    {
+      "word": "during",
+      "meaning": "〜の間に",
+      "example": "It snowed during the night."
+    }
+  ]
+}

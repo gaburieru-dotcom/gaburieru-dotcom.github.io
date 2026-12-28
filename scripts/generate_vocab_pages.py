@@ -7,6 +7,7 @@ import datetime
 
 WEB_ROOT = pathlib.Path(__file__).resolve().parents[1]
 PRESETS_DIR = WEB_ROOT.parent.parent / "tangotyou" / "tangotyou_presets_json"
+CUSTOM_DIR = WEB_ROOT / "data" / "vocab"
 SITE_ORIGIN = "https://sbmgtech.com"
 APP_STORE_URL = "https://apps.apple.com/jp/app/id6670315761"
 TODAY = datetime.date.today().isoformat()
@@ -89,6 +90,66 @@ PAGES = [
         "keywords": "日常英会話, 海外旅行, 英単語 一覧, フレーズ, 暗記無双",
         "summary": "空港・ホテル・レストラン・街歩きなど、海外旅行や日常会話でそのまま役立つ実践的な表現を収録しています。",
     },
+    {
+        "slug": "vocab-eiken5.html",
+        "short_title": "英検5級向け 英単語",
+        "badge": "英検5級の基礎練習",
+        "desc": "英検5級を目指す方向けの日常・学校・家族の基礎英単語を例文、音声、赤シート、ミニテストで練習。公式単語一覧ではありません。",
+        "summary": "初めての英語学習で身近な物・人・動作を表す基礎語を練習しましょう。まず音声を聞き、例文の中で意味を確かめます。英検5級向けの自主学習リストであり、公式の出題範囲ではありません。",
+        "share_id": None,
+        "json_file": "eiken5.json",
+        "custom": True,
+        "title": "英検5級向け 英単語一覧（練習用・例文・音声）",
+        "keywords": "英検5級向け 英単語一覧,例文,英単語,暗記無双"
+    },
+    {
+        "slug": "vocab-eiken4.html",
+        "short_title": "英検4級向け 英単語",
+        "badge": "英検4級の基礎練習",
+        "desc": "英検4級を目指す方向けの動詞、外出、学校生活、日常の副詞を例文と音声で練習できる無料英単語一覧。公式単語一覧ではありません。",
+        "summary": "日常の予定や過去の出来事を伝える動詞、場所や時間の語句を練習します。例文でどの場面に使うかを確認しましょう。英検4級向けの自主学習リストであり、公式の出題範囲ではありません。",
+        "share_id": None,
+        "json_file": "eiken4.json",
+        "custom": True,
+        "title": "英検4級向け 英単語一覧（練習用・例文・音声）",
+        "keywords": "英検4級向け 英単語一覧,例文,英単語,暗記無双"
+    },
+    {
+        "slug": "vocab-eiken3.html",
+        "short_title": "英検3級向け 英単語",
+        "badge": "英検3級の自主学習",
+        "desc": "英検3級を目指す方向けの意見、身近な社会、環境、説明に役立つ英単語を例文・音声・4択で練習。公式単語一覧ではありません。",
+        "summary": "自分の意見や理由を表す動詞、身近な社会や環境の語を練習します。例文を読み、単語の意味だけでなく文の中の使われ方を確認しましょう。英検3級向けの自主学習リストであり、公式の出題範囲ではありません。",
+        "share_id": None,
+        "json_file": "eiken3.json",
+        "custom": True,
+        "title": "英検3級向け 英単語一覧（練習用・例文・音声）",
+        "keywords": "英検3級向け 英単語一覧,例文,英単語,暗記無双"
+    },
+    {
+        "slug": "vocab-irregular-verbs.html",
+        "short_title": "英語の不規則動詞",
+        "badge": "原形・過去形・過去分詞",
+        "desc": "英語の不規則動詞の原形・過去形・過去分詞を日本語の意味、オリジナルの過去形の例文と発音で練習できる無料一覧。",
+        "summary": "原形と過去形・過去分詞をセットで学びましょう。括弧内は過去形・過去分詞の順です。英文は過去形の使用例です。readは現在形と過去形で綴りは同じですが発音が変わります。",
+        "share_id": None,
+        "json_file": "irregular.json",
+        "custom": True,
+        "title": "英語の不規則動詞 一覧（例文・音声・赤シート）",
+        "keywords": "英語の不規則動詞 一覧,例文,英単語,暗記無双"
+    },
+    {
+        "slug": "vocab-prepositions.html",
+        "short_title": "英語の前置詞・複合前置詞",
+        "badge": "場所・時間・方向・関係",
+        "desc": "at・in・onなどの前置詞と複合前置詞を、日本語の意味、オリジナル例文、発音とミニテストで学べる無料英語一覧。",
+        "summary": "場所、時間、移動方向、原因など、前置詞が表す関係を英文で確認します。一つの前置詞には複数の意味や用法があり、掲載する意味は例文を理解するための代表例です。",
+        "share_id": None,
+        "json_file": "prepositions.json",
+        "custom": True,
+        "title": "英語の前置詞・複合前置詞 一覧（例文・音声・赤シート）",
+        "keywords": "英語の前置詞・複合前置詞 一覧,例文,英単語,暗記無双"
+    },
 ]
 
 COMMON_HEAD_STYLES = """
@@ -144,11 +205,14 @@ COMMON_HEAD_STYLES = """
 
 
 def build_detail_page(cfg: dict) -> dict:
-    data = json.loads((PRESETS_DIR / cfg["json_file"]).read_text(encoding="utf-8"))
+    data = json.loads(((CUSTOM_DIR if cfg.get("custom") else PRESETS_DIR) / cfg["json_file"]).read_text(encoding="utf-8"))
     words = [w for w in data.get("words", []) if w.get("word") and w.get("meaning")]
     count = len(words)
     canonical = f"{SITE_ORIGIN}/{cfg['slug']}"
-    share_url = f"{SITE_ORIGIN}/s/{cfg['share_id']}"
+    has_preset = bool(cfg.get("share_id"))
+    share_url = f"{SITE_ORIGIN}/s/{cfg['share_id']}" if has_preset else "#wordGrid"
+    hero_cta = f"📲 全{count}語を「暗記無双」に取り込む" if has_preset else "英単語を選んで取り込む ↓"
+    quiz_cta = f"📲 全{count}語を取り込む" if has_preset else "一覧で復習・単語を選ぶ ↓"
 
     item_list_elements = [
         {"@type": "ListItem", "position": idx + 1, "name": f"{w['word']}（{w['meaning']}）"}
@@ -191,13 +255,21 @@ def build_detail_page(cfg: dict) -> dict:
         ensure_ascii=False,
     ).replace("</", "<\\/")
 
+    if not has_preset:
+        ld = json.loads(json_ld)
+        ld["@graph"] = [ld["@graph"][0]]
+        json_ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+
+    def example_html(w):
+        return f'<div lang="en" style="font-size:12.5px;color:#64748b;margin-top:4px;">{html.escape(w["example"])}</div>' if w.get("example") else ""
+
     rows_html = "\n".join(
         f"""      <div class="word-item" data-search="{html.escape((w['word'] + ' ' + w['meaning']).lower())}">
         <input type="checkbox" class="word-check" data-w="{html.escape(w['word'])}" data-m="{html.escape(w['meaning'])}" aria-label="{html.escape(w['word'])}を選択" />
         <div class="word-num">{idx + 1}</div>
         <div class="word-main">
           <div class="word-en">{html.escape(w['word'])}</div>
-          <div class="word-ja">{html.escape(w['meaning'])}</div>
+          <div class="word-ja">{html.escape(w['meaning'])}</div>{example_html(w)}
         </div>
         <button type="button" class="speak-btn" data-speak="{html.escape(w['word'])}">🔊 発音</button>
       </div>"""
@@ -247,7 +319,7 @@ def build_detail_page(cfg: dict) -> dict:
       <a class="brand" href="anki-musou.html"><img src="anki_musou_icon.png" alt="暗記無双" /><span>暗記無双</span></a>
       <nav class="nav-links">
         <a href="vocab-lists.html">単語一覧まとめ</a>
-        <a href="vocab-check.html">30秒テスト</a>
+        <a href="vocab-check.html">18問の無料英単語レベルチェック</a>
         <a href="discover.html">長文教材</a>
       </nav>
     </div>
@@ -259,7 +331,7 @@ def build_detail_page(cfg: dict) -> dict:
       <h1>{html.escape(cfg['short_title'])} 一覧</h1>
       <p>{html.escape(cfg['summary'])}</p>
       <div class="cta-row">
-        <a class="btn btn-white" href="{share_url}">📲 全{count}語を「暗記無双」に取り込む</a>
+        <a class="btn btn-white" href="{share_url}">{hero_cta}</a>
         <a class="btn btn-ghost" href="{APP_STORE_URL}" target="_blank" rel="noopener">App Store で無料ダウンロード</a>
       </div>
     </section>
@@ -408,7 +480,7 @@ def build_detail_page(cfg: dict) -> dict:
       function renderQ() {{
         if (qi >= qs.length) {{
           qProg.textContent = '完了';
-          qBody.innerHTML = `<div style="text-align:center;padding:8px 0;"><div style="font-size:24px;font-weight:900;color:#4f46e5;">${{score}} / ${{qs.length}} 正解！</div><p style="font-size:13px;color:#475569;margin:6px 0 12px;">「暗記無双」に取り込むと、InstagramやYouTubeを開く前にこの単語でロック解除テストができます。</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><a class="btn" style="background:#4f46e5;color:#fff;" href="{share_url}">📲 全{count}語を取り込む</a><button type="button" id="mq-retry" class="pill-btn">もう一度</button></div></div>`;
+          qBody.innerHTML = `<div style="text-align:center;padding:8px 0;"><div style="font-size:24px;font-weight:900;color:#4f46e5;">${{score}} / ${{qs.length}} 正解！</div><p style="font-size:13px;color:#475569;margin:6px 0 12px;">「暗記無双」に取り込むと、InstagramやYouTubeを開く前にこの単語でロック解除テストができます。</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><a class="btn" style="background:#4f46e5;color:#fff;" href="{share_url}">{quiz_cta}</a><button type="button" id="mq-retry" class="pill-btn">もう一度</button></div></div>`;
           document.getElementById('mq-retry').onclick = () => {{ qs = shuffle(quizData).slice(0, 5); qi = 0; score = 0; renderQ(); }};
           return;
         }}
@@ -449,6 +521,12 @@ def build_detail_page(cfg: dict) -> dict:
 
 def build_hub_page(items: list):
     canonical = f"{SITE_ORIGIN}/vocab-lists.html"
+    def card_import_url(it):
+        return f"{SITE_ORIGIN}/s/{it['share_id']}" if it.get("share_id") else f"{it['slug']}#wordGrid"
+
+    def card_import_label(it):
+        return "📲 アプリへ取込" if it.get("share_id") else "単語を選んで取り込む"
+
     cards_html = "\n".join(
         f"""      <div class="hub-card">
         <div>
@@ -458,7 +536,7 @@ def build_hub_page(items: list):
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
           <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="{it['slug']}">一覧・テストを見る</a>
-          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="{SITE_ORIGIN}/s/{it['share_id']}">📲 アプリへ取込</a>
+          <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="{card_import_url(it)}">{card_import_label(it)}</a>
         </div>
       </div>"""
         for it in items
@@ -469,16 +547,16 @@ def build_hub_page(items: list):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>無料英単語一覧｜TOEIC・中学・高校・大学受験・日常英会話 | 暗記無双</title>
-  <meta name="description" content="TOEIC 600/730/860、大学受験、中学必修、句動詞、日常英会話の英単語一覧まとめ。ブラウザで音声・赤シート・4択テストを試して、1タップでiPhoneアプリ「暗記無双」に取り込めます。" />
+  <title>無料英単語一覧｜英検・TOEIC・中学・高校・日常英会話 | 暗記無双</title>
+  <meta name="description" content="英検5級・4級・3級向けの自主学習、TOEIC、大学受験、中学英語、不規則動詞、前置詞、句動詞、日常英会話の無料英単語一覧。ブラウザで音声・赤シート・4択テストを試し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="{canonical}" />
   <link rel="icon" type="image/png" href="anki_musou_icon.png" />
   <link rel="apple-touch-icon" href="anki_musou_icon.png" />
   <meta name="apple-itunes-app" content="app-id=6670315761" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="無料英単語一覧｜TOEIC・中学・高校・大学受験・日常英会話 | 暗記無双" />
-  <meta property="og:description" content="TOEIC・大学受験・中学英語・句動詞の英単語をブラウザで確認し、そのままiPhoneアプリ「暗記無双」に取り込めます。" />
+  <meta property="og:title" content="無料英単語一覧｜英検・TOEIC・中学・高校・日常英会話 | 暗記無双" />
+  <meta property="og:description" content="英検の自主学習・TOEIC・大学受験・中学英語・不規則動詞・前置詞の英単語をブラウザで確認し、そのままiPhoneアプリ「暗記無双」に取り込めます。" />
   <meta property="og:url" content="{canonical}" />
   <meta property="og:image" content="{SITE_ORIGIN}/anki_musou_icon.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -493,7 +571,7 @@ def build_hub_page(items: list):
       <a class="brand" href="anki-musou.html"><img src="anki_musou_icon.png" alt="暗記無双" /><span>暗記無双</span></a>
       <nav class="nav-links">
         <a href="anki-musou.html">アプリ紹介</a>
-        <a href="vocab-check.html">30秒レベル診断</a>
+        <a href="vocab-check.html">18問の無料英単語レベルチェック</a>
         <a href="discover.html">長文教材</a>
       </nav>
     </div>
@@ -505,7 +583,7 @@ def build_hub_page(items: list):
       <p>ブラウザで発音・赤シート暗記・4択テストを試して、気に入った単語帳や知らない単語だけをそのままiPhoneアプリ「暗記無双」に取り込めます。</p>
       <div class="cta-row">
         <a class="btn btn-white" href="{APP_STORE_URL}" target="_blank" rel="noopener">App Store で「暗記無双」を入手</a>
-        <a class="btn btn-ghost" href="vocab-check.html">30秒 英単語レベル診断へ</a>
+        <a class="btn btn-ghost" href="vocab-check.html">18問の無料英単語レベルチェック</a>
       </div>
     </section>
     <section class="panel" aria-labelledby="choose-vocab">
@@ -518,6 +596,13 @@ def build_hub_page(items: list):
         <li><a href="vocab-toeic860.html">TOEIC 860点対策の英単語一覧</a>：上級語彙や言い換えにも慣れたい方に。</li>
       </ul>
       <p>目標点別の自主学習用リストです。公式の出題範囲やスコアを保証するものではありません。</p>
+      <h3>英検対策：基礎語彙を段階的に練習する</h3>
+      <ul>
+        <li><a href="vocab-eiken5.html">英検5級向けの英単語一覧</a>：身近な人・物・日常動作。</li>
+        <li><a href="vocab-eiken4.html">英検4級向けの英単語一覧</a>：日常の予定・場所・出来事。</li>
+        <li><a href="vocab-eiken3.html">英検3級向けの英単語一覧</a>：意見や説明、身近な社会の語彙。</li>
+      </ul>
+      <p>独自に作成した自主学習用リストです。英検の公式出題範囲・頻出語一覧ではなく、合格を保証するものではありません。</p>
       <h3>中学・高校・大学受験の英語</h3>
       <ul>
         <li><a href="vocab-junior-high.html">中学英語の単語一覧</a>：基本語を復習したい方や英語を学び直す方に。</li>
@@ -525,10 +610,12 @@ def build_hub_page(items: list):
       </ul>
       <h3>日常と読解で使う英語</h3>
       <ul>
+        <li><a href="vocab-irregular-verbs.html">不規則動詞の一覧</a>：原形・過去形・過去分詞を例文で確認。</li>
+        <li><a href="vocab-prepositions.html">前置詞の一覧</a>：位置・時間・方向を例文で確認。</li>
         <li><a href="vocab-phrasal.html">句動詞・熟語の一覧</a>：動詞と前置詞・副詞の組み合わせを知りたい方に。</li>
         <li><a href="vocab-daily-travel.html">日常英会話・海外旅行の英単語とフレーズ</a>：旅行先で使う表現の予習に。</li>
       </ul>
-      <p>迷ったら<a href="vocab-check.html">5問の無料英単語レベル診断</a>を試し、知らない単語が多い一覧から復習してください。</p>
+      <p>迷ったら<a href="vocab-check.html">18問の無料英単語レベルチェック</a>を試し、知らない単語が多い一覧から復習してください。</p>
     </section>
 
     <section class="panel" aria-labelledby="study-vocab">
