@@ -2745,7 +2745,7 @@
   <div id="floatingSendBar" class="floating-bar">
     <div>
       <div style="font-weight:800;font-size:14px;"><span id="selectedCount">0</span>語を選択中</div>
-      <div style="font-size:11.5px;opacity:0.85;">自分専用の単語帳として暗記無双へ送れます</div>
+      <div style="font-size:11.5px;opacity:0.85;">一度に300語まで取り込めます</div>
     </div>
     <button type="button" id="btnSendSelected" class="btn btn-white" style="padding:10px 14px;font-size:13px;">📲 選んだ単語を取り込む</button>
   </div>
@@ -2813,7 +2813,8 @@
     });
 
     btnSend.addEventListener('click', async () => {
-      const checked = Array.from(grid.querySelectorAll('.word-check:checked')).slice(0, 300);
+      const checked = Array.from(grid.querySelectorAll('.word-check:checked'));
+      if (checked.length > 300) { alert('一度に取り込めるのは300語までです。選択を減らしてからお試しください。'); return; }
       if (!checked.length) return;
       btnSend.disabled = true;
       btnSend.textContent = '送信リンクを作成中...';

@@ -112,6 +112,7 @@
     style.textContent = `
       .kp-sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:1100;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(36,44,40,.12);box-shadow:0 -8px 24px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .25s ease}
       .kp-sticky-bar.visible{transform:translateY(0)}
+      body:has(#floatingSendBar.show) .kp-sticky-bar{visibility:hidden;pointer-events:none}
       html.dark-mode .kp-sticky-bar{background:rgba(15,23,42,.95);border-top-color:rgba(255,255,255,.12)}
       .kp-sticky-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
       .kp-sticky-info img{width:38px;height:38px;border-radius:9px;flex-shrink:0;object-fit:cover}
