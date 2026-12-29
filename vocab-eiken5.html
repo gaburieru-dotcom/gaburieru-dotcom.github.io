@@ -718,7 +718,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "apple", "m": "りんご"}, {"w": "banana", "m": "バナナ"}, {"w": "bread", "m": "パン"}, {"w": "milk", "m": "牛乳"}, {"w": "water", "m": "水"}, {"w": "rice", "m": "ご飯・米"}, {"w": "school", "m": "学校"}, {"w": "classroom", "m": "教室"}, {"w": "teacher", "m": "先生"}, {"w": "student", "m": "生徒・学生"}, {"w": "friend", "m": "友達"}, {"w": "family", "m": "家族"}, {"w": "mother", "m": "母"}, {"w": "father", "m": "父"}, {"w": "sister", "m": "姉・妹"}, {"w": "brother", "m": "兄・弟"}, {"w": "book", "m": "本"}, {"w": "pencil", "m": "鉛筆"}, {"w": "desk", "m": "机"}, {"w": "chair", "m": "椅子"}, {"w": "bag", "m": "かばん"}, {"w": "clock", "m": "時計"}, {"w": "door", "m": "ドア"}, {"w": "window", "m": "窓"}, {"w": "park", "m": "公園"}, {"w": "dog", "m": "犬"}, {"w": "cat", "m": "猫"}, {"w": "bird", "m": "鳥"}, {"w": "fish", "m": "魚"}, {"w": "run", "m": "走る"}, {"w": "walk", "m": "歩く"}, {"w": "swim", "m": "泳ぐ"}, {"w": "read", "m": "読む"}, {"w": "write", "m": "書く"}, {"w": "listen", "m": "聞く"}, {"w": "speak", "m": "話す"}, {"w": "eat", "m": "食べる"}, {"w": "drink", "m": "飲む"}, {"w": "play", "m": "遊ぶ・（スポーツなどを）する"}, {"w": "like", "m": "好む"}, {"w": "have", "m": "持っている"}, {"w": "go", "m": "行く"}, {"w": "come", "m": "来る"}, {"w": "see", "m": "見る・見える"}, {"w": "look", "m": "見る・目を向ける"}, {"w": "big", "m": "大きい"}, {"w": "small", "m": "小さい"}, {"w": "happy", "m": "うれしい・幸せな"}, {"w": "cold", "m": "寒い・冷たい"}, {"w": "hot", "m": "暑い・熱い"}, {"w": "new", "m": "新しい"}, {"w": "old", "m": "古い・年老いた"}, {"w": "morning", "m": "朝"}, {"w": "evening", "m": "夕方・晩"}, {"w": "today", "m": "今日"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -730,6 +730,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -740,8 +758,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

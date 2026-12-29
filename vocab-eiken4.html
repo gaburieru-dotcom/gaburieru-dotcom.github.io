@@ -718,7 +718,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "arrive", "m": "到着する"}, {"w": "leave", "m": "去る・出発する"}, {"w": "begin", "m": "始める・始まる"}, {"w": "finish", "m": "終える"}, {"w": "visit", "m": "訪れる"}, {"w": "travel", "m": "旅行する"}, {"w": "bring", "m": "持ってくる"}, {"w": "take", "m": "持っていく・取る"}, {"w": "borrow", "m": "借りる"}, {"w": "lend", "m": "貸す"}, {"w": "buy", "m": "買う"}, {"w": "sell", "m": "売る"}, {"w": "choose", "m": "選ぶ"}, {"w": "decide", "m": "決める"}, {"w": "practice", "m": "練習する"}, {"w": "learn", "m": "学ぶ"}, {"w": "teach", "m": "教える"}, {"w": "help", "m": "助ける・手伝う"}, {"w": "wait", "m": "待つ"}, {"w": "meet", "m": "会う"}, {"w": "remember", "m": "覚えている・思い出す"}, {"w": "forget", "m": "忘れる"}, {"w": "find", "m": "見つける"}, {"w": "lose", "m": "なくす・負ける"}, {"w": "need", "m": "必要とする"}, {"w": "want", "m": "欲しい・〜したい"}, {"w": "hope", "m": "願う"}, {"w": "plan", "m": "計画する"}, {"w": "try", "m": "試す・努力する"}, {"w": "understand", "m": "理解する"}, {"w": "weather", "m": "天気"}, {"w": "season", "m": "季節"}, {"w": "mountain", "m": "山"}, {"w": "river", "m": "川"}, {"w": "station", "m": "駅"}, {"w": "airport", "m": "空港"}, {"w": "hospital", "m": "病院"}, {"w": "library", "m": "図書館"}, {"w": "museum", "m": "博物館・美術館"}, {"w": "kitchen", "m": "台所"}, {"w": "restaurant", "m": "レストラン"}, {"w": "ticket", "m": "切符・入場券"}, {"w": "holiday", "m": "休日・休暇"}, {"w": "weekend", "m": "週末"}, {"w": "easy", "m": "簡単な"}, {"w": "difficult", "m": "難しい"}, {"w": "busy", "m": "忙しい"}, {"w": "early", "m": "早く・早い"}, {"w": "late", "m": "遅く・遅い"}, {"w": "usually", "m": "たいてい"}, {"w": "sometimes", "m": "時々"}, {"w": "never", "m": "一度も〜ない・決して〜ない"}, {"w": "already", "m": "すでに"}, {"w": "together", "m": "一緒に"}, {"w": "because", "m": "〜なので"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -730,6 +730,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -740,8 +758,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

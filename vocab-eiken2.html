@@ -718,7 +718,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "analyze", "m": "分析する"}, {"w": "assess", "m": "評価する"}, {"w": "address", "m": "問題に対処する"}, {"w": "establish", "m": "設立・確立する"}, {"w": "implement", "m": "実施する"}, {"w": "promote", "m": "促進する"}, {"w": "preserve", "m": "保存・保護する"}, {"w": "conserve", "m": "節約・保全する"}, {"w": "generate", "m": "生み出す"}, {"w": "consume", "m": "消費する"}, {"w": "eliminate", "m": "取り除く"}, {"w": "allocate", "m": "割り当てる"}, {"w": "invest", "m": "投資する"}, {"w": "regulate", "m": "規制する"}, {"w": "restrict", "m": "制限する"}, {"w": "resolve", "m": "解決する"}, {"w": "demonstrate", "m": "実証・説明する"}, {"w": "justify", "m": "正当化する"}, {"w": "evaluate", "m": "価値や効果を評価する"}, {"w": "indicate", "m": "示す"}, {"w": "obtain", "m": "得る"}, {"w": "ensure", "m": "確実にする"}, {"w": "sustain", "m": "持続させる"}, {"w": "emerge", "m": "現れる"}, {"w": "decline", "m": "減少する"}, {"w": "policy", "m": "政策・方針"}, {"w": "regulation", "m": "規則・規制"}, {"w": "initiative", "m": "取り組み"}, {"w": "infrastructure", "m": "社会基盤"}, {"w": "population", "m": "人口"}, {"w": "distribution", "m": "分配・流通"}, {"w": "inequality", "m": "不平等"}, {"w": "poverty", "m": "貧困"}, {"w": "employment", "m": "雇用"}, {"w": "economy", "m": "経済"}, {"w": "expense", "m": "費用"}, {"w": "emission", "m": "排出"}, {"w": "conservation", "m": "保全"}, {"w": "biodiversity", "m": "生物多様性"}, {"w": "habitat", "m": "生息地"}, {"w": "evidence", "m": "証拠・根拠"}, {"w": "hypothesis", "m": "仮説"}, {"w": "theory", "m": "理論"}, {"w": "factor", "m": "要因"}, {"w": "consequence", "m": "結果・影響"}, {"w": "sustainable", "m": "持続可能な"}, {"w": "significant", "m": "重要な・大きな"}, {"w": "complex", "m": "複雑な"}, {"w": "potential", "m": "潜在的な"}, {"w": "controversial", "m": "議論を呼ぶ"}, {"w": "relevant", "m": "関連する"}, {"w": "ethical", "m": "倫理的な"}, {"w": "whereas", "m": "〜である一方で"}, {"w": "nevertheless", "m": "それにもかかわらず"}, {"w": "consequently", "m": "そのため"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -730,6 +730,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -740,8 +758,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

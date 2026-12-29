@@ -628,7 +628,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "at", "m": "（場所・時刻）〜で・〜に"}, {"w": "in", "m": "（範囲・空間）〜の中に"}, {"w": "on", "m": "（接触・曜日）〜の上に・〜に"}, {"w": "under", "m": "〜の下に"}, {"w": "over", "m": "〜の上方に・越えて"}, {"w": "above", "m": "〜より上方に"}, {"w": "below", "m": "〜より下方に"}, {"w": "near", "m": "〜の近くに"}, {"w": "by", "m": "〜のそばに・〜によって"}, {"w": "beside", "m": "〜のすぐ横に"}, {"w": "between", "m": "（二つのものの）〜の間に"}, {"w": "among", "m": "（複数のものの）〜の中に"}, {"w": "behind", "m": "〜の後ろに"}, {"w": "in front of", "m": "〜の前に"}, {"w": "across", "m": "〜を横切って・向こう側に"}, {"w": "along", "m": "〜に沿って"}, {"w": "through", "m": "〜の内部を通って"}, {"w": "past", "m": "〜を通り過ぎて"}, {"w": "around", "m": "〜の周りに・約"}, {"w": "toward", "m": "〜の方へ"}, {"w": "to", "m": "〜へ・〜まで"}, {"w": "from", "m": "〜から"}, {"w": "into", "m": "〜の中へ"}, {"w": "out of", "m": "〜の外へ"}, {"w": "off", "m": "〜から離れて"}, {"w": "onto", "m": "〜の上へ"}, {"w": "up", "m": "〜を上って"}, {"w": "down", "m": "〜を下って"}, {"w": "for", "m": "〜のために・〜の間"}, {"w": "of", "m": "〜の"}, {"w": "with", "m": "〜と一緒に・〜を使って"}, {"w": "without", "m": "〜なしに"}, {"w": "about", "m": "〜について・約"}, {"w": "before", "m": "〜より前に"}, {"w": "after", "m": "〜の後に"}, {"w": "during", "m": "〜の間に"}, {"w": "until", "m": "〜までずっと"}, {"w": "since", "m": "〜以来"}, {"w": "within", "m": "〜の範囲内に"}, {"w": "against", "m": "〜に反対して・〜に接して"}, {"w": "despite", "m": "〜にもかかわらず"}, {"w": "instead of", "m": "〜の代わりに"}, {"w": "because of", "m": "〜のために・〜が原因で"}, {"w": "according to", "m": "〜によれば"}, {"w": "apart from", "m": "〜を除いて・〜とは別に"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -640,6 +640,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -650,8 +668,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

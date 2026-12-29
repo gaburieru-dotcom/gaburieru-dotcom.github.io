@@ -754,7 +754,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "be", "m": "〜である（was/were・been）"}, {"w": "become", "m": "〜になる（became・become）"}, {"w": "begin", "m": "始める（began・begun）"}, {"w": "break", "m": "壊す（broke・broken）"}, {"w": "bring", "m": "持ってくる（brought・brought）"}, {"w": "build", "m": "建てる（built・built）"}, {"w": "buy", "m": "買う（bought・bought）"}, {"w": "catch", "m": "捕まえる（caught・caught）"}, {"w": "choose", "m": "選ぶ（chose・chosen）"}, {"w": "come", "m": "来る（came・come）"}, {"w": "cut", "m": "切る（cut・cut）"}, {"w": "do", "m": "する（did・done）"}, {"w": "draw", "m": "描く（drew・drawn）"}, {"w": "drink", "m": "飲む（drank・drunk）"}, {"w": "drive", "m": "運転する（drove・driven）"}, {"w": "eat", "m": "食べる（ate・eaten）"}, {"w": "fall", "m": "落ちる（fell・fallen）"}, {"w": "feel", "m": "感じる（felt・felt）"}, {"w": "find", "m": "見つける（found・found）"}, {"w": "fly", "m": "飛ぶ（flew・flown）"}, {"w": "forget", "m": "忘れる（forgot・forgotten）"}, {"w": "get", "m": "得る・手に入れる（got・got/gotten）"}, {"w": "give", "m": "与える（gave・given）"}, {"w": "go", "m": "行く（went・gone）"}, {"w": "grow", "m": "育つ（grew・grown）"}, {"w": "have", "m": "持つ（had・had）"}, {"w": "hear", "m": "聞こえる（heard・heard）"}, {"w": "hold", "m": "持つ・握る（held・held）"}, {"w": "keep", "m": "保つ・持ち続ける（kept・kept）"}, {"w": "know", "m": "知る（knew・known）"}, {"w": "leave", "m": "去る（left・left）"}, {"w": "lend", "m": "貸す（lent・lent）"}, {"w": "let", "m": "〜させる（let・let）"}, {"w": "lose", "m": "なくす（lost・lost）"}, {"w": "make", "m": "作る（made・made）"}, {"w": "meet", "m": "会う（met・met）"}, {"w": "pay", "m": "支払う（paid・paid）"}, {"w": "put", "m": "置く（put・put）"}, {"w": "read", "m": "読む（read・read）"}, {"w": "ride", "m": "乗る（rode・ridden）"}, {"w": "run", "m": "走る（ran・run）"}, {"w": "say", "m": "言う（said・said）"}, {"w": "see", "m": "見る（saw・seen）"}, {"w": "sell", "m": "売る（sold・sold）"}, {"w": "send", "m": "送る（sent・sent）"}, {"w": "sing", "m": "歌う（sang・sung）"}, {"w": "sit", "m": "座る（sat・sat）"}, {"w": "sleep", "m": "眠る（slept・slept）"}, {"w": "speak", "m": "話す（spoke・spoken）"}, {"w": "stand", "m": "立つ（stood・stood）"}, {"w": "swim", "m": "泳ぐ（swam・swum）"}, {"w": "take", "m": "取る（took・taken）"}, {"w": "teach", "m": "教える（taught・taught）"}, {"w": "tell", "m": "伝える（told・told）"}, {"w": "think", "m": "考える（thought・thought）"}, {"w": "understand", "m": "理解する（understood・understood）"}, {"w": "wear", "m": "身につける（wore・worn）"}, {"w": "win", "m": "勝つ（won・won）"}, {"w": "write", "m": "書く（wrote・written）"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -766,6 +766,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -776,8 +794,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

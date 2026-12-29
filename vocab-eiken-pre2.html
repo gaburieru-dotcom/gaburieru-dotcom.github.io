@@ -673,7 +673,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "apply", "m": "申し込む"}, {"w": "arrange", "m": "手配する"}, {"w": "attend", "m": "出席する"}, {"w": "participate", "m": "参加する"}, {"w": "register", "m": "登録する"}, {"w": "reserve", "m": "予約する"}, {"w": "cancel", "m": "取り消す"}, {"w": "postpone", "m": "延期する"}, {"w": "confirm", "m": "確認する"}, {"w": "request", "m": "依頼する"}, {"w": "accept", "m": "受け入れる"}, {"w": "refuse", "m": "断る"}, {"w": "offer", "m": "申し出る"}, {"w": "recommend", "m": "勧める"}, {"w": "decide", "m": "決める"}, {"w": "manage", "m": "何とかやり遂げる"}, {"w": "complete", "m": "完了する"}, {"w": "organize", "m": "企画・整理する"}, {"w": "support", "m": "支援する"}, {"w": "provide", "m": "提供する"}, {"w": "borrow", "m": "借りる"}, {"w": "lend", "m": "貸す"}, {"w": "deliver", "m": "届ける"}, {"w": "repair", "m": "修理する"}, {"w": "replace", "m": "取り替える"}, {"w": "volunteer", "m": "ボランティア"}, {"w": "community", "m": "地域社会"}, {"w": "activity", "m": "活動"}, {"w": "event", "m": "催し"}, {"w": "instruction", "m": "指示"}, {"w": "permission", "m": "許可"}, {"w": "appointment", "m": "約束・予約"}, {"w": "schedule", "m": "予定表"}, {"w": "deadline", "m": "締め切り"}, {"w": "purpose", "m": "目的"}, {"w": "advantage", "m": "利点"}, {"w": "choice", "m": "選択肢"}, {"w": "habit", "m": "習慣"}, {"w": "local", "m": "地元の"}, {"w": "available", "m": "利用できる"}, {"w": "convenient", "m": "便利な"}, {"w": "responsible", "m": "責任がある"}, {"w": "independent", "m": "自立した"}, {"w": "patient", "m": "辛抱強い"}, {"w": "familiar", "m": "よく知っている"}, {"w": "take part in", "m": "〜に参加する"}, {"w": "look after", "m": "〜の世話をする"}, {"w": "be in charge of", "m": "〜を担当する"}, {"w": "instead of", "m": "〜の代わりに"}, {"w": "because of", "m": "〜が原因で"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -685,6 +685,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -695,8 +713,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {
