@@ -1,0 +1,254 @@
+{
+  "words": [
+    {
+      "word": "apply",
+      "meaning": "申し込む",
+      "example": "I applied for a volunteer program."
+    },
+    {
+      "word": "arrange",
+      "meaning": "手配する",
+      "example": "We arranged a meeting for Thursday."
+    },
+    {
+      "word": "attend",
+      "meaning": "出席する",
+      "example": "She attended a cooking class."
+    },
+    {
+      "word": "participate",
+      "meaning": "参加する",
+      "example": "The students participated in a local event."
+    },
+    {
+      "word": "register",
+      "meaning": "登録する",
+      "example": "Please register online before Monday."
+    },
+    {
+      "word": "reserve",
+      "meaning": "予約する",
+      "example": "He reserved a room for the workshop."
+    },
+    {
+      "word": "cancel",
+      "meaning": "取り消す",
+      "example": "We canceled the picnic because of rain."
+    },
+    {
+      "word": "postpone",
+      "meaning": "延期する",
+      "example": "They postponed the concert until May."
+    },
+    {
+      "word": "confirm",
+      "meaning": "確認する",
+      "example": "Can you confirm the time of our appointment?"
+    },
+    {
+      "word": "request",
+      "meaning": "依頼する",
+      "example": "I requested a copy of the schedule."
+    },
+    {
+      "word": "accept",
+      "meaning": "受け入れる",
+      "example": "Miki accepted the invitation."
+    },
+    {
+      "word": "refuse",
+      "meaning": "断る",
+      "example": "He politely refused the offer."
+    },
+    {
+      "word": "offer",
+      "meaning": "申し出る",
+      "example": "A neighbor offered to carry our bags."
+    },
+    {
+      "word": "recommend",
+      "meaning": "勧める",
+      "example": "My teacher recommended this museum."
+    },
+    {
+      "word": "decide",
+      "meaning": "決める",
+      "example": "We decided to walk to the station."
+    },
+    {
+      "word": "manage",
+      "meaning": "何とかやり遂げる",
+      "example": "She managed to finish the report before dinner."
+    },
+    {
+      "word": "complete",
+      "meaning": "完了する",
+      "example": "I completed the application form."
+    },
+    {
+      "word": "organize",
+      "meaning": "企画・整理する",
+      "example": "Our club organized a book exchange."
+    },
+    {
+      "word": "support",
+      "meaning": "支援する",
+      "example": "The town supports young artists."
+    },
+    {
+      "word": "provide",
+      "meaning": "提供する",
+      "example": "The library provides free internet access."
+    },
+    {
+      "word": "borrow",
+      "meaning": "借りる",
+      "example": "You can borrow a bicycle at the center."
+    },
+    {
+      "word": "lend",
+      "meaning": "貸す",
+      "example": "Tom lent me an umbrella."
+    },
+    {
+      "word": "deliver",
+      "meaning": "届ける",
+      "example": "The shop delivers bread every morning."
+    },
+    {
+      "word": "repair",
+      "meaning": "修理する",
+      "example": "Dad repaired the broken chair."
+    },
+    {
+      "word": "replace",
+      "meaning": "取り替える",
+      "example": "We need to replace the old light bulb."
+    },
+    {
+      "word": "volunteer",
+      "meaning": "ボランティア",
+      "example": "Each volunteer helped clean the park."
+    },
+    {
+      "word": "community",
+      "meaning": "地域社会",
+      "example": "The community held a summer festival."
+    },
+    {
+      "word": "activity",
+      "meaning": "活動",
+      "example": "Drawing is my favorite after-school activity."
+    },
+    {
+      "word": "event",
+      "meaning": "催し",
+      "example": "The school planned an outdoor event."
+    },
+    {
+      "word": "instruction",
+      "meaning": "指示",
+      "example": "Read the instructions before you start."
+    },
+    {
+      "word": "permission",
+      "meaning": "許可",
+      "example": "You need permission to enter this room."
+    },
+    {
+      "word": "appointment",
+      "meaning": "約束・予約",
+      "example": "I have a dentist appointment at ten."
+    },
+    {
+      "word": "schedule",
+      "meaning": "予定表",
+      "example": "Please check the schedule on the wall."
+    },
+    {
+      "word": "deadline",
+      "meaning": "締め切り",
+      "example": "The deadline for the contest is Friday."
+    },
+    {
+      "word": "purpose",
+      "meaning": "目的",
+      "example": "The purpose of the trip is to learn about nature."
+    },
+    {
+      "word": "advantage",
+      "meaning": "利点",
+      "example": "One advantage of cycling is its low cost."
+    },
+    {
+      "word": "choice",
+      "meaning": "選択肢",
+      "example": "We have three choices for lunch."
+    },
+    {
+      "word": "habit",
+      "meaning": "習慣",
+      "example": "Keeping a diary is a good habit."
+    },
+    {
+      "word": "local",
+      "meaning": "地元の",
+      "example": "We bought vegetables at a local market."
+    },
+    {
+      "word": "available",
+      "meaning": "利用できる",
+      "example": "Two seats are still available."
+    },
+    {
+      "word": "convenient",
+      "meaning": "便利な",
+      "example": "This bus route is convenient for commuters."
+    },
+    {
+      "word": "responsible",
+      "meaning": "責任がある",
+      "example": "I am responsible for locking the door."
+    },
+    {
+      "word": "independent",
+      "meaning": "自立した",
+      "example": "She became more independent at college."
+    },
+    {
+      "word": "patient",
+      "meaning": "辛抱強い",
+      "example": "Be patient while the soup is cooking."
+    },
+    {
+      "word": "familiar",
+      "meaning": "よく知っている",
+      "example": "The street looked familiar to me."
+    },
+    {
+      "word": "take part in",
+      "meaning": "〜に参加する",
+      "example": "We took part in a beach cleanup."
+    },
+    {
+      "word": "look after",
+      "meaning": "〜の世話をする",
+      "example": "He looks after his younger brother."
+    },
+    {
+      "word": "be in charge of",
+      "meaning": "〜を担当する",
+      "example": "I am in charge of the decorations."
+    },
+    {
+      "word": "instead of",
+      "meaning": "〜の代わりに",
+      "example": "We used a cloth bag instead of plastic."
+    },
+    {
+      "word": "because of",
+      "meaning": "〜が原因で",
+      "example": "The train was late because of snow."
+    }
+  ]
+}

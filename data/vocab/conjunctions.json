@@ -1,0 +1,244 @@
+{
+  "words": [
+    {
+      "word": "and",
+      "meaning": "そして・〜と",
+      "example": "She washed the cups and dried them."
+    },
+    {
+      "word": "but",
+      "meaning": "しかし・〜だが",
+      "example": "I called him, but he was out."
+    },
+    {
+      "word": "or",
+      "meaning": "または",
+      "example": "Would you like tea or coffee?"
+    },
+    {
+      "word": "so",
+      "meaning": "だから",
+      "example": "The store was closed, so we went home."
+    },
+    {
+      "word": "yet",
+      "meaning": "それなのに",
+      "example": "The room was small, yet it felt comfortable."
+    },
+    {
+      "word": "for",
+      "meaning": "というのも（理由）",
+      "example": "We stayed inside, for a storm was coming."
+    },
+    {
+      "word": "nor",
+      "meaning": "〜もまた…でない",
+      "example": "She did not speak, nor did she look up."
+    },
+    {
+      "word": "because",
+      "meaning": "〜なので",
+      "example": "I left early because I had practice."
+    },
+    {
+      "word": "although",
+      "meaning": "〜だけれども",
+      "example": "Although it rained, the game continued."
+    },
+    {
+      "word": "though",
+      "meaning": "〜なのに",
+      "example": "I enjoyed the trip though it was short."
+    },
+    {
+      "word": "even though",
+      "meaning": "たとえ事実として〜でも",
+      "example": "Even though he was tired, he cooked dinner."
+    },
+    {
+      "word": "while",
+      "meaning": "〜する間に／一方で",
+      "example": "I read a book while I waited for the bus."
+    },
+    {
+      "word": "when",
+      "meaning": "〜するとき",
+      "example": "Call me when you arrive."
+    },
+    {
+      "word": "before",
+      "meaning": "〜する前に",
+      "example": "Turn off the lights before you leave."
+    },
+    {
+      "word": "after",
+      "meaning": "〜した後で",
+      "example": "We ate lunch after the lesson ended."
+    },
+    {
+      "word": "until",
+      "meaning": "〜するまで",
+      "example": "Stay here until I return."
+    },
+    {
+      "word": "since",
+      "meaning": "〜以来／〜なので",
+      "example": "Since we had time, we walked to the park."
+    },
+    {
+      "word": "as soon as",
+      "meaning": "〜するとすぐに",
+      "example": "I sent a message as soon as I arrived."
+    },
+    {
+      "word": "once",
+      "meaning": "いったん〜すると",
+      "example": "Once you know the rule, this is easy."
+    },
+    {
+      "word": "whenever",
+      "meaning": "〜するたびに",
+      "example": "She smiles whenever she hears this song."
+    },
+    {
+      "word": "where",
+      "meaning": "〜する場所・ところで",
+      "example": "Put the box where you found it."
+    },
+    {
+      "word": "wherever",
+      "meaning": "どこで〜しても",
+      "example": "We can meet wherever you prefer."
+    },
+    {
+      "word": "if",
+      "meaning": "もし〜なら",
+      "example": "If it snows, we will stay home."
+    },
+    {
+      "word": "unless",
+      "meaning": "〜しない限り",
+      "example": "You cannot enter unless you have a ticket."
+    },
+    {
+      "word": "even if",
+      "meaning": "たとえ〜であっても",
+      "example": "Even if it rains tomorrow, I will go."
+    },
+    {
+      "word": "provided that",
+      "meaning": "〜という条件で",
+      "example": "You may use the room provided that you clean it."
+    },
+    {
+      "word": "as long as",
+      "meaning": "〜する限り",
+      "example": "You can stay as long as you like."
+    },
+    {
+      "word": "in case",
+      "meaning": "〜の場合に備えて",
+      "example": "Bring a jacket in case it gets cold."
+    },
+    {
+      "word": "whether",
+      "meaning": "〜かどうか",
+      "example": "I don't know whether the shop is open."
+    },
+    {
+      "word": "whether or not",
+      "meaning": "〜であろうとなかろうと",
+      "example": "We will start whether or not everyone is here."
+    },
+    {
+      "word": "so that",
+      "meaning": "〜できるように",
+      "example": "Speak slowly so that everyone can hear."
+    },
+    {
+      "word": "in order that",
+      "meaning": "〜するために",
+      "example": "We saved the notes in order that others could read them."
+    },
+    {
+      "word": "as if",
+      "meaning": "まるで〜かのように",
+      "example": "He talked as if he knew the city well."
+    },
+    {
+      "word": "rather than",
+      "meaning": "〜するよりもむしろ",
+      "example": "We decided to walk rather than wait."
+    },
+    {
+      "word": "however",
+      "meaning": "しかしながら（文をつなぐ副詞）",
+      "example": "The road was long. However, the view was beautiful."
+    },
+    {
+      "word": "moreover",
+      "meaning": "そのうえ",
+      "example": "The plan is simple. Moreover, it costs very little."
+    },
+    {
+      "word": "furthermore",
+      "meaning": "さらに",
+      "example": "The room is bright. Furthermore, it is quiet."
+    },
+    {
+      "word": "therefore",
+      "meaning": "それゆえに",
+      "example": "The bus did not come. Therefore, we took a taxi."
+    },
+    {
+      "word": "otherwise",
+      "meaning": "さもなければ",
+      "example": "Leave now. Otherwise, you will miss the train."
+    },
+    {
+      "word": "instead",
+      "meaning": "その代わりに",
+      "example": "We did not eat out. Instead, we cooked at home."
+    },
+    {
+      "word": "meanwhile",
+      "meaning": "その間に",
+      "example": "Aya made tea. Meanwhile, Ken cut the cake."
+    },
+    {
+      "word": "for example",
+      "meaning": "例えば",
+      "example": "Many fruits are rich in water. For example, try melon."
+    },
+    {
+      "word": "in addition",
+      "meaning": "加えて",
+      "example": "We bought bread. In addition, we ordered cheese."
+    },
+    {
+      "word": "on the other hand",
+      "meaning": "他方では",
+      "example": "The train is quick. On the other hand, the bus is cheap."
+    },
+    {
+      "word": "in other words",
+      "meaning": "言い換えると",
+      "example": "The shop is closed on Mondays. In other words, we must go tomorrow."
+    },
+    {
+      "word": "in conclusion",
+      "meaning": "結論として",
+      "example": "In conclusion, the project needs more time."
+    },
+    {
+      "word": "despite",
+      "meaning": "〜にもかかわらず（前置詞）",
+      "example": "Despite the rain, the children played outside."
+    },
+    {
+      "word": "because of",
+      "meaning": "〜が理由で（前置詞句）",
+      "example": "The match ended early because of heavy rain."
+    }
+  ]
+}
