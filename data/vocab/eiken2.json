@@ -1,0 +1,279 @@
+{
+  "words": [
+    {
+      "word": "analyze",
+      "meaning": "分析する",
+      "example": "Researchers analyzed the survey results."
+    },
+    {
+      "word": "assess",
+      "meaning": "評価する",
+      "example": "The committee assessed the risks of the plan."
+    },
+    {
+      "word": "address",
+      "meaning": "問題に対処する",
+      "example": "The city addressed the shortage of housing."
+    },
+    {
+      "word": "establish",
+      "meaning": "設立・確立する",
+      "example": "They established a fund for local students."
+    },
+    {
+      "word": "implement",
+      "meaning": "実施する",
+      "example": "The school implemented a new recycling system."
+    },
+    {
+      "word": "promote",
+      "meaning": "促進する",
+      "example": "The program promotes energy conservation."
+    },
+    {
+      "word": "preserve",
+      "meaning": "保存・保護する",
+      "example": "The group works to preserve historic buildings."
+    },
+    {
+      "word": "conserve",
+      "meaning": "節約・保全する",
+      "example": "The town encourages residents to conserve water."
+    },
+    {
+      "word": "generate",
+      "meaning": "生み出す",
+      "example": "Solar panels generate electricity during the day."
+    },
+    {
+      "word": "consume",
+      "meaning": "消費する",
+      "example": "Older machines consume more electricity."
+    },
+    {
+      "word": "eliminate",
+      "meaning": "取り除く",
+      "example": "The new process eliminates unnecessary waste."
+    },
+    {
+      "word": "allocate",
+      "meaning": "割り当てる",
+      "example": "The council allocated funds to the library."
+    },
+    {
+      "word": "invest",
+      "meaning": "投資する",
+      "example": "The company invested in cleaner equipment."
+    },
+    {
+      "word": "regulate",
+      "meaning": "規制する",
+      "example": "The law regulates industrial waste."
+    },
+    {
+      "word": "restrict",
+      "meaning": "制限する",
+      "example": "The policy restricts parking near the school."
+    },
+    {
+      "word": "resolve",
+      "meaning": "解決する",
+      "example": "Both parties worked to resolve the dispute."
+    },
+    {
+      "word": "demonstrate",
+      "meaning": "実証・説明する",
+      "example": "The experiment demonstrated how heat affects air."
+    },
+    {
+      "word": "justify",
+      "meaning": "正当化する",
+      "example": "The report tries to justify the additional cost."
+    },
+    {
+      "word": "evaluate",
+      "meaning": "価値や効果を評価する",
+      "example": "Teachers evaluated the new learning program."
+    },
+    {
+      "word": "indicate",
+      "meaning": "示す",
+      "example": "The data indicates a gradual change in demand."
+    },
+    {
+      "word": "obtain",
+      "meaning": "得る",
+      "example": "Students can obtain useful information from the library."
+    },
+    {
+      "word": "ensure",
+      "meaning": "確実にする",
+      "example": "The checks ensure that each product is safe."
+    },
+    {
+      "word": "sustain",
+      "meaning": "持続させる",
+      "example": "The farm uses techniques that sustain soil health."
+    },
+    {
+      "word": "emerge",
+      "meaning": "現れる",
+      "example": "New problems emerged during the trial."
+    },
+    {
+      "word": "decline",
+      "meaning": "減少する",
+      "example": "The number of visitors declined in winter."
+    },
+    {
+      "word": "policy",
+      "meaning": "政策・方針",
+      "example": "The policy aims to reduce traffic congestion."
+    },
+    {
+      "word": "regulation",
+      "meaning": "規則・規制",
+      "example": "New regulations apply to electric scooters."
+    },
+    {
+      "word": "initiative",
+      "meaning": "取り組み",
+      "example": "The initiative helps small businesses save energy."
+    },
+    {
+      "word": "infrastructure",
+      "meaning": "社会基盤",
+      "example": "The region needs better transport infrastructure."
+    },
+    {
+      "word": "population",
+      "meaning": "人口",
+      "example": "The population of the town has grown steadily."
+    },
+    {
+      "word": "distribution",
+      "meaning": "分配・流通",
+      "example": "The storm disrupted the distribution of food."
+    },
+    {
+      "word": "inequality",
+      "meaning": "不平等",
+      "example": "Education can help reduce inequality."
+    },
+    {
+      "word": "poverty",
+      "meaning": "貧困",
+      "example": "The nonprofit works to reduce poverty."
+    },
+    {
+      "word": "employment",
+      "meaning": "雇用",
+      "example": "Local factories provide employment for many residents."
+    },
+    {
+      "word": "economy",
+      "meaning": "経済",
+      "example": "Tourism plays an important role in the local economy."
+    },
+    {
+      "word": "expense",
+      "meaning": "費用",
+      "example": "Travel was the largest expense."
+    },
+    {
+      "word": "emission",
+      "meaning": "排出",
+      "example": "The factory reduced its carbon emissions."
+    },
+    {
+      "word": "conservation",
+      "meaning": "保全",
+      "example": "The project focuses on forest conservation."
+    },
+    {
+      "word": "biodiversity",
+      "meaning": "生物多様性",
+      "example": "Healthy wetlands support biodiversity."
+    },
+    {
+      "word": "habitat",
+      "meaning": "生息地",
+      "example": "The river is a habitat for many birds."
+    },
+    {
+      "word": "evidence",
+      "meaning": "証拠・根拠",
+      "example": "The researchers collected evidence over several years."
+    },
+    {
+      "word": "hypothesis",
+      "meaning": "仮説",
+      "example": "The experiment tested the original hypothesis."
+    },
+    {
+      "word": "theory",
+      "meaning": "理論",
+      "example": "The article explains the theory with examples."
+    },
+    {
+      "word": "factor",
+      "meaning": "要因",
+      "example": "Cost is an important factor in the decision."
+    },
+    {
+      "word": "consequence",
+      "meaning": "結果・影響",
+      "example": "Water shortages can have serious consequences."
+    },
+    {
+      "word": "sustainable",
+      "meaning": "持続可能な",
+      "example": "The town is developing sustainable transport."
+    },
+    {
+      "word": "significant",
+      "meaning": "重要な・大きな",
+      "example": "There was a significant improvement in air quality."
+    },
+    {
+      "word": "complex",
+      "meaning": "複雑な",
+      "example": "The issue is more complex than it appears."
+    },
+    {
+      "word": "potential",
+      "meaning": "潜在的な",
+      "example": "The team identified several potential risks."
+    },
+    {
+      "word": "controversial",
+      "meaning": "議論を呼ぶ",
+      "example": "The proposal was controversial among residents."
+    },
+    {
+      "word": "relevant",
+      "meaning": "関連する",
+      "example": "The report includes only relevant information."
+    },
+    {
+      "word": "ethical",
+      "meaning": "倫理的な",
+      "example": "The discussion raised several ethical questions."
+    },
+    {
+      "word": "whereas",
+      "meaning": "〜である一方で",
+      "example": "The old system was costly, whereas the new one is simpler."
+    },
+    {
+      "word": "nevertheless",
+      "meaning": "それにもかかわらず",
+      "example": "The task was difficult. Nevertheless, they finished it."
+    },
+    {
+      "word": "consequently",
+      "meaning": "そのため",
+      "example": "Demand increased. Consequently, the price rose."
+    }
+  ]
+}

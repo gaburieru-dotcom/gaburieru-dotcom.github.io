@@ -1,0 +1,254 @@
+{
+  "words": [
+    {
+      "word": "subject",
+      "meaning": "件名",
+      "example": "Please include the order number in the subject line."
+    },
+    {
+      "word": "recipient",
+      "meaning": "受信者",
+      "example": "Check the recipient before you send the message."
+    },
+    {
+      "word": "sender",
+      "meaning": "送信者",
+      "example": "The sender included a phone number."
+    },
+    {
+      "word": "attachment",
+      "meaning": "添付ファイル",
+      "example": "The updated schedule is in the attachment."
+    },
+    {
+      "word": "attach",
+      "meaning": "添付する",
+      "example": "I have attached the meeting notes."
+    },
+    {
+      "word": "enclose",
+      "meaning": "同封する",
+      "example": "We have enclosed a printed copy of the contract."
+    },
+    {
+      "word": "forward",
+      "meaning": "転送する",
+      "example": "Could you forward this email to the team?"
+    },
+    {
+      "word": "reply",
+      "meaning": "返信する",
+      "example": "Please reply by Wednesday."
+    },
+    {
+      "word": "acknowledge",
+      "meaning": "受領を知らせる",
+      "example": "Please acknowledge receipt of this message."
+    },
+    {
+      "word": "inquiry",
+      "meaning": "問い合わせ",
+      "example": "Thank you for your inquiry about our service."
+    },
+    {
+      "word": "clarify",
+      "meaning": "明確にする",
+      "example": "Could you clarify the delivery date?"
+    },
+    {
+      "word": "confirm",
+      "meaning": "確定・確認する",
+      "example": "Please confirm whether Tuesday works for you."
+    },
+    {
+      "word": "availability",
+      "meaning": "都合・空き状況",
+      "example": "Let me know your availability next week."
+    },
+    {
+      "word": "appointment",
+      "meaning": "面会の予約",
+      "example": "I would like to arrange an appointment."
+    },
+    {
+      "word": "reschedule",
+      "meaning": "日程を変更する",
+      "example": "Could we reschedule the meeting for Friday?"
+    },
+    {
+      "word": "agenda",
+      "meaning": "議題",
+      "example": "I will send the agenda before the meeting."
+    },
+    {
+      "word": "minutes",
+      "meaning": "議事録",
+      "example": "The minutes will be shared tomorrow."
+    },
+    {
+      "word": "deadline",
+      "meaning": "提出期限",
+      "example": "The deadline for the proposal is June 10."
+    },
+    {
+      "word": "extension",
+      "meaning": "延長",
+      "example": "May we request an extension of two days?"
+    },
+    {
+      "word": "follow up",
+      "meaning": "続報を確認する",
+      "example": "I am writing to follow up on our discussion."
+    },
+    {
+      "word": "update",
+      "meaning": "最新情報",
+      "example": "Thank you for the update on the project."
+    },
+    {
+      "word": "status",
+      "meaning": "進捗状況",
+      "example": "Could you share the current status of the order?"
+    },
+    {
+      "word": "pending",
+      "meaning": "保留中の",
+      "example": "The payment is still pending."
+    },
+    {
+      "word": "approval",
+      "meaning": "承認",
+      "example": "We are waiting for approval from the manager."
+    },
+    {
+      "word": "authorize",
+      "meaning": "権限を与える",
+      "example": "Only the supervisor can authorize the purchase."
+    },
+    {
+      "word": "review",
+      "meaning": "確認・検討する",
+      "example": "Please review the attached document."
+    },
+    {
+      "word": "revise",
+      "meaning": "修正する",
+      "example": "We will revise the proposal this afternoon."
+    },
+    {
+      "word": "draft",
+      "meaning": "下書き",
+      "example": "I have prepared a draft of the report."
+    },
+    {
+      "word": "finalize",
+      "meaning": "最終確定する",
+      "example": "Let's finalize the details by Thursday."
+    },
+    {
+      "word": "quotation",
+      "meaning": "見積書",
+      "example": "Could you send us a quotation for ten units?"
+    },
+    {
+      "word": "invoice",
+      "meaning": "請求書",
+      "example": "The invoice is due at the end of the month."
+    },
+    {
+      "word": "receipt",
+      "meaning": "領収書",
+      "example": "Please keep the receipt for your records."
+    },
+    {
+      "word": "payment",
+      "meaning": "支払い",
+      "example": "We received your payment yesterday."
+    },
+    {
+      "word": "shipment",
+      "meaning": "発送・出荷",
+      "example": "The shipment will leave on Monday."
+    },
+    {
+      "word": "delivery",
+      "meaning": "配送・納品",
+      "example": "We expect delivery by the end of the week."
+    },
+    {
+      "word": "delay",
+      "meaning": "遅れ",
+      "example": "We apologize for the delay in shipping."
+    },
+    {
+      "word": "supplier",
+      "meaning": "供給業者",
+      "example": "Our supplier has confirmed the stock."
+    },
+    {
+      "word": "client",
+      "meaning": "顧客・取引先",
+      "example": "The client requested a shorter presentation."
+    },
+    {
+      "word": "colleague",
+      "meaning": "同僚",
+      "example": "I discussed the issue with a colleague."
+    },
+    {
+      "word": "regarding",
+      "meaning": "〜に関して",
+      "example": "I am writing regarding your recent order."
+    },
+    {
+      "word": "on behalf of",
+      "meaning": "〜を代表して",
+      "example": "I am contacting you on behalf of our team."
+    },
+    {
+      "word": "at your convenience",
+      "meaning": "ご都合のよいときに",
+      "example": "Please review the file at your convenience."
+    },
+    {
+      "word": "as discussed",
+      "meaning": "先ほど話したとおり",
+      "example": "As discussed, we will meet at nine."
+    },
+    {
+      "word": "please let me know",
+      "meaning": "お知らせください",
+      "example": "Please let me know if you need more information."
+    },
+    {
+      "word": "would you mind",
+      "meaning": "〜していただけますか",
+      "example": "Would you mind checking the figures again?"
+    },
+    {
+      "word": "I appreciate",
+      "meaning": "〜に感謝します",
+      "example": "I appreciate your quick response."
+    },
+    {
+      "word": "I apologize for",
+      "meaning": "〜についてお詫びします",
+      "example": "I apologize for the inconvenience."
+    },
+    {
+      "word": "look forward to",
+      "meaning": "〜を楽しみにしている",
+      "example": "I look forward to hearing from you."
+    },
+    {
+      "word": "kind regards",
+      "meaning": "敬具（メールの結び）",
+      "example": "Kind regards, Hana"
+    },
+    {
+      "word": "best regards",
+      "meaning": "よろしくお願いいたします（結び）",
+      "example": "Best regards, Alex"
+    }
+  ]
+}

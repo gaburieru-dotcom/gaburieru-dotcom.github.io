@@ -4,6 +4,7 @@ import html
 import json
 import pathlib
 import datetime
+import re
 
 WEB_ROOT = pathlib.Path(__file__).resolve().parents[1]
 PRESETS_DIR = WEB_ROOT.parent.parent / "tangotyou" / "tangotyou_presets_json"
@@ -150,7 +151,72 @@ PAGES = [
         "title": "英語の前置詞・複合前置詞 一覧（例文・音声・赤シート）",
         "keywords": "英語の前置詞・複合前置詞 一覧,例文,英単語,暗記無双"
     },
+    {'slug': 'vocab-eiken-pre2.html',
+     'json_file': 'eiken_pre2.json',
+     'short_title': '英検準2級向け 英単語',
+     'badge': '英検準2級の自主学習',
+     'desc': '英検準2級を目指す方向けに学校、地域活動、予定、依頼を表す英単語と熟語を独自例文・音声・赤シートで練習。公式の頻出単語一覧ではありません。',
+     'summary': '学校や地域活動で予定を伝えたり、人に頼んだりする場面を想定した自主学習リストです。動詞とその後ろに続く語句を例文で確認しましょう。英検準2級の公式出題範囲・頻出語一覧ではありません。',
+     'share_id': None,
+     'custom': True,
+     'title': '英検準2級向け 英単語 一覧（例文・音声・赤シート）',
+     'keywords': '英検準2級向け 英単語,英単語一覧,例文,暗記無双'},
+    {'slug': 'vocab-eiken-pre2plus.html',
+     'json_file': 'eiken_pre2plus.json',
+     'short_title': '英検準2級プラス向け 英単語',
+     'badge': '英検準2級プラスの自主学習',
+     'desc': '英検準2級プラスを目指す方向けに身近な社会、学校、仕事、デジタル生活を説明する英単語を独自例文・音声・赤シートで練習。公式単語一覧ではありません。',
+     'summary': '身近な社会の出来事や生活上の変化を具体的に説明するための自主学習リストです。原因と結果、比較、意見を表す語を英文の中で練習します。英検準2級プラスは準2級とは別の級で、この一覧は公式出題範囲ではありません。',
+     'share_id': None,
+     'custom': True,
+     'title': '英検準2級プラス向け 英単語 一覧（例文・音声・赤シート）',
+     'keywords': '英検準2級プラス向け 英単語,英単語一覧,例文,暗記無双'},
+    {'slug': 'vocab-eiken2.html',
+     'json_file': 'eiken2.json',
+     'short_title': '英検2級向け 英単語',
+     'badge': '英検2級の自主学習',
+     'desc': '英検2級を目指す方向けに環境、科学、社会制度、経済について読む・説明する英単語を独自の例文、音声、赤シートで練習。公式単語一覧ではありません。',
+     'summary': '環境や科学技術、公共政策などの文章で意見や根拠を理解する練習用です。抽象的な名詞と動詞を例文の文脈で整理しましょう。英検2級の公式出題範囲や頻出語の一覧ではありません。',
+     'share_id': None,
+     'custom': True,
+     'title': '英検2級向け 英単語 一覧（例文・音声・赤シート）',
+     'keywords': '英検2級向け 英単語,英単語一覧,例文,暗記無双'},
+    {'slug': 'vocab-conjunctions.html',
+     'json_file': 'conjunctions.json',
+     'short_title': '英語の接続詞・つなぎ言葉',
+     'badge': '長文読解・作文',
+     'desc': '英語の接続詞・接続表現を日本語の意味、文脈に合う独自例文、音声、赤シート、4択テストで学べる無料一覧。',
+     'summary': '理由・条件・対比・追加・例示を表す接続詞と接続副詞をまとめました。becauseとbecause ofのように後ろに続く形が異なる表現も、英文で確かめましょう。接続副詞や句も含みます。',
+     'share_id': None,
+     'custom': True,
+     'title': '英語の接続詞・つなぎ言葉 一覧（例文・音声・赤シート）',
+     'keywords': '英語の接続詞・つなぎ言葉,英単語一覧,例文,暗記無双'},
+    {'slug': 'vocab-business-email.html',
+     'json_file': 'business_email.json',
+     'short_title': 'ビジネス英語・英文メール',
+     'badge': '仕事・英文メール',
+     'desc': '英文メールや職場で使う依頼、確認、日程調整、書類に関する英単語・フレーズをオリジナル例文と発音で学べる無料一覧。',
+     'summary': '英文メールで依頼、日程変更、書類の確認を行う場面を想定した練習リストです。単語だけでなく丁寧な依頼表現とその使い方を実際の文で確認できます。',
+     'share_id': None,
+     'custom': True,
+     'title': 'ビジネス英語・英文メール 一覧（例文・音声・赤シート）',
+     'keywords': 'ビジネス英語・英文メール,英単語一覧,例文,暗記無双'},
 ]
+
+HUB_GROUPS = [('category-eiken',
+  '英検：級別の英単語',
+  '基礎から社会的なテーマまで、受験する級に合わせて選べます。各リストは独自の自主学習教材で、公式出題範囲・頻出語一覧ではありません。',
+  ['vocab-eiken5.html', 'vocab-eiken4.html', 'vocab-eiken3.html', 'vocab-eiken-pre2.html', 'vocab-eiken-pre2plus.html', 'vocab-eiken2.html']),
+ ('category-school', '中学・高校・大学受験', '学校英語の基礎を復習したり、長文読解の語彙を増やしたりしましょう。', ['vocab-junior-high.html', 'vocab-high-school.html']),
+ ('category-toeic',
+  'TOEIC：目標スコア別',
+  '目標に合わせた自主学習用リスト。公式の出題範囲・スコアを保証するものではありません。',
+  ['vocab-toeic600.html', 'vocab-toeic730.html', 'vocab-toeic860.html']),
+ ('category-grammar',
+  '文法・読解に役立つ英単語',
+  '動詞の変化や文のつながりを例文の中で練習しましょう。',
+  ['vocab-irregular-verbs.html', 'vocab-prepositions.html', 'vocab-conjunctions.html', 'vocab-phrasal.html']),
+ ('category-life', '日常会話・旅行・仕事', '実生活で使う場面を想像しながら、意味と発音を確認しましょう。', ['vocab-daily-travel.html', 'vocab-business-email.html'])]
 
 COMMON_HEAD_STYLES = """
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -515,9 +581,21 @@ def build_detail_page(cfg: dict) -> dict:
 </body>
 </html>
 """
-    (WEB_ROOT / cfg["slug"]).write_text(page_html, encoding="utf-8")
+    write_if_changed(WEB_ROOT / cfg["slug"], page_html)
     return {"slug": cfg["slug"], "short_title": cfg["short_title"], "badge": cfg["badge"], "count": count, "share_id": cfg["share_id"], "desc": cfg["desc"]}
 
+
+HUB_STYLES = """<style>
+    .hub-section { scroll-margin-top: 90px; margin-top: 26px; }
+    .hub-section > h2 { margin: 0 0 5px; font-size: clamp(19px, 3vw, 24px); }
+    .hub-section > p { margin: 0; font-size: 14px; color: #475569; }
+    .hub-section .hub-grid { margin-top: 12px; }
+    .hub-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .hub-jumps a { display: inline-flex; gap: 6px; align-items: center; color: #4338ca; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 8px 12px; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .hub-jumps a:focus-visible, .hub-card a:focus-visible { outline: 3px solid #6366f1; outline-offset: 2px; }
+    #choose-vocab { scroll-margin-top: 90px; }
+    @media (max-width: 420px) { .hub-grid { grid-template-columns: 1fr; } .hero { padding: 22px 18px; } .topbar-inner { align-items: flex-start; } }
+</style>"""
 
 def build_hub_page(items: list):
     canonical = f"{SITE_ORIGIN}/vocab-lists.html"
@@ -527,11 +605,12 @@ def build_hub_page(items: list):
     def card_import_label(it):
         return "📲 アプリへ取込" if it.get("share_id") else "単語を選んで取り込む"
 
-    cards_html = "\n".join(
+    def render_cards(group_items):
+        return "\n".join(
         f"""      <div class="hub-card">
         <div>
           <span class="hub-count">{html.escape(it['badge'])} • {it['count']}語</span>
-          <h2 style="margin:8px 0 6px;font-size:18px;">{html.escape(it['short_title'])}</h2>
+          <h3 style="margin:8px 0 6px;font-size:18px;">{html.escape(it['short_title'])}</h3>
           <p style="margin:0;font-size:13px;color:#475569;">{html.escape(it['desc'])}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
@@ -539,8 +618,25 @@ def build_hub_page(items: list):
           <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="{card_import_url(it)}">{card_import_label(it)}</a>
         </div>
       </div>"""
-        for it in items
-    )
+        for it in group_items
+        )
+
+    by_slug = {it["slug"]: it for it in items}
+    groups = [(anchor, title, desc, [by_slug[slug] for slug in slugs if slug in by_slug])
+              for anchor, title, desc, slugs in HUB_GROUPS]
+    known = {it["slug"] for _, _, _, group in groups for it in group}
+    remaining = [it for it in items if it["slug"] not in known]
+    if remaining:
+        groups.append(("category-other", "その他の英単語", "興味のあるテーマで学びましょう。", remaining))
+    groups = [g for g in groups if g[3]]
+    group_nav = " ".join(f'<a href="#{anchor}">{html.escape(title)}（{len(group)}）</a>'
+                         for anchor, title, _, group in groups)
+    cards_html = "\n".join(f'<section class="hub-section" id="{anchor}" aria-labelledby="{anchor}-title">\n'
+                           f'  <h2 id="{anchor}-title">{html.escape(title)}</h2>\n'
+                           f'  <p>{html.escape(desc)}</p>\n'
+                           f'  <div class="hub-grid">\n{render_cards(group)}\n  </div>\n</section>'
+                           for anchor, title, desc, group in groups)
+
 
     hub_html = f"""<!doctype html>
 <html lang="ja">
@@ -548,7 +644,7 @@ def build_hub_page(items: list):
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>無料英単語一覧｜英検・TOEIC・中学・高校・日常英会話 | 暗記無双</title>
-  <meta name="description" content="英検5級・4級・3級向けの自主学習、TOEIC、大学受験、中学英語、不規則動詞、前置詞、句動詞、日常英会話の無料英単語一覧。ブラウザで音声・赤シート・4択テストを試し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
+  <meta name="description" content="英検5級〜2級（準2級プラスを含む）の自主学習、TOEIC、中学・高校・大学受験、接続詞、不規則動詞、英文メールなどの無料英単語一覧。ブラウザで音声・赤シート・4択テストを試し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="{canonical}" />
   <link rel="icon" type="image/png" href="anki_musou_icon.png" />
@@ -556,7 +652,7 @@ def build_hub_page(items: list):
   <meta name="apple-itunes-app" content="app-id=6670315761" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="無料英単語一覧｜英検・TOEIC・中学・高校・日常英会話 | 暗記無双" />
-  <meta property="og:description" content="英検の自主学習・TOEIC・大学受験・中学英語・不規則動詞・前置詞の英単語をブラウザで確認し、そのままiPhoneアプリ「暗記無双」に取り込めます。" />
+  <meta property="og:description" content="英検・TOEIC・学校英語・文法・日常会話・仕事の英単語を無料で練習し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
   <meta property="og:url" content="{canonical}" />
   <meta property="og:image" content="{SITE_ORIGIN}/anki_musou_icon.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -564,6 +660,7 @@ def build_hub_page(items: list):
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-2KWG97NY59');</script>
   <script defer src="assets/js/home.js"></script>
   {COMMON_HEAD_STYLES}
+  {HUB_STYLES}
 </head>
 <body>
   <header class="topbar">
@@ -578,45 +675,21 @@ def build_hub_page(items: list):
   </header>
   <main class="wrap">
     <section class="hero">
-      <div class="badge">📚 登録不要・無料公開</div>
+      <div class="badge">📚 登録不要・無料公開 · {len(items)}カテゴリー</div>
       <h1>レベル別・目的別 英単語一覧まとめ</h1>
       <p>ブラウザで発音・赤シート暗記・4択テストを試して、気に入った単語帳や知らない単語だけをそのままiPhoneアプリ「暗記無双」に取り込めます。</p>
       <div class="cta-row">
-        <a class="btn btn-white" href="{APP_STORE_URL}" target="_blank" rel="noopener">App Store で「暗記無双」を入手</a>
+        <a class="btn btn-white" href="#choose-vocab">英単語帳を選ぶ ↓</a>
+        <a class="btn btn-ghost" href="{APP_STORE_URL}" target="_blank" rel="noopener">App Store で「暗記無双」を入手</a>
         <a class="btn btn-ghost" href="vocab-check.html">18問の無料英単語レベルチェック</a>
       </div>
     </section>
-    <section class="panel" aria-labelledby="choose-vocab">
-      <h2 id="choose-vocab">どの英単語一覧から始める？</h2>
-      <p>目標と今の理解度から単語帳を選びましょう。各一覧では意味を隠したり、音声を聞いたり、5問のミニテストを試したりできます。最初から全語を覚える必要はありません。</p>
-      <h3>TOEIC対策：目標スコア別に選ぶ</h3>
-      <ul>
-        <li><a href="vocab-toeic600.html">TOEIC 600点対策の英単語一覧</a>：日常・ビジネスの基礎語彙から確認したい方に。</li>
-        <li><a href="vocab-toeic730.html">TOEIC 730点対策の英単語一覧</a>：メールや仕事の場面を読む語彙を広げたい方に。</li>
-        <li><a href="vocab-toeic860.html">TOEIC 860点対策の英単語一覧</a>：上級語彙や言い換えにも慣れたい方に。</li>
-      </ul>
-      <p>目標点別の自主学習用リストです。公式の出題範囲やスコアを保証するものではありません。</p>
-      <h3>英検対策：基礎語彙を段階的に練習する</h3>
-      <ul>
-        <li><a href="vocab-eiken5.html">英検5級向けの英単語一覧</a>：身近な人・物・日常動作。</li>
-        <li><a href="vocab-eiken4.html">英検4級向けの英単語一覧</a>：日常の予定・場所・出来事。</li>
-        <li><a href="vocab-eiken3.html">英検3級向けの英単語一覧</a>：意見や説明、身近な社会の語彙。</li>
-      </ul>
-      <p>独自に作成した自主学習用リストです。英検の公式出題範囲・頻出語一覧ではなく、合格を保証するものではありません。</p>
-      <h3>中学・高校・大学受験の英語</h3>
-      <ul>
-        <li><a href="vocab-junior-high.html">中学英語の単語一覧</a>：基本語を復習したい方や英語を学び直す方に。</li>
-        <li><a href="vocab-high-school.html">高校・大学受験の英単語一覧</a>：長文読解に向けた語彙の基礎づくりに。</li>
-      </ul>
-      <h3>日常と読解で使う英語</h3>
-      <ul>
-        <li><a href="vocab-irregular-verbs.html">不規則動詞の一覧</a>：原形・過去形・過去分詞を例文で確認。</li>
-        <li><a href="vocab-prepositions.html">前置詞の一覧</a>：位置・時間・方向を例文で確認。</li>
-        <li><a href="vocab-phrasal.html">句動詞・熟語の一覧</a>：動詞と前置詞・副詞の組み合わせを知りたい方に。</li>
-        <li><a href="vocab-daily-travel.html">日常英会話・海外旅行の英単語とフレーズ</a>：旅行先で使う表現の予習に。</li>
-      </ul>
-      <p>迷ったら<a href="vocab-check.html">18問の無料英単語レベルチェック</a>を試し、知らない単語が多い一覧から復習してください。</p>
+    <section class="panel" id="choose-vocab" aria-labelledby="choose-vocab-title">
+      <h2 id="choose-vocab-title" style="margin:0 0 8px;">どの英単語を覚える？</h2>
+      <p style="margin:0;">目標から選ぶと、すぐに一覧・音声・赤シート・5問テストを使えます。迷ったら<a href="vocab-check.html">18問の無料英単語レベルチェック</a>へ。</p>
+      <nav class="hub-jumps" aria-label="英単語カテゴリー">{group_nav}</nav>
     </section>
+{cards_html}
 
     <section class="panel" aria-labelledby="study-vocab">
       <h2 id="study-vocab">一覧・音声・ミニテストの使い分け</h2>
@@ -627,15 +700,19 @@ def build_hub_page(items: list):
       </ol>
       <p>単語が文の中でどのように使われるかも知りたい方は、<a href="english-grammar.html">英文法Wiki</a>や<a href="discover.html">英語の読解教材ガイド</a>も合わせて活用できます。</p>
     </section>
-    <section class="hub-grid" aria-label="英単語帳を選ぶ">
-{cards_html}
-    </section>
   </main>
 </body>
 </html>
 """
-    (WEB_ROOT / "vocab-lists.html").write_text(hub_html, encoding="utf-8")
+    write_if_changed(WEB_ROOT / "vocab-lists.html", hub_html)
 
+
+CHANGED_SLUGS = set()
+
+def write_if_changed(path, content):
+    if not path.exists() or path.read_text(encoding="utf-8") != content:
+        path.write_text(content, encoding="utf-8")
+        CHANGED_SLUGS.add(path.name)
 
 def update_sitemap(slugs: list):
     sitemap_path = WEB_ROOT / "sitemap.xml"
@@ -644,6 +721,9 @@ def update_sitemap(slugs: list):
     for slug in slugs:
         loc = f"{SITE_ORIGIN}/{slug}"
         if loc in text:
+            if slug in CHANGED_SLUGS:
+                pattern = r"(<loc>" + re.escape(loc) + r"</loc>\s*<lastmod>)[^<]+(</lastmod>)"
+                text = re.sub(pattern, lambda m: m[1] + TODAY + m[2], text, count=1)
             continue
         additions.append(
             f"""  <url>
@@ -655,6 +735,7 @@ def update_sitemap(slugs: list):
         )
     if additions:
         text = text.replace("</urlset>", "\n".join(additions) + "\n</urlset>")
+    if text != sitemap_path.read_text(encoding="utf-8"):
         sitemap_path.write_text(text, encoding="utf-8")
 
 
