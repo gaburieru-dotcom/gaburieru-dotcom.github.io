@@ -673,7 +673,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "subject", "m": "件名"}, {"w": "recipient", "m": "受信者"}, {"w": "sender", "m": "送信者"}, {"w": "attachment", "m": "添付ファイル"}, {"w": "attach", "m": "添付する"}, {"w": "enclose", "m": "同封する"}, {"w": "forward", "m": "転送する"}, {"w": "reply", "m": "返信する"}, {"w": "acknowledge", "m": "受領を知らせる"}, {"w": "inquiry", "m": "問い合わせ"}, {"w": "clarify", "m": "明確にする"}, {"w": "confirm", "m": "確定・確認する"}, {"w": "availability", "m": "都合・空き状況"}, {"w": "appointment", "m": "面会の予約"}, {"w": "reschedule", "m": "日程を変更する"}, {"w": "agenda", "m": "議題"}, {"w": "minutes", "m": "議事録"}, {"w": "deadline", "m": "提出期限"}, {"w": "extension", "m": "延長"}, {"w": "follow up", "m": "続報を確認する"}, {"w": "update", "m": "最新情報"}, {"w": "status", "m": "進捗状況"}, {"w": "pending", "m": "保留中の"}, {"w": "approval", "m": "承認"}, {"w": "authorize", "m": "権限を与える"}, {"w": "review", "m": "確認・検討する"}, {"w": "revise", "m": "修正する"}, {"w": "draft", "m": "下書き"}, {"w": "finalize", "m": "最終確定する"}, {"w": "quotation", "m": "見積書"}, {"w": "invoice", "m": "請求書"}, {"w": "receipt", "m": "領収書"}, {"w": "payment", "m": "支払い"}, {"w": "shipment", "m": "発送・出荷"}, {"w": "delivery", "m": "配送・納品"}, {"w": "delay", "m": "遅れ"}, {"w": "supplier", "m": "供給業者"}, {"w": "client", "m": "顧客・取引先"}, {"w": "colleague", "m": "同僚"}, {"w": "regarding", "m": "〜に関して"}, {"w": "on behalf of", "m": "〜を代表して"}, {"w": "at your convenience", "m": "ご都合のよいときに"}, {"w": "as discussed", "m": "先ほど話したとおり"}, {"w": "please let me know", "m": "お知らせください"}, {"w": "would you mind", "m": "〜していただけますか"}, {"w": "I appreciate", "m": "〜に感謝します"}, {"w": "I apologize for", "m": "〜についてお詫びします"}, {"w": "look forward to", "m": "〜を楽しみにしている"}, {"w": "kind regards", "m": "敬具（メールの結び）"}, {"w": "best regards", "m": "よろしくお願いいたします（結び）"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -685,6 +685,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -695,8 +713,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

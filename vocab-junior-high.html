@@ -11221,7 +11221,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "hello", "m": "こんにちは"}, {"w": "goodbye", "m": "さようなら"}, {"w": "please", "m": "どうぞ、お願いします"}, {"w": "thank", "m": "感謝する、お礼を言う"}, {"w": "welcome", "m": "歓迎する、ようこそ"}, {"w": "excuse", "m": "許す、言い訳"}, {"w": "sorry", "m": "すまなく思って、気の毒で"}, {"w": "pardon", "m": "許す、許し"}, {"w": "sure", "m": "確信して、もちろん"}, {"w": "maybe", "m": "もしかすると、たぶん"}, {"w": "perhaps", "m": "ことによると、たぶん"}, {"w": "certainly", "m": "確かに、承知しました"}, {"w": "really", "m": "本当に、実際に"}, {"w": "actually", "m": "実は、実際に"}, {"w": "morning", "m": "朝、午前"}, {"w": "afternoon", "m": "午後"}, {"w": "evening", "m": "夕方、晩"}, {"w": "night", "m": "夜"}, {"w": "midnight", "m": "真夜中"}, {"w": "today", "m": "今日"}, {"w": "yesterday", "m": "昨日"}, {"w": "tomorrow", "m": "明日"}, {"w": "weekend", "m": "週末"}, {"w": "weekday", "m": "平日"}, {"w": "daily", "m": "毎日の、日常の"}, {"w": "weekly", "m": "毎週の"}, {"w": "monthly", "m": "毎月の"}, {"w": "yearly", "m": "毎年の、年1回の"}, {"w": "calendar", "m": "カレンダー、暦"}, {"w": "season", "m": "季節、時期"}, {"w": "spring", "m": "春、泉、跳ぶ"}, {"w": "summer", "m": "夏"}, {"w": "autumn", "m": "秋"}, {"w": "fall", "m": "秋、落ちる、倒れる"}, {"w": "winter", "m": "冬"}, {"w": "century", "m": "世紀、100年"}, {"w": "decade", "m": "10年間"}, {"w": "schedule", "m": "予定、スケジュール"}, {"w": "future", "m": "未来、将来"}, {"w": "past", "m": "過去、通り過ぎて"}, {"w": "present", "m": "現在、贈り物、出席して"}, {"w": "holiday", "m": "祝日、休日"}, {"w": "vacation", "m": "休暇、休み"}, {"w": "moment", "m": "瞬間、少しの間"}, {"w": "period", "m": "期間、時代、授業時間"}, {"w": "family", "m": "家族、家庭"}, {"w": "parent", "m": "親、父親、母親"}, {"w": "father", "m": "父親"}, {"w": "mother", "m": "母親"}, {"w": "brother", "m": "兄、弟、兄弟"}, {"w": "sister", "m": "姉、妹、姉妹"}, {"w": "grandfather", "m": "祖父、おじいさん"}, {"w": "grandmother", "m": "祖母、おばあさん"}, {"w": "uncle", "m": "おじ"}, {"w": "aunt", "m": "おば"}, {"w": "cousin", "m": "いとこ"}, {"w": "husband", "m": "夫"}, {"w": "wife", "m": "妻"}, {"w": "son", "m": "息子"}, {"w": "daughter", "m": "娘"}, {"w": "baby", "m": "赤ん坊、赤ちゃん"}, {"w": "child", "m": "子ども"}, {"w": "kid", "m": "子ども、からかう"}, {"w": "teenager", "m": "10代の若者"}, {"w": "adult", "m": "大人、成人"}, {"w": "neighbor", "m": "近所の人、隣人"}, {"w": "friend", "m": "友達、友人"}, {"w": "friendship", "m": "友情"}, {"w": "guest", "m": "客、招待客"}, {"w": "visitor", "m": "訪問者、観光客"}, {"w": "stranger", "m": "見知らぬ人、不慣れな人"}, {"w": "member", "m": "一員、メンバー"}, {"w": "leader", "m": "指導者、リーダー"}, {"w": "partner", "m": "仲間、相棒、パートナー"}, {"w": "crowd", "m": "群衆、人ごみ"}, {"w": "human", "m": "人間、人間の"}, {"w": "person", "m": "人、個人"}, {"w": "people", "m": "人々、国民"}, {"w": "boy", "m": "男の子、少年"}, {"w": "girl", "m": "女の子、少女"}, {"w": "man", "m": "男性、男の人"}, {"w": "woman", "m": "女性、女の人"}, {"w": "gentleman", "m": "紳士"}, {"w": "lady", "m": "貴婦人、女性"}, {"w": "hero", "m": "英雄、主人公"}, {"w": "character", "m": "性格、登場人物、文字"}, {"w": "school", "m": "学校"}, {"w": "elementary", "m": "初歩の、小学校の"}, {"w": "junior", "m": "後輩の、年下の"}, {"w": "senior", "m": "先輩の、最上級生の"}, {"w": "student", "m": "生徒、学生"}, {"w": "pupil", "m": "生徒、児童、瞳孔"}, {"w": "teacher", "m": "先生、教師"}, {"w": "classmate", "m": "同級生、クラスメイト"}, {"w": "classroom", "m": "教室"}, {"w": "subject", "m": "科目、主題、主語"}, {"w": "lesson", "m": "授業、日課、教訓"}, {"w": "lecture", "m": "講義、講演"}, {"w": "homework", "m": "宿題"}, {"w": "assignment", "m": "宿題、課題"}, {"w": "examination", "m": "試験、調査"}, {"w": "test", "m": "テスト、検査、試す"}, {"w": "quiz", "m": "小テスト、クイズ"}, {"w": "score", "m": "得点、スコア、点数を取る"}, {"w": "grade", "m": "成績、学年、等級"}, {"w": "degree", "m": "度、程度、学位"}, {"w": "course", "m": "進路、講座、コース"}, {"w": "club", "m": "部活動、クラブ"}, {"w": "practice", "m": "練習、実践、練習する"}, {"w": "graduation", "m": "卒業"}, {"w": "ceremony", "m": "式典、儀式"}, {"w": "speech", "m": "演説、スピーチ"}, {"w": "library", "m": "図書館"}, {"w": "blackboard", "m": "黒板"}, {"w": "chalk", "m": "チョーク"}, {"w": "textbook", "m": "教科書"}, {"w": "notebook", "m": "ノート、帳面"}, {"w": "dictionary", "m": "辞書、辞典"}, {"w": "pencil", "m": "鉛筆"}, {"w": "eraser", "m": "消しゴム"}, {"w": "ruler", "m": "定規、ものさし、支配者"}, {"w": "scissors", "m": "はさみ"}, {"w": "glue", "m": "のり、接着剤"}, {"w": "paper", "m": "紙、新聞、論文"}, {"w": "page", "m": "ページ"}, {"w": "line", "m": "線、列、行"}, {"w": "word", "m": "単語、言葉"}, {"w": "sentence", "m": "文、判決"}, {"w": "paragraph", "m": "段落、パラグラフ"}, {"w": "grammar", "m": "文法"}, {"w": "spelling", "m": "つづり、スペリング"}, {"w": "meaning", "m": "意味"}, {"w": "pronunciation", "m": "発音"}, {"w": "accent", "m": "なまり、アクセント"}, {"w": "alphabet", "m": "アルファベット、文字"}, {"w": "math", "m": "数学、算数"}, {"w": "science", "m": "理科、科学"}, {"w": "history", "m": "歴史"}, {"w": "geography", "m": "地理"}, {"w": "music", "m": "音楽"}, {"w": "art", "m": "美術、芸術"}, {"w": "gym", "m": "体育館、ジム"}, {"w": "physical", "m": "身体の、物質的な"}, {"w": "social", "m": "社会の、社交的な"}, {"w": "society", "m": "社会"}, {"w": "knowledge", "m": "知識"}, {"w": "wisdom", "m": "知恵、賢明さ"}, {"w": "understanding", "m": "理解、思いやり"}, {"w": "curiosity", "m": "好奇心"}, {"w": "house", "m": "家、住宅"}, {"w": "home", "m": "家庭、我が家"}, {"w": "apartment", "m": "アパート、マンション"}, {"w": "room", "m": "部屋、空間、余地"}, {"w": "kitchen", "m": "台所、キッチン"}, {"w": "living", "m": "居間、生活"}, {"w": "bedroom", "m": "寝室"}, {"w": "bathroom", "m": "浴室、トイレ"}, {"w": "toilet", "m": "便所、トイレ"}, {"w": "door", "m": "ドア、扉"}, {"w": "gate", "m": "門、出入り口"}, {"w": "window", "m": "窓"}, {"w": "wall", "m": "壁"}, {"w": "floor", "m": "床、階"}, {"w": "ceiling", "m": "天井"}, {"w": "roof", "m": "屋根"}, {"w": "balcony", "m": "バルコニー、ベランダ"}, {"w": "stairs", "m": "階段"}, {"w": "garden", "m": "庭、菜園"}, {"w": "yard", "m": "庭、囲い地"}, {"w": "furniture", "m": "家具"}, {"w": "desk", "m": "机"}, {"w": "chair", "m": "いす"}, {"w": "table", "m": "テーブル、表"}, {"w": "sofa", "m": "ソファ"}, {"w": "shelf", "m": "棚"}, {"w": "drawer", "m": "引き出し"}, {"w": "curtain", "m": "カーテン"}, {"w": "carpet", "m": "じゅうたん、カーペット"}, {"w": "cushion", "m": "クッション"}, {"w": "mirror", "m": "鏡"}, {"w": "towel", "m": "タオル"}, {"w": "soap", "m": "せっけん"}, {"w": "shampoo", "m": "シャンプー"}, {"w": "toothbrush", "m": "歯ブラシ"}, {"w": "blanket", "m": "毛布"}, {"w": "pillow", "m": "枕"}, {"w": "sheet", "m": "シーツ、1枚の紙"}, {"w": "trash", "m": "ごみ"}, {"w": "garbage", "m": "生ごみ、くず"}, {"w": "dust", "m": "ほこり、ちり"}, {"w": "candle", "m": "ろうそく"}, {"w": "light", "m": "明かり、光、軽い"}, {"w": "lamp", "m": "ランプ、電灯"}, {"w": "switch", "m": "スイッチ、切り替える"}, {"w": "clock", "m": "時計、掛け時計"}, {"w": "watch", "m": "腕時計、見守る、監視する"}, {"w": "alarm", "m": "警報、目覚まし時計"}, {"w": "bell", "m": "鐘、ベル"}, {"w": "key", "m": "鍵、手がかり、重要な"}, {"w": "lock", "m": "錠、鍵をかける"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -11233,6 +11233,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -11243,8 +11261,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

@@ -763,7 +763,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "agree", "m": "賛成する・同意する"}, {"w": "explain", "m": "説明する"}, {"w": "suggest", "m": "提案する"}, {"w": "consider", "m": "よく考える・検討する"}, {"w": "continue", "m": "続ける"}, {"w": "improve", "m": "改善する・上達する"}, {"w": "prepare", "m": "準備する"}, {"w": "return", "m": "戻る・返す"}, {"w": "receive", "m": "受け取る"}, {"w": "send", "m": "送る"}, {"w": "answer", "m": "答える"}, {"w": "believe", "m": "信じる"}, {"w": "expect", "m": "予想する・期待する"}, {"w": "seem", "m": "〜のように思われる"}, {"w": "change", "m": "変える・変わる"}, {"w": "collect", "m": "集める"}, {"w": "protect", "m": "守る"}, {"w": "save", "m": "節約する・救う"}, {"w": "reduce", "m": "減らす"}, {"w": "reuse", "m": "再利用する"}, {"w": "repair", "m": "修理する"}, {"w": "discover", "m": "発見する"}, {"w": "develop", "m": "発達する・開発する"}, {"w": "introduce", "m": "紹介する"}, {"w": "invite", "m": "招待する"}, {"w": "join", "m": "参加する"}, {"w": "share", "m": "共有する"}, {"w": "care", "m": "気にかける"}, {"w": "allow", "m": "許す"}, {"w": "avoid", "m": "避ける"}, {"w": "happen", "m": "起こる"}, {"w": "experience", "m": "経験"}, {"w": "opinion", "m": "意見"}, {"w": "reason", "m": "理由"}, {"w": "example", "m": "例"}, {"w": "problem", "m": "問題"}, {"w": "solution", "m": "解決策"}, {"w": "environment", "m": "環境"}, {"w": "energy", "m": "エネルギー"}, {"w": "culture", "m": "文化"}, {"w": "language", "m": "言語"}, {"w": "future", "m": "未来"}, {"w": "history", "m": "歴史"}, {"w": "information", "m": "情報"}, {"w": "communication", "m": "意思疎通"}, {"w": "chance", "m": "機会・可能性"}, {"w": "success", "m": "成功"}, {"w": "important", "m": "重要な"}, {"w": "necessary", "m": "必要な"}, {"w": "possible", "m": "可能な"}, {"w": "different", "m": "異なる"}, {"w": "similar", "m": "似ている"}, {"w": "popular", "m": "人気のある"}, {"w": "dangerous", "m": "危険な"}, {"w": "useful", "m": "役に立つ"}, {"w": "enough", "m": "十分な"}, {"w": "especially", "m": "とくに"}, {"w": "however", "m": "しかしながら"}, {"w": "perhaps", "m": "おそらく"}, {"w": "during", "m": "〜の間に"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -775,6 +775,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -785,8 +803,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

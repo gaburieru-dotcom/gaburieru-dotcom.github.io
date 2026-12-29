@@ -1483,7 +1483,7 @@
     });
 
     // 5問ミニテスト
-    const quizData = [{"w": "take in", "m": "取り入れる・だます・理解する など"}, {"w": "come across", "m": "偶然出会う・見つける"}, {"w": "give in", "m": "屈服する・折れる"}, {"w": "look forward to", "m": "～を楽しみに待つ"}, {"w": "get through", "m": "やり遂げる・電話が通じる"}, {"w": "call on", "m": "人を訪ねる・指名する"}, {"w": "break down", "m": "故障する・感情が崩れる・分解する など"}, {"w": "fall apart", "m": "ばらばらになる・崩壊する"}, {"w": "set off", "m": "出発する・(花火を)打ち上げる"}, {"w": "bring about", "m": "もたらす・引き起こす"}, {"w": "catch on", "m": "理解する・流行する"}, {"w": "get rid of", "m": "取り除く・処分する"}, {"w": "go over", "m": "見直す・復習する・渡る"}, {"w": "put up (with)", "m": "我慢する"}, {"w": "take off", "m": "離陸する・脱ぐ・急に人気が出る など"}, {"w": "come up with", "m": "考えなどを思いつく・提案する"}, {"w": "run out (of)", "m": "使い果たす・尽きる"}, {"w": "look up to", "m": "尊敬する・敬意を払う"}, {"w": "set up", "m": "設立する・準備する"}, {"w": "bring up", "m": "話題に出す・育てる"}, {"w": "do without", "m": "～なしで済ます・我慢する"}, {"w": "get along (with)", "m": "～とうまくやっていく"}, {"w": "put off", "m": "延期する・やる気を失わせる"}, {"w": "fall through", "m": "失敗に終わる・実現しない"}, {"w": "show up", "m": "現れる・姿を見せる"}, {"w": "go off", "m": "爆発する・(アラームが)鳴る・腐る"}, {"w": "look into", "m": "調査する"}, {"w": "keep up (with)", "m": "遅れずについていく"}, {"w": "make up for", "m": "埋め合わせる"}, {"w": "pass away", "m": "亡くなる"}, {"w": "take after", "m": "(血縁関係で)似ている"}, {"w": "get over", "m": "克服する・乗り越える"}, {"w": "account for", "m": "～の原因を説明する・～の割合を占める"}, {"w": "carry out", "m": "実行する・成し遂げる"}, {"w": "cut back (on)", "m": "削減する"}, {"w": "hang up", "m": "電話を切る"}, {"w": "look after", "m": "世話をする"}, {"w": "pick up", "m": "拾う・迎えに行く・習得する"}, {"w": "put together", "m": "組み立てる・まとめる"}, {"w": "go through", "m": "経験する・(書類などを)調べる"}, {"w": "come out", "m": "出版される・明らかになる・咲く"}, {"w": "get away (with)", "m": "罰をまぬがれる"}, {"w": "hand in", "m": "提出する"}, {"w": "find out", "m": "見つけ出す・解明する"}, {"w": "break out", "m": "勃発する・急に発生する"}, {"w": "give up", "m": "あきらめる・放棄する"}, {"w": "run across / into", "m": "偶然出会う"}, {"w": "make out", "m": "判読する・理解する"}, {"w": "take over", "m": "引き継ぐ・乗っ取る"}, {"w": "call off", "m": "中止する・取りやめる"}, {"w": "carry on", "m": "続行する"}, {"w": "set out", "m": "着手する・出発する"}, {"w": "come forward", "m": "名乗り出る・申し出る"}, {"w": "put on", "m": "身につける・(体重など)増やす"}, {"w": "fall out (with)", "m": "仲たがいする"}, {"w": "stick to", "m": "(方針などを)守る・固執する"}, {"w": "get in / get into", "m": "乗り込む・(大学など)に入る など"}, {"w": "come along", "m": "一緒に来る・進む"}, {"w": "go on", "m": "続ける・起こる"}, {"w": "keep on", "m": "し続ける"}, {"w": "make up", "m": "構成する・化粧する・仲直りする など"}, {"w": "pass out", "m": "気絶する・配布する"}, {"w": "pull over", "m": "車を止める・寄せる"}, {"w": "look back on", "m": "～を振り返る・回顧する"}, {"w": "go for", "m": "狙う・～を好む・挑戦する"}, {"w": "break up", "m": "解散する・別れる"}, {"w": "give off", "m": "発する(光・熱・においなど)"}, {"w": "take back", "m": "撤回する・返却する"}, {"w": "catch out", "m": "(不意打ちで)ミスを暴く・困らせる"}, {"w": "fall back on", "m": "(最後の手段として)頼る・当てにする"}, {"w": "get by", "m": "何とかやっていく"}, {"w": "go down", "m": "下がる・沈む・受け入れられる"}, {"w": "look down on", "m": "見下す"}, {"w": "point out", "m": "指摘する"}, {"w": "put away", "m": "片づける・蓄える"}, {"w": "set down", "m": "書き留める・下に置く"}, {"w": "take away", "m": "取り除く・持ち帰る"}, {"w": "come back", "m": "戻る"}, {"w": "come over (to)", "m": "(相手のいる場所・国などに)やって来る・立ち寄る"}, {"w": "fall behind", "m": "遅れをとる"}, {"w": "get back", "m": "戻る・取り戻す"}, {"w": "go away", "m": "立ち去る・出かける"}, {"w": "hit on", "m": "思いつく・(人に)言い寄る"}, {"w": "lay off", "m": "一時解雇する・やめる"}, {"w": "look out (for)", "m": "気を付ける・注意する"}, {"w": "pass by", "m": "通り過ぎる・(時が)経過する"}, {"w": "put down", "m": "書き留める・けなす・鎮圧する"}, {"w": "run over", "m": "(車などで)ひく・溢れる"}, {"w": "speak out", "m": "はっきり意見を言う"}, {"w": "take on", "m": "引き受ける・雇う・(性質を)帯びる"}, {"w": "come about", "m": "起こる・生じる"}, {"w": "come down with", "m": "(病気に)かかる"}, {"w": "cut off", "m": "遮断する・切り離す"}, {"w": "do away with", "m": "廃止する・処分する"}, {"w": "get off", "m": "降りる・出発する など"}, {"w": "give back", "m": "返す"}, {"w": "go about", "m": "(仕事などに)取りかかる・動き回る"}, {"w": "hang out", "m": "ぶらぶら過ごす・たむろする"}, {"w": "keep off", "m": "近寄らせない・立ち入らない"}, {"w": "leave out", "m": "省く・除外する"}, {"w": "look to (for)", "m": "〜に期待する・頼る"}, {"w": "pay off", "m": "完済する・(努力などが)実を結ぶ"}, {"w": "pull off", "m": "やってのける・車を脇に寄せる"}, {"w": "put out", "m": "(火・明かりを)消す・出版する"}, {"w": "show off", "m": "見せびらかす・誇示する"}, {"w": "stick out", "m": "突き出る・目立つ"}, {"w": "bring in", "m": "取り入れる・(利益などを)もたらす・(人を)招き入れる"}, {"w": "come by", "m": "手に入れる・立ち寄る"}, {"w": "cut down", "m": "削減する・切り倒す"}, {"w": "fall for", "m": "～にだまされる・～に恋に落ちる"}, {"w": "get out (of)", "m": "(車などから)降りる・抜け出す"}, {"w": "give away", "m": "ただで配る・(秘密を)漏らす"}, {"w": "go by", "m": "通り過ぎる・(時が)経過する"}, {"w": "hang on", "m": "しがみつく・(電話を切らずに)待つ"}, {"w": "hold on", "m": "待つ・持ちこたえる"}, {"w": "leave behind", "m": "置き去りにする・後に残す"}, {"w": "look up", "m": "調べる・見上げる"}, {"w": "pass on", "m": "(情報などを)伝える・(ものを)渡す・死ぬ"}, {"w": "pick on", "m": "いじめる・(しつこく)いじる"}, {"w": "put aside", "m": "(物・感情などを)脇に置く・蓄える"}, {"w": "set about", "m": "～に取りかかる・着手する"}, {"w": "stick up", "m": "(銃などで)襲う・突き出る"}, {"w": "break in / break into", "m": "押し入る・割り込む"}, {"w": "come up", "m": "話題にのぼる・起こる"}, {"w": "get on", "m": "乗る・進む"}, {"w": "give out", "m": "配る・尽きる"}, {"w": "go in for", "m": "(競技などに)参加する・好む"}, {"w": "go out", "m": "外出する・(火・灯りが)消える"}, {"w": "go up", "m": "上昇する・(建物などが)建つ"}, {"w": "hand out", "m": "配る"}, {"w": "let down", "m": "失望させる・期待を裏切る"}, {"w": "look round / around", "m": "(あたりを)見回す・見て回る"}, {"w": "pay back", "m": "返金する・仕返しする"}, {"w": "pick out", "m": "選び出す"}, {"w": "put in", "m": "(時間・労力などを)注ぎ込む・提出する"}, {"w": "see off", "m": "見送る"}, {"w": "get up", "m": "起きる・起き上がる"}, {"w": "go under", "m": "倒産する・沈む"}, {"w": "let off", "m": "放免する・(爆竹などを)撃つ"}, {"w": "rip off", "m": "だまし取る・ぼったくる・盗む"}];
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({w: cb.dataset.w, m: cb.dataset.m}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {
@@ -1495,6 +1495,24 @@
         }
         return arr;
       };
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }
+        return shuffle(selected);
+      }
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {
         if (qi >= qs.length) {
@@ -1505,8 +1523,9 @@
         }
         qProg.textContent = `${qi + 1} / ${qs.length}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${cur.w}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {

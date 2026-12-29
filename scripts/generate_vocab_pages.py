@@ -342,11 +342,6 @@ def build_detail_page(cfg: dict) -> dict:
         for idx, w in enumerate(words)
     )
 
-    quiz_json = json.dumps(
-        [{"w": w["word"], "m": w["meaning"]} for w in words[:200]],
-        ensure_ascii=False,
-    ).replace("</", "<\\/")
-
     other_links = "".join(
         f'<a class="hub-card" href="{p["slug"]}"><div style="font-weight:800;font-size:15px;">{html.escape(p["short_title"])}</div><div style="font-size:12.5px;color:#64748b;">一覧・テスト・取込 →</div></a>'
         for p in PAGES
@@ -530,7 +525,7 @@ def build_detail_page(cfg: dict) -> dict:
     }});
 
     // 5問ミニテスト
-    const quizData = {quiz_json};
+    const quizData = Array.from(grid.querySelectorAll('.word-check'), (cb) => ({{w: cb.dataset.w, m: cb.dataset.m}}));
     const qBody = document.getElementById('mq-body');
     const qProg = document.getElementById('mq-prog');
     if (quizData.length >= 4) {{
@@ -542,6 +537,24 @@ def build_detail_page(cfg: dict) -> dict:
         }}
         return arr;
       }};
+      // Reuse the rendered list, and avoid repeating or obviously overlapping glosses.
+      const glossParts = (meaning) => meaning.normalize('NFKC').toLowerCase()
+        .split(/[、，,・;；／/]/).map((s) => s.trim()).filter(Boolean);
+      const uniqueMeanings = [...new Set(quizData.map((x) => x.m))];
+      const overlaps = (a, b) => a.some((x) => b.some((y) =>
+        x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)))));
+      function makeChoices(cur) {{
+        const selected = [cur.m];
+        const parts = [glossParts(cur.m)];
+        for (const meaning of shuffle(uniqueMeanings)) {{
+          const next = glossParts(meaning);
+          if (parts.some((p) => overlaps(p, next))) continue;
+          selected.push(meaning);
+          parts.push(next);
+          if (selected.length === 4) break;
+        }}
+        return shuffle(selected);
+      }}
       let qs = shuffle(quizData).slice(0, 5), qi = 0, score = 0;
       function renderQ() {{
         if (qi >= qs.length) {{
@@ -552,8 +565,9 @@ def build_detail_page(cfg: dict) -> dict:
         }}
         qProg.textContent = `${{qi + 1}} / ${{qs.length}}`;
         const cur = qs[qi];
-        const choices = shuffle([cur.m].concat(shuffle(quizData.filter((x) => x.m !== cur.m)).slice(0, 3).map((x) => x.m)));
-        qBody.innerHTML = `<div style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;">${{cur.w}}</div><div id="mq-choices"></div>`;
+        const choices = makeChoices(cur);
+        qBody.innerHTML = `<div style="font-size:12px;color:#475569;">一覧に掲載されている意味を選びましょう。</div><div id="mq-word" style="font-size:21px;font-weight:800;margin-bottom:8px;color:#1e1b4b;"></div><div id="mq-choices"></div>`;
+        document.getElementById('mq-word').textContent = cur.w;
         const box = document.getElementById('mq-choices');
         let locked = false;
         choices.forEach((ch) => {{
