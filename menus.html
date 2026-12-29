@@ -1649,6 +1649,273 @@ header.scrolled + .jump-nav-container {
       }
     }
 
+    /* --- High-Conversion Hero & Filter Bar --- */
+    .menus-hero {
+      padding: 112px 0 28px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(var(--primary-rgb), 0.12);
+      border: 1px solid rgba(var(--primary-rgb), 0.28);
+      color: var(--primary-color);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .menus-hero h1 {
+      font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .menus-hero-lead {
+      max-width: 640px;
+      margin: 0 auto 22px;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      font-weight: 600;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 28px 0 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(var(--primary-rgb), 0.28);
+    }
+
+    .menu-card.is-hidden {
+      display: none;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-actions .btn {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .btn-subtle {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-subtle:hover {
+      border-color: var(--primary-color);
+      color: var(--text-primary);
+    }
+
+    /* --- Muscle Timer Spotlight Promo Card --- */
+    .timer-promo-section {
+      margin-top: 56px;
+    }
+
+    .timer-promo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 32px 28px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 41, 59, 0.96) 55%, rgba(8, 145, 178, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+      color: #ffffff;
+    }
+
+    .timer-promo-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .timer-promo-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex: 1 1 340px;
+    }
+
+    .timer-promo-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .timer-promo-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      margin-bottom: 8px;
+    }
+
+    .timer-promo-card h2 {
+      color: #ffffff;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      margin-bottom: 8px;
+    }
+
+    .timer-promo-card p {
+      color: rgba(226, 232, 240, 0.88);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .timer-feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timer-feature-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+    }
+
+    .timer-promo-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 0 1 240px;
+      width: 100%;
+    }
+
+    .btn-timer-appstore {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22d3ee, #34d399);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(34, 211, 238, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-timer-appstore:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(34, 211, 238, 0.4);
+    }
+
+    .btn-timer-detail {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-timer-detail:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 640px) {
+      .menus-hero {
+        padding: 96px 0 20px;
+      }
+      .timer-promo-card {
+        padding: 24px 20px;
+      }
+      .timer-promo-cta {
+        flex: 1 1 100%;
+      }
+    }
+
     /* --- Articles Grid Section --- */
     .articles-grid {
       display: grid;
@@ -1817,19 +2084,36 @@ header.scrolled + .jump-nav-container {
   </header>
 
   <!-- Page Header -->
-  <section class="section" style="padding-top: 140px; padding-bottom: 20px;">
-    <div class="container text-center max-w-600">
-      <h1 class="text-gradient" style="margin-bottom: 16px;">Workout Menus</h1>
-      <p>世界中のトレーニーに愛用されている実績のある有名筋トレメニューをラインナップ。ボタンをタップするだけで、直接「トレリンク」にインポートしてトレーニングを開始できます。</p>
+  <section class="menus-hero">
+    <div class="container">
+      <div class="hero-pill">TreLink 公式メニューライブラリ</div>
+      <h1 class="text-gradient">人気メニューを、1タップで記録へ。</h1>
+      <p class="menus-hero-lead">BIG3 5x5・アーノルド・PPL分割など実績あるプログラムを厳選。タップするだけで「トレリンク」へ自動取り込み＆1RMから目標重量を即計算します。</p>
+      <div class="hero-actions">
+        <a href="#menus-list" class="btn btn-primary">メニュー一覧を見る ↓</a>
+        <a href="https://apps.apple.com/jp/app/%E3%83%88%E3%83%AC%E3%83%AA%E3%83%B3%E3%82%AF-%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%A7%E5%85%B1%E6%9C%89%E3%81%A7%E3%81%8D%E3%82%8B%E7%AD%8B%E3%83%88%E3%83%ACmemo%E3%82%A2%E3%83%97%E3%83%AA/id6776552419" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">App Storeで無料入手 ↗</a>
+      </div>
+      <div class="hero-highlights">
+        <span class="hero-highlight-chip">1タップ取り込み</span>
+        <span class="hero-highlight-chip">1RM% 自動計算</span>
+        <span class="hero-highlight-chip">登録不要・基本無料</span>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="メニュー絞り込み">
+        <button type="button" class="filter-btn active" data-filter="all">すべて (6)</button>
+        <button type="button" class="filter-btn" data-filter="strength">筋力・パワー</button>
+        <button type="button" class="filter-btn" data-filter="hypertrophy">全身・筋肥大</button>
+        <button type="button" class="filter-btn" data-filter="ppl">PPL分割法</button>
+      </div>
     </div>
   </section>
 
   <!-- Programs Grid Container -->
-  <main class="container" style="padding-bottom: 80px;">
+  <main id="menus-list" class="container" style="padding-bottom: 80px;">
     <div class="menu-grid">
       
       <!-- Menu 1: BIG3 5x5 -->
-      <article class="card menu-card reveal">
+      <article class="card menu-card reveal" data-category="strength">
         <span class="menu-header-badge badge-purple">筋力向上 & バルクアップ</span>
         <h3 style="margin-bottom: 8px;">BIG3 5x5 プログラム</h3>
         <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
@@ -1873,11 +2157,14 @@ header.scrolled + .jump-nav-container {
           </tbody>
         </table>
         
-        <a href="big3-5x5-guide.html" class="btn btn-primary" style="justify-content: center; width: 100%;">解説・メニューを見る</a>
+        <div class="card-actions">
+          <a href="https://sbmgtech.com/?id=big3_5x5&data=H4sIACydJWoC%2F4tWSspMN443rTBV0lFy8nQ3VgAy3%2B%2FpeL62%2B2nX7MfNux83T3jcvPpx0%2FrHTYseNzc%2Fbp7%2Bfk%2Bnkk50tFJKalpiaU5JvKEhUCtY2Z7HzTPBineC1DevB6vvACnOK83J0THVAVPmpnoGsTpUFIoFCiJcA3YM0BmbHzc3Al37uHkN0D30dYMlkhs6HjetAocMJHzWPm5ahuEYA0wzKRICAQCPURoB2QEAAA%3D%3D" class="btn btn-primary">トレリンクで開始 (1タップ取込)</a>
+          <a href="big3-5x5-guide.html" class="btn-subtle">詳しい解説を見る →</a>
+        </div>
       </article>
 
       <!-- Menu 2: Arnold Golden Six -->
-      <article class="card menu-card reveal">
+      <article class="card menu-card reveal" data-category="hypertrophy">
         <span class="menu-header-badge badge-orange">クラシック全身筋肥大</span>
         <h3 style="margin-bottom: 8px;">アーノルド・ゴールデン６</h3>
         <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
@@ -1936,11 +2223,14 @@ header.scrolled + .jump-nav-container {
           </tbody>
         </table>
         
-        <a href="arnold-golden6-guide.html" class="btn btn-primary" style="justify-content: center; width: 100%;">解説・メニューを見る</a>
+        <div class="card-actions">
+          <a href="https://sbmgtech.com/?id=golden_six&data=H4sIACydJWoC%2F4tWSs%2FPSUnNiy%2FOrFDSUXrctOhx857HzX2Pm1c%2Bu583Lz7cdMWsAiQ2%2F64efP7PdOUdKKjlVJS0xJLc0riDQ1BupongNXMBClr2vm4af3jZiBqftzcAVKcV5qTo2NooAOmzQ30DGJ1KBCLBYoirAfbDrR38%2BPmxsfN0x83rwE6ANNSUyyG4RJDscAcaMGz9h1P5zUpaICtAFrUDSKbNmjCrUElYIYSJYrqG3NwFKwCByYkSGeAg7ETj9eoGp5GmNG5GhL9GBabYQk%2FnGIolhgbgC0B%2BmglOCTXowakmQFmgOETAwEAeNRgGscCAAA%3D" class="btn btn-primary">トレリンクで開始 (1タップ取込)</a>
+          <a href="arnold-golden6-guide.html" class="btn-subtle">詳しい解説を見る →</a>
+        </div>
       </article>
 
       <!-- Menu 3: PPL - Push -->
-      <article class="card menu-card reveal">
+      <article class="card menu-card reveal" data-category="ppl">
         <span class="menu-header-badge badge-blue">PPL分割法：Push</span>
         <h3 style="margin-bottom: 8px;">PPL：Push (上半身・押し)</h3>
         <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
@@ -1994,11 +2284,14 @@ header.scrolled + .jump-nav-container {
           </tbody>
         </table>
         
-        <a href="ppl-guide.html#push" class="btn btn-primary" style="justify-content: center; width: 100%;">解説・メニューを見る</a>
+        <div class="card-actions">
+          <a href="https://sbmgtech.com/?id=ppl_push&data=H4sIACydJWoC%2F42RuwrCQBBF%2F2XrRZKg6EdYpA8igopFkICm153GBAQ7H7UIPsBCBB%2F7N6Nil19wZxPUEMSkmGwuO/dwiMM8z617fq/DOLPtaiQXtvqI5Oh2Cu/j8HnZIlwfocThNJIB447Dmq12w3f7dVOtIMwRDghDhCnCDsWZrnR91%2BUVHr%2BMglHjuaKaCj/tZaoXGwSJMNFzhgAIwU9UuZTp/RWlUJYmLUlE7BHWyRkGeirBbRZpGknbl8vfLC1Y0dijpgW6foniQgRTXeamFW/SUHv5srRXUf%2BhUaIkrqQhzm8ZMhQrJUlMq5Ttz5fR8wLuswHaSAIAAA%3D%3D" class="btn btn-primary">トレリンクで開始 (1タップ取込)</a>
+          <a href="ppl-guide.html#push" class="btn-subtle">詳しい解説を見る →</a>
+        </div>
       </article>
 
       <!-- Menu 4: PPL - Pull -->
-      <article class="card menu-card reveal">
+      <article class="card menu-card reveal" data-category="ppl">
         <span class="menu-header-badge badge-blue">PPL分割法：Pull</span>
         <h3 style="margin-bottom: 8px;">PPL：Pull (上半身・引き)</h3>
         <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
@@ -2052,11 +2345,14 @@ header.scrolled + .jump-nav-container {
           </tbody>
         </table>
         
-        <a href="ppl-guide.html#pull" class="btn btn-primary" style="justify-content: center; width: 100%;">解説・メニューを見る</a>
+        <div class="card-actions">
+          <a href="https://sbmgtech.com/?id=ppl_pull&data=H4sIACydJWoC%2F42QMQrCQBBF77L1IklE8RAW6YOIoFZBUmivGdAYEG1EtLAUNFhZKLq3GQW7XMGZEcWAxabYZD%2F738tsoKIobEaDMFRa%2BX49NxufNrlJ7pf0MUuf1wzh9jBLHM1yM1U6CFS7020Nwn6zShWECQIgTBEOCEuEhI/0CKErWl41p%2BQ0tFXUoPBLrwl9L/QEYYVAfzLEeIdwYkeVGtp13nVeqGyXFTSuw574jGAQxp9ZVrI9yHokJwsrf%2BB2WUHouTLYQthrnirO5DtjSfkP0C4rSjyRzOmuELaM/5W4Hpe9AtAu4%2BcFQ2cQzDMCAAA%3D" class="btn btn-primary">トレリンクで開始 (1タップ取込)</a>
+          <a href="ppl-guide.html#pull" class="btn-subtle">詳しい解説を見る →</a>
+        </div>
       </article>
 
       <!-- Menu 5: PPL - Legs -->
-      <article class="card menu-card reveal">
+      <article class="card menu-card reveal" data-category="ppl">
         <span class="menu-header-badge badge-blue">PPL分割法：Legs</span>
         <h3 style="margin-bottom: 8px;">PPL：Legs (下半身の鍛錬)</h3>
         <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
@@ -2110,11 +2406,14 @@ header.scrolled + .jump-nav-container {
           </tbody>
         </table>
         
-        <a href="ppl-guide.html#legs" class="btn btn-primary" style="justify-content: center; width: 100%;">解説・メニューを見る</a>
+        <div class="card-actions">
+          <a href="https://sbmgtech.com/?id=ppl_legs&data=H4sIACydJWoC%2F42QSwrCMBCG75J1KGlt1UO4cF9EBB%2BbIAX1AhmQqghuRHQtKFRQcOGD3mYU3PUKZqIgARcJITP5mfk%2ZmKWJLIpO70B46xerxX5pqY/RZ4%2BrrPnfPq6Z0U%2BYTyOWbvTbY3ksOn7uhRhgZAjrBEyVDdURwR9ASGl4v5ISl7lJlQiTzS4k9TQ4o8TGM6BXNUJYUW5upG9HwhPcF98WunRja6iDSlZELWnSfQ8MEY4o7og7HRCzMgYBZa7m2YDQxuYmTVmRAj/uLlpNiEiwtd4aZa2RXUnQtl0Rpabm0bnDalBZ%2BEsAgAA" class="btn btn-primary">トレリンクで開始 (1タップ取込)</a>
+          <a href="ppl-guide.html#legs" class="btn-subtle">詳しい解説を見る →</a>
+        </div>
       </article>
 
       <!-- Menu 6: Wendler 5/3/1 Guide -->
-      <article class="card menu-card reveal">
+      <article class="card menu-card reveal" data-category="strength">
         <span class="menu-header-badge badge-purple" style="background: rgba(99, 102, 241, 0.15); color: var(--primary-color);">筋力向上 & パワー</span>
         <h3 style="margin-bottom: 8px;">Wendler 5/3/1 プログラム</h3>
         <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
@@ -2157,10 +2456,37 @@ header.scrolled + .jump-nav-container {
           </tbody>
         </table>
         
-        <a href="531-guide.html" class="btn btn-primary" style="justify-content: center; width: 100%;">解説・メニューを見る</a>
+        <div class="card-actions">
+          <a href="531-guide.html" class="btn btn-primary">4週間の詳細・メニューを取り込む →</a>
+        </div>
       </article>
 
     </div>
+
+    <!-- Muscle Timer Spotlight Promo Section -->
+    <section class="timer-promo-section" aria-label="音楽が流せる筋トレタイマー プロモーション">
+      <div class="timer-promo-card">
+        <div class="timer-promo-inner">
+          <div class="timer-promo-brand">
+            <img src="muscle_timer_icon.png" alt="音楽が流せる筋トレタイマー アイコン" class="timer-promo-icon">
+            <div>
+              <span class="timer-promo-badge">SISTER APP / トレーニング効率UP</span>
+              <h2>音楽が流せる筋トレタイマー</h2>
+              <p>好きなBGMやプレイリストを止めずに、セット間インターバルやHIIT・タバタ式を音声＆バイブでスマート管理。トレリンクのメニューと組み合わせれば集中力が途切れません。</p>
+              <div class="timer-feature-tags">
+                <span class="timer-feature-tag">♪ BGM再生対応</span>
+                <span class="timer-feature-tag">HIIT・タバタ式</span>
+                <span class="timer-feature-tag">セット間タイマー</span>
+              </div>
+            </div>
+          </div>
+          <div class="timer-promo-cta">
+            <a href="https://apps.apple.com/jp/app/%E9%9F%B3%E6%A5%BD%E3%81%8C%E6%B5%81%E3%81%9B%E3%82%8B%E7%AD%8B%E3%83%88%E3%83%AC%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC-hiit-%E3%81%9F%E3%81%B0%E3%81%9F%E5%BC%8F/id6754508192" target="_blank" rel="noopener noreferrer" class="btn-timer-appstore">App Storeで無料入手 ↗</a>
+            <a href="muscle-timer.html" class="btn-timer-detail">機能・使い方を見る →</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Knowledge Articles Section -->
     <section id="articles" style="margin-top: 80px; padding-top: 60px; border-top: 1px solid var(--card-border);">
@@ -2409,6 +2735,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealElements.forEach(el => revealObserver.observe(el));
   }
+
+  // === Menu Category Filter ===
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const menuCards = document.querySelectorAll('.menu-card[data-category]');
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filter;
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      menuCards.forEach(card => {
+        if (target === 'all' || card.dataset.category === target) {
+          card.classList.remove('is-hidden');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+    });
+  });
 });
 
 </script>

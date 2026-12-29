@@ -7,7 +7,7 @@
         "paths": [ "/s/*", "/invite/*" ]
       },
       {
-        "appID": "GRR39JR3V2.keita.torerink",
+        "appID": "29MM5CLFW4.keita.torerink",
         "paths": [ "NOT /s/*", "NOT /invite/*", "*" ]
       }
     ]
