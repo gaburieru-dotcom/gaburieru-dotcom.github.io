@@ -136,3 +136,14 @@ body .container>.hero-section:not(.container){border-radius:24px;padding-inline:
   body .grammar-shell:not([data-topic=""]) .grammar-hero{gap:8px 16px}
   body .topbar-inner .nav-links a{padding-block:4px}
 }
+
+/* Training guides */
+.training-summary,#choose-program{margin:28px auto;scroll-margin-top:100px;text-align:left}
+body .training-summary{max-width:740px;padding:clamp(16px,3vw,28px);background:var(--card-bg);border-radius:20px;box-sizing:border-box}
+body .training-summary h2,#choose-program h2{font-size:clamp(18px,2.4vw,24px);margin:0 0 12px;line-height:1.5}
+body .training-summary p{font-size:16px;line-height:1.85;margin:0;color:var(--text-secondary)}
+body .training-summary a{display:inline-block;margin:12px 16px 0 0;font-size:14px;font-weight:700;color:var(--studio-blue)}
+.program-links{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.program-links a{display:grid;gap:6px;align-content:start;padding:20px;background:var(--studio-wash);border-radius:16px;color:var(--text-primary)}
+.program-links span{color:var(--studio-blue);font-size:14px}
+.program-links a:hover span,.training-summary a:hover{text-decoration:underline}
