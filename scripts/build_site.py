@@ -83,6 +83,14 @@ def main():
             target /= 'index.html'
         if not target.is_file():
             errors.append(f'Sitemap URL has no HTML file: {url}')
+            continue
+        # Apply after generation so vocabulary and grammar pages share the theme.
+        if path != '/':
+            html = target.read_text(encoding='utf-8')
+            link = '<link rel="stylesheet" href="/assets/css/studio-pages.css">'
+            if '</head>' not in html:
+                errors.append(f'Missing head element: {url}')
+            target.write_text(html.replace('</head>', link + '\n</head>', 1), encoding='utf-8')
 
     robots = (OUTPUT / 'robots.txt').read_text(encoding='utf-8')
     expected_sitemap = f'Sitemap: {SITE_ORIGIN}/sitemap.xml'
