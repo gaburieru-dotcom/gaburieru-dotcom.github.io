@@ -435,6 +435,7 @@ def build_detail_page(cfg: dict) -> dict:
         <a href="vocab-lists.html">単語一覧まとめ</a>
         <a href="vocab-check.html">18問の無料英単語レベルチェック</a>
         <a href="discover.html">長文教材</a>
+        <a href="english-grammar.html">英文法Wiki</a>
       </nav>
     </div>
   </header>
@@ -740,6 +741,7 @@ def build_hub_page(items: list):
         <a href="anki-musou.html">アプリ紹介</a>
         <a href="vocab-check.html">18問の無料英単語レベルチェック</a>
         <a href="discover.html">長文教材</a>
+        <a href="english-grammar.html">英文法Wiki</a>
       </nav>
     </div>
   </header>
