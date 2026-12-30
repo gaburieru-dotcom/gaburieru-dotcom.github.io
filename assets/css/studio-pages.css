@@ -147,3 +147,16 @@ body .training-summary a{display:inline-block;margin:12px 16px 0 0;font-size:14p
 .program-links a{display:grid;gap:6px;align-content:start;padding:20px;background:var(--studio-wash);border-radius:16px;color:var(--text-primary)}
 .program-links span{color:var(--studio-blue);font-size:14px}
 .program-links a:hover span,.training-summary a:hover{text-decoration:underline}
+
+/* Practical examples and printable training notes */
+body .field-guide,.record-note{max-width:740px;margin:20px auto;text-align:left;color:var(--text-primary);box-sizing:border-box}
+body .field-guide{padding:clamp(16px,3vw,28px);background:var(--card-bg);border-radius:20px}
+body .field-guide h2{font-size:clamp(18px,2.4vw,24px);line-height:1.5;margin:0 0 16px}
+.field-guide dl{margin:0}
+.field-guide dl>div{padding:12px 0;border-top:1px solid var(--card-border)}
+.field-guide dt,.record-note summary{font-weight:700;color:var(--primary-color)}
+.field-guide dd,.record-note p{margin:5px 0 0;font-size:16px;line-height:1.8}
+body .field-guide .evidence{font-size:13px;line-height:1.7;margin:10px 0 0}
+.evidence a{text-decoration:underline;text-underline-offset:3px}
+.record-note summary{cursor:pointer;padding:10px 0}
+.record-note textarea{box-sizing:border-box;width:100%;margin-top:10px;padding:12px;font:inherit;font-size:16px;line-height:1.6;background:var(--card-bg);color:var(--text-primary);border:1px solid var(--card-border);border-radius:10px}
