@@ -60,6 +60,7 @@ def main():
         target = OUTPUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
+    subprocess.run(["node", str(ROOT / "scripts/build_grammar.cjs"), str(OUTPUT)], check=True)
     errors = []
     for required in ['index.html', 'assets/css/home.css', 'assets/css/editorial.css',
                      'assets/js/home.js', '.well-known/apple-app-site-association']:
