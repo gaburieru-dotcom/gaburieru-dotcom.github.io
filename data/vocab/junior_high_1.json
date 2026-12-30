@@ -1,0 +1,231 @@
+{
+  "words": [
+    {
+      "word": "usually",
+      "meaning": "たいてい",
+      "example": "I usually get up at seven."
+    },
+    {
+      "word": "always",
+      "meaning": "いつも",
+      "example": "My brother always carries a bottle."
+    },
+    {
+      "word": "sometimes",
+      "meaning": "ときどき",
+      "example": "We sometimes eat lunch outside."
+    },
+    {
+      "word": "every",
+      "meaning": "毎〜",
+      "example": "I practice the piano every day."
+    },
+    {
+      "word": "early",
+      "meaning": "早く",
+      "example": "I leave home early."
+    },
+    {
+      "word": "late",
+      "meaning": "遅く",
+      "example": "Do you go to bed late?"
+    },
+    {
+      "word": "wake up",
+      "meaning": "目を覚ます",
+      "example": "I wake up before my sister."
+    },
+    {
+      "word": "get ready",
+      "meaning": "準備をする",
+      "example": "I get ready for school."
+    },
+    {
+      "word": "leave",
+      "meaning": "出発する、去る",
+      "example": "I leave home at eight."
+    },
+    {
+      "word": "arrive",
+      "meaning": "到着する",
+      "example": "We arrive at school by bus."
+    },
+    {
+      "word": "practice",
+      "meaning": "練習する",
+      "example": "Do you practice tennis after school?"
+    },
+    {
+      "word": "study",
+      "meaning": "勉強する",
+      "example": "I study English in my room."
+    },
+    {
+      "word": "subject",
+      "meaning": "教科",
+      "example": "What is your favorite subject?"
+    },
+    {
+      "word": "science",
+      "meaning": "理科、科学",
+      "example": "I like science."
+    },
+    {
+      "word": "history",
+      "meaning": "歴史",
+      "example": "We study history on Monday."
+    },
+    {
+      "word": "math",
+      "meaning": "数学",
+      "example": "Math is fun for me."
+    },
+    {
+      "word": "classmate",
+      "meaning": "同級生",
+      "example": "My classmate can play chess."
+    },
+    {
+      "word": "club",
+      "meaning": "部活動、クラブ",
+      "example": "I am in the art club."
+    },
+    {
+      "word": "member",
+      "meaning": "一員",
+      "example": "She is a member of our team."
+    },
+    {
+      "word": "favorite",
+      "meaning": "一番好きな",
+      "example": "What is your favorite sport?"
+    },
+    {
+      "word": "hobby",
+      "meaning": "趣味",
+      "example": "My hobby is taking pictures."
+    },
+    {
+      "word": "team",
+      "meaning": "チーム",
+      "example": "Our team practices on Friday."
+    },
+    {
+      "word": "teach",
+      "meaning": "教える",
+      "example": "Mr. Sato teaches music."
+    },
+    {
+      "word": "learn",
+      "meaning": "学ぶ",
+      "example": "We learn new words."
+    },
+    {
+      "word": "help",
+      "meaning": "手伝う、助ける",
+      "example": "I help my mother after dinner."
+    },
+    {
+      "word": "clean",
+      "meaning": "掃除する",
+      "example": "We clean our classroom."
+    },
+    {
+      "word": "carry",
+      "meaning": "運ぶ",
+      "example": "Can you carry this box?"
+    },
+    {
+      "word": "borrow",
+      "meaning": "借りる",
+      "example": "Can I borrow your ruler?"
+    },
+    {
+      "word": "buy",
+      "meaning": "買う",
+      "example": "I buy lunch at the shop."
+    },
+    {
+      "word": "need",
+      "meaning": "必要とする",
+      "example": "I need a new notebook."
+    },
+    {
+      "word": "want",
+      "meaning": "欲しい",
+      "example": "Do you want a sandwich?"
+    },
+    {
+      "word": "enjoy",
+      "meaning": "楽しむ",
+      "example": "We enjoy music together."
+    },
+    {
+      "word": "near",
+      "meaning": "〜の近くに",
+      "example": "The library is near my house."
+    },
+    {
+      "word": "behind",
+      "meaning": "〜の後ろに",
+      "example": "The park is behind the station."
+    },
+    {
+      "word": "between",
+      "meaning": "〜の間に",
+      "example": "The shop is between two houses."
+    },
+    {
+      "word": "across",
+      "meaning": "〜の向こう側に",
+      "example": "The school is across the street."
+    },
+    {
+      "word": "turn",
+      "meaning": "曲がる",
+      "example": "Turn left at the next corner."
+    },
+    {
+      "word": "straight",
+      "meaning": "まっすぐに",
+      "example": "Go straight for two blocks."
+    },
+    {
+      "word": "corner",
+      "meaning": "角、曲がり角",
+      "example": "I wait at the corner."
+    },
+    {
+      "word": "station",
+      "meaning": "駅",
+      "example": "Is this the way to the station?"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "I ___ get up at seven.",
+      "hint": "私はたいてい7時に起きます。",
+      "answer": "usually"
+    },
+    {
+      "prompt": "What is your favorite ___?",
+      "hint": "一番好きな教科は何ですか。",
+      "answer": "subject"
+    },
+    {
+      "prompt": "Can I ___ your ruler?",
+      "hint": "定規を借りてもいいですか。",
+      "answer": "borrow"
+    },
+    {
+      "prompt": "The park is ___ the station.",
+      "hint": "公園は駅の後ろにあります。",
+      "answer": "behind"
+    },
+    {
+      "prompt": "Go ___ for two blocks.",
+      "hint": "2区画まっすぐ進んでください。",
+      "answer": "straight"
+    }
+  ]
+}

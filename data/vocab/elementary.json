@@ -1,0 +1,231 @@
+{
+  "words": [
+    {
+      "word": "red",
+      "meaning": "赤い",
+      "example": "The balloon is red."
+    },
+    {
+      "word": "blue",
+      "meaning": "青い",
+      "example": "My bag is blue."
+    },
+    {
+      "word": "green",
+      "meaning": "緑の",
+      "example": "I have a green hat."
+    },
+    {
+      "word": "yellow",
+      "meaning": "黄色い",
+      "example": "The cup is yellow."
+    },
+    {
+      "word": "white",
+      "meaning": "白い",
+      "example": "This is a white rabbit."
+    },
+    {
+      "word": "black",
+      "meaning": "黒い",
+      "example": "Look at the black cat."
+    },
+    {
+      "word": "pink",
+      "meaning": "ピンク色の",
+      "example": "I like pink flowers."
+    },
+    {
+      "word": "brown",
+      "meaning": "茶色の",
+      "example": "The dog is brown."
+    },
+    {
+      "word": "apple",
+      "meaning": "りんご",
+      "example": "I eat an apple."
+    },
+    {
+      "word": "banana",
+      "meaning": "バナナ",
+      "example": "A banana is in my bag."
+    },
+    {
+      "word": "rice",
+      "meaning": "ご飯、米",
+      "example": "I like rice."
+    },
+    {
+      "word": "bread",
+      "meaning": "パン",
+      "example": "We eat bread for breakfast."
+    },
+    {
+      "word": "egg",
+      "meaning": "卵",
+      "example": "This is an egg."
+    },
+    {
+      "word": "milk",
+      "meaning": "牛乳",
+      "example": "I drink milk."
+    },
+    {
+      "word": "water",
+      "meaning": "水",
+      "example": "Can I have some water?"
+    },
+    {
+      "word": "juice",
+      "meaning": "ジュース",
+      "example": "I want orange juice."
+    },
+    {
+      "word": "fish",
+      "meaning": "魚",
+      "example": "I see a fish."
+    },
+    {
+      "word": "bird",
+      "meaning": "鳥",
+      "example": "A bird is in the tree."
+    },
+    {
+      "word": "rabbit",
+      "meaning": "うさぎ",
+      "example": "The rabbit has long ears."
+    },
+    {
+      "word": "turtle",
+      "meaning": "カメ",
+      "example": "The turtle is slow."
+    },
+    {
+      "word": "cat",
+      "meaning": "ねこ",
+      "example": "My cat is small."
+    },
+    {
+      "word": "dog",
+      "meaning": "犬",
+      "example": "A dog is running."
+    },
+    {
+      "word": "book",
+      "meaning": "本",
+      "example": "This book is fun."
+    },
+    {
+      "word": "pencil",
+      "meaning": "えんぴつ",
+      "example": "I need a pencil."
+    },
+    {
+      "word": "eraser",
+      "meaning": "消しゴム",
+      "example": "Here is your eraser."
+    },
+    {
+      "word": "desk",
+      "meaning": "机",
+      "example": "My book is on the desk."
+    },
+    {
+      "word": "chair",
+      "meaning": "いす",
+      "example": "Please sit on this chair."
+    },
+    {
+      "word": "school",
+      "meaning": "学校",
+      "example": "I go to school."
+    },
+    {
+      "word": "teacher",
+      "meaning": "先生",
+      "example": "Our teacher is kind."
+    },
+    {
+      "word": "friend",
+      "meaning": "友だち",
+      "example": "You are my friend."
+    },
+    {
+      "word": "run",
+      "meaning": "走る",
+      "example": "I can run fast."
+    },
+    {
+      "word": "walk",
+      "meaning": "歩く",
+      "example": "We walk to school."
+    },
+    {
+      "word": "jump",
+      "meaning": "跳ぶ",
+      "example": "Can you jump?"
+    },
+    {
+      "word": "swim",
+      "meaning": "泳ぐ",
+      "example": "I can swim."
+    },
+    {
+      "word": "sing",
+      "meaning": "歌う",
+      "example": "Let's sing a song."
+    },
+    {
+      "word": "draw",
+      "meaning": "絵を描く",
+      "example": "I draw a flower."
+    },
+    {
+      "word": "read",
+      "meaning": "読む",
+      "example": "I read a book."
+    },
+    {
+      "word": "play",
+      "meaning": "遊ぶ、する",
+      "example": "We play soccer."
+    },
+    {
+      "word": "happy",
+      "meaning": "うれしい",
+      "example": "I am happy today."
+    },
+    {
+      "word": "hungry",
+      "meaning": "おなかがすいた",
+      "example": "Are you hungry?"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "The balloon is ___.",
+      "hint": "その風船は赤い。",
+      "answer": "red"
+    },
+    {
+      "prompt": "I drink ___.",
+      "hint": "私は牛乳を飲む。",
+      "answer": "milk"
+    },
+    {
+      "prompt": "I need a ___.",
+      "hint": "えんぴつが必要です。",
+      "answer": "pencil"
+    },
+    {
+      "prompt": "I can ___.",
+      "hint": "私は泳げます。",
+      "answer": "swim"
+    },
+    {
+      "prompt": "I am ___ today.",
+      "hint": "今日はうれしい。",
+      "answer": "happy"
+    }
+  ]
+}
