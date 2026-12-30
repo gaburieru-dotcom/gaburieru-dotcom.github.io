@@ -201,13 +201,53 @@ PAGES = [
      'custom': True,
      'title': 'ビジネス英語・英文メール 一覧（例文・音声・赤シート）',
      'keywords': 'ビジネス英語・英文メール,英単語一覧,例文,暗記無双'},
+    {'badge': '小学校英語の入門',
+     'custom': True,
+     'desc': '小学生向けの身近な英単語を短い例文と音声、赤シート、4択と穴埋め練習で学ぶ無料一覧。',
+     'json_file': 'elementary.json',
+     'keywords': '小学生向け 英単語, 英単語一覧, 例文, 穴埋め, 暗記無双',
+     'share_id': None,
+     'short_title': '小学生向け 英単語',
+     'slug': 'vocab-elementary.html',
+     'summary': '色・食べ物・動物・学校・身近な動作を、短い英文と音声で練習します。英語に初めて触れる方向けの独自教材です。学校・教科書の指定単語一覧ではありません。',
+     'title': '小学生向け 英単語一覧（無料・例文・音声・穴埋め）'},
+    {'badge': '中1・自己紹介と日常',
+     'custom': True,
+     'desc': '中1向けの自己紹介・日常生活・学校・道案内の英単語を例文、音声、4択、穴埋めで復習する無料一覧。',
+     'json_file': 'junior_high_1.json',
+     'keywords': '中学1年生向け 英単語, 英単語一覧, 例文, 穴埋め, 暗記無双',
+     'share_id': None,
+     'short_title': '中学1年生向け 英単語',
+     'slug': 'vocab-junior-high-1.html',
+     'summary': '自己紹介、学校生活、日課、場所や道順を表す英単語を使い、現在形・can・疑問文を復習します。中1の内容を意識した独自の練習用教材で、教科書の指定語一覧ではありません。',
+     'title': '中学1年生向け 英単語一覧（無料・例文・音声・穴埋め）'},
+    {'badge': '中2・出来事と予定',
+     'custom': True,
+     'desc': '中2向けの過去の出来事・予定・比較・依頼に役立つ英単語を例文、音声、赤シート、穴埋めで学ぶ無料一覧。',
+     'json_file': 'junior_high_2.json',
+     'keywords': '中学2年生向け 英単語, 英単語一覧, 例文, 穴埋め, 暗記無双',
+     'share_id': None,
+     'short_title': '中学2年生向け 英単語',
+     'slug': 'vocab-junior-high-2.html',
+     'summary': '過去の出来事、予定、比較、誘い・依頼を説明する語を練習します。過去形、不定詞、比較表現などと一緒に使う練習です。中2向けの独自教材であり、学校ごとの指定語一覧ではありません。',
+     'title': '中学2年生向け 英単語一覧（無料・例文・音声・穴埋め）'},
+    {'badge': '中3・高校入試前の読解と作文',
+     'custom': True,
+     'desc': '中3向けの高校入試前の読解・英作文に役立つ英単語を独自例文、音声、赤シート、文脈穴埋めで学ぶ無料一覧。',
+     'json_file': 'junior_high_3.json',
+     'keywords': '中学3年生向け 英単語, 英単語一覧, 例文, 穴埋め, 暗記無双',
+     'share_id': None,
+     'short_title': '中学3年生向け 英単語',
+     'slug': 'vocab-junior-high-3.html',
+     'summary': '経験を伝える、物の作り方を説明する、社会や環境について意見と根拠を述べる場面を練習します。現在完了・受け身・関係詞を含む短い英文で文脈を確認しましょう。中3・高校入試前の自主学習用であり、公式の必須語一覧や出題範囲ではありません。',
+     'title': '中学3年生向け 英単語一覧（無料・例文・音声・穴埋め）'},
 ]
 
 HUB_GROUPS = [('category-eiken',
   '英検：級別の英単語',
   '基礎から社会的なテーマまで、受験する級に合わせて選べます。各リストは独自の自主学習教材で、公式出題範囲・頻出語一覧ではありません。',
   ['vocab-eiken5.html', 'vocab-eiken4.html', 'vocab-eiken3.html', 'vocab-eiken-pre2.html', 'vocab-eiken-pre2plus.html', 'vocab-eiken2.html']),
- ('category-school', '中学・高校・大学受験', '学校英語の基礎を復習したり、長文読解の語彙を増やしたりしましょう。', ['vocab-junior-high.html', 'vocab-high-school.html']),
+ ('category-school', '小学生・中学・高校・大学受験', '小学生・中学各学年の自主学習や、全学年の総復習、高校・大学受験に。', ['vocab-elementary.html', 'vocab-junior-high-1.html', 'vocab-junior-high-2.html', 'vocab-junior-high-3.html', 'vocab-junior-high.html', 'vocab-high-school.html']),
  ('category-toeic',
   'TOEIC：目標スコア別',
   '目標に合わせた自主学習用リスト。公式の出題範囲・スコアを保証するものではありません。',
@@ -342,6 +382,19 @@ def build_detail_page(cfg: dict) -> dict:
         for idx, w in enumerate(words)
     )
 
+    # Optional, independently authored context drills for school-grade study lists.
+    practice = data.get("practice", [])
+    practice_html = ""
+    if practice:
+        drills = "".join(
+            f'<details style="border-top:1px solid #e2e8f0;padding:12px 0;"><summary style="cursor:pointer;font-weight:700;"><span lang="en">{html.escape(q["prompt"])}</span><br><span style="color:#475569;font-weight:400;">{html.escape(q["hint"])}（タップで答え）</span></summary><p lang="en" style="margin:8px 0;color:#4338ca;font-weight:700;">{html.escape(q["prompt"].replace("___", q["answer"]))}</p></details>'
+            for q in practice
+        )
+        practice_html = f'<section class="panel" aria-labelledby="context-practice"><h2 id="context-practice" style="font-size:17px;margin:0 0 6px;">例文の穴埋め練習（{len(practice)}問）</h2><p style="margin:0 0 12px;font-size:14px;">日本語のヒントを見て、空欄に入る語を考えましょう。必要に応じて動詞の形も変えます。タップすると例文の答えを確認できます。</p>{drills}</section>'
+    grade_links = ''
+    if cfg['slug'] in ('vocab-junior-high.html', 'vocab-eiken3.html'):
+        grade_links = '<section class="panel" aria-labelledby="grade-review"><h2 id="grade-review" style="font-size:17px;margin:0 0 8px;">学年別の英単語・例文練習</h2><p style="font-size:14px;">目的に合わせて、一覧と文脈の穴埋め問題で復習できます。</p><div class="controls"><a class="pill-btn" href="vocab-junior-high-1.html">中学1年生向け</a><a class="pill-btn" href="vocab-junior-high-2.html">中学2年生向け</a><a class="pill-btn" href="vocab-junior-high-3.html">中学3年生向け</a></div></section>'
+
     other_links = "".join(
         f'<a class="hub-card" href="{p["slug"]}"><div style="font-weight:800;font-size:15px;">{html.escape(p["short_title"])}</div><div style="font-size:12.5px;color:#64748b;">一覧・テスト・取込 →</div></a>'
         for p in PAGES
@@ -397,6 +450,7 @@ def build_detail_page(cfg: dict) -> dict:
       </div>
     </section>
 
+    {grade_links}
     <section class="quiz-box" id="mini-quiz-section">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#312e81;">⚡️ この単語帳から5問ミニテスト</strong>
@@ -404,6 +458,8 @@ def build_detail_page(cfg: dict) -> dict:
       </div>
       <div id="mq-body" style="margin-top:10px;"></div>
     </section>
+
+    {practice_html}
 
     <section class="panel">
       <div class="controls">
@@ -657,15 +713,15 @@ def build_hub_page(items: list):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>無料英単語一覧｜英検・TOEIC・中学・高校・日常英会話 | 暗記無双</title>
-  <meta name="description" content="英検5級〜2級（準2級プラスを含む）の自主学習、TOEIC、中学・高校・大学受験、接続詞、不規則動詞、英文メールなどの無料英単語一覧。ブラウザで音声・赤シート・4択テストを試し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
+  <title>無料英単語一覧｜英検・TOEIC・小学生・中学・高校・日常英会話 | 暗記無双</title>
+  <meta name="description" content="英検5級〜2級（準2級プラスを含む）の自主学習、TOEIC、小学生、中学1・2・3年生、高校・大学受験、接続詞、不規則動詞、英文メールなどの無料英単語一覧。ブラウザで音声・赤シート・4択テストを試し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="{canonical}" />
   <link rel="icon" type="image/png" href="anki_musou_icon.png" />
   <link rel="apple-touch-icon" href="anki_musou_icon.png" />
   <meta name="apple-itunes-app" content="app-id=6670315761" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="無料英単語一覧｜英検・TOEIC・中学・高校・日常英会話 | 暗記無双" />
+  <meta property="og:title" content="無料英単語一覧｜英検・TOEIC・小学生・中学・高校・日常英会話 | 暗記無双" />
   <meta property="og:description" content="英検・TOEIC・学校英語・文法・日常会話・仕事の英単語を無料で練習し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
   <meta property="og:url" content="{canonical}" />
   <meta property="og:image" content="{SITE_ORIGIN}/anki_musou_icon.png" />

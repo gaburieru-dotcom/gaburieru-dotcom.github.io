@@ -1,0 +1,231 @@
+{
+  "words": [
+    {
+      "word": "experience",
+      "meaning": "経験、経験する",
+      "example": "I have had a wonderful experience in this town."
+    },
+    {
+      "word": "abroad",
+      "meaning": "海外へ、海外で",
+      "example": "Have you ever studied abroad?"
+    },
+    {
+      "word": "already",
+      "meaning": "すでに",
+      "example": "I have already finished my speech."
+    },
+    {
+      "word": "yet",
+      "meaning": "まだ、もう",
+      "example": "Have you read the message yet?"
+    },
+    {
+      "word": "since",
+      "meaning": "〜以来",
+      "example": "We have lived here since April."
+    },
+    {
+      "word": "recently",
+      "meaning": "最近",
+      "example": "She has recently started a new club."
+    },
+    {
+      "word": "achieve",
+      "meaning": "達成する",
+      "example": "Our team has achieved its first goal."
+    },
+    {
+      "word": "improve",
+      "meaning": "改善する、上達する",
+      "example": "My English has improved since last year."
+    },
+    {
+      "word": "discover",
+      "meaning": "発見する",
+      "example": "Scientists discovered a new kind of insect."
+    },
+    {
+      "word": "develop",
+      "meaning": "発展させる、開発する",
+      "example": "This app was developed by students."
+    },
+    {
+      "word": "invent",
+      "meaning": "発明する",
+      "example": "Who invented this useful machine?"
+    },
+    {
+      "word": "produce",
+      "meaning": "生産する",
+      "example": "These vegetables are produced near the city."
+    },
+    {
+      "word": "material",
+      "meaning": "材料",
+      "example": "Paper is a useful material for this project."
+    },
+    {
+      "word": "recycle",
+      "meaning": "再利用する",
+      "example": "We recycle old bottles at school."
+    },
+    {
+      "word": "resource",
+      "meaning": "資源",
+      "example": "Water is an important natural resource."
+    },
+    {
+      "word": "protect",
+      "meaning": "守る",
+      "example": "We should protect the birds that live here."
+    },
+    {
+      "word": "environment",
+      "meaning": "環境",
+      "example": "We can do small things to help the environment."
+    },
+    {
+      "word": "pollution",
+      "meaning": "汚染",
+      "example": "The river has a problem with water pollution."
+    },
+    {
+      "word": "reduce",
+      "meaning": "減らす",
+      "example": "We need to reduce food waste."
+    },
+    {
+      "word": "reuse",
+      "meaning": "再使用する",
+      "example": "These boxes can be reused many times."
+    },
+    {
+      "word": "repair",
+      "meaning": "修理する",
+      "example": "The bike was repaired by my uncle."
+    },
+    {
+      "word": "support",
+      "meaning": "支援する、支える",
+      "example": "I want to support people who need help."
+    },
+    {
+      "word": "volunteer",
+      "meaning": "ボランティア",
+      "example": "She has worked as a volunteer for two years."
+    },
+    {
+      "word": "community",
+      "meaning": "地域社会",
+      "example": "Our community holds a festival each summer."
+    },
+    {
+      "word": "local",
+      "meaning": "地元の",
+      "example": "We bought fruit from a local farm."
+    },
+    {
+      "word": "culture",
+      "meaning": "文化",
+      "example": "I have learned a lot about Japanese culture."
+    },
+    {
+      "word": "tradition",
+      "meaning": "伝統",
+      "example": "This dance is an old tradition in our town."
+    },
+    {
+      "word": "opinion",
+      "meaning": "意見",
+      "example": "In my opinion, everyone should have a chance to try."
+    },
+    {
+      "word": "reason",
+      "meaning": "理由",
+      "example": "Can you tell me the reason for your choice?"
+    },
+    {
+      "word": "example",
+      "meaning": "例",
+      "example": "This book gives an example of a useful idea."
+    },
+    {
+      "word": "evidence",
+      "meaning": "根拠、証拠",
+      "example": "We need more evidence to understand the problem."
+    },
+    {
+      "word": "result",
+      "meaning": "結果",
+      "example": "The result was different from what I expected."
+    },
+    {
+      "word": "effect",
+      "meaning": "影響、効果",
+      "example": "Sleep has an effect on how we study."
+    },
+    {
+      "word": "solution",
+      "meaning": "解決策",
+      "example": "We must find a solution that helps everyone."
+    },
+    {
+      "word": "possible",
+      "meaning": "可能な",
+      "example": "Is it possible to use less plastic?"
+    },
+    {
+      "word": "necessary",
+      "meaning": "必要な",
+      "example": "It is necessary to listen to other opinions."
+    },
+    {
+      "word": "responsible",
+      "meaning": "責任がある",
+      "example": "We are responsible for keeping the park clean."
+    },
+    {
+      "word": "respect",
+      "meaning": "尊重する",
+      "example": "We should respect people who think differently."
+    },
+    {
+      "word": "although",
+      "meaning": "〜だけれども",
+      "example": "Although the task was hard, we did not stop."
+    },
+    {
+      "word": "therefore",
+      "meaning": "したがって",
+      "example": "The room is small; therefore, we need fewer chairs."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "We have lived here ___ April.",
+      "hint": "私たちは4月からここに住んでいます。",
+      "answer": "since"
+    },
+    {
+      "prompt": "This app was ___ by students.",
+      "hint": "このアプリは生徒たちによって開発されました。",
+      "answer": "developed"
+    },
+    {
+      "prompt": "We ___ old bottles at school.",
+      "hint": "学校で古いボトルをリサイクルします。",
+      "answer": "recycle"
+    },
+    {
+      "prompt": "We need more ___ to understand the problem.",
+      "hint": "問題を理解するためにもっと根拠が必要です。",
+      "answer": "evidence"
+    },
+    {
+      "prompt": "___ the task was hard, we did not stop.",
+      "hint": "課題は難しかったけれども、私たちはやめませんでした。",
+      "answer": "Although"
+    }
+  ]
+}

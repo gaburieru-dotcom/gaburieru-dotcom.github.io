@@ -1,0 +1,231 @@
+{
+  "words": [
+    {
+      "word": "visit",
+      "meaning": "訪れる",
+      "example": "We visited a small museum yesterday."
+    },
+    {
+      "word": "decide",
+      "meaning": "決める",
+      "example": "I decided to join the band."
+    },
+    {
+      "word": "plan",
+      "meaning": "計画する",
+      "example": "We plan to make a cake."
+    },
+    {
+      "word": "hope",
+      "meaning": "望む",
+      "example": "I hope to see you again."
+    },
+    {
+      "word": "choose",
+      "meaning": "選ぶ",
+      "example": "She chose the smaller bag."
+    },
+    {
+      "word": "prepare",
+      "meaning": "準備する",
+      "example": "We prepared a gift for our teacher."
+    },
+    {
+      "word": "finish",
+      "meaning": "終える",
+      "example": "I finished my homework before dinner."
+    },
+    {
+      "word": "happen",
+      "meaning": "起こる",
+      "example": "What happened at the game?"
+    },
+    {
+      "word": "begin",
+      "meaning": "始まる",
+      "example": "The festival began at noon."
+    },
+    {
+      "word": "continue",
+      "meaning": "続ける",
+      "example": "He continued to read the story."
+    },
+    {
+      "word": "return",
+      "meaning": "戻る、返す",
+      "example": "I returned home at six."
+    },
+    {
+      "word": "forget",
+      "meaning": "忘れる",
+      "example": "I forgot to bring my umbrella."
+    },
+    {
+      "word": "remember",
+      "meaning": "覚えている",
+      "example": "Do you remember her name?"
+    },
+    {
+      "word": "meet",
+      "meaning": "会う",
+      "example": "I met an old friend at the park."
+    },
+    {
+      "word": "take part in",
+      "meaning": "参加する",
+      "example": "We took part in the school festival."
+    },
+    {
+      "word": "invite",
+      "meaning": "招待する",
+      "example": "I invited two friends to my party."
+    },
+    {
+      "word": "accept",
+      "meaning": "受け入れる",
+      "example": "She accepted my invitation."
+    },
+    {
+      "word": "refuse",
+      "meaning": "断る",
+      "example": "He refused to eat the spicy soup."
+    },
+    {
+      "word": "offer",
+      "meaning": "申し出る、提供する",
+      "example": "My neighbor offered to help us."
+    },
+    {
+      "word": "promise",
+      "meaning": "約束する",
+      "example": "I promised to call her."
+    },
+    {
+      "word": "suggest",
+      "meaning": "提案する",
+      "example": "He suggested a new place for lunch."
+    },
+    {
+      "word": "ask for",
+      "meaning": "〜を求める",
+      "example": "She asked for some advice."
+    },
+    {
+      "word": "explain",
+      "meaning": "説明する",
+      "example": "Can you explain this rule to me?"
+    },
+    {
+      "word": "describe",
+      "meaning": "描写する",
+      "example": "He described his trip to Osaka."
+    },
+    {
+      "word": "compare",
+      "meaning": "比較する",
+      "example": "Let's compare these two pictures."
+    },
+    {
+      "word": "different",
+      "meaning": "異なる",
+      "example": "My idea is different from yours."
+    },
+    {
+      "word": "similar",
+      "meaning": "似ている",
+      "example": "The two bags look similar."
+    },
+    {
+      "word": "better",
+      "meaning": "よりよい",
+      "example": "This seat is better than that one."
+    },
+    {
+      "word": "worse",
+      "meaning": "より悪い",
+      "example": "Today's weather is worse than yesterday's."
+    },
+    {
+      "word": "enough",
+      "meaning": "十分な",
+      "example": "We have enough time to walk there."
+    },
+    {
+      "word": "popular",
+      "meaning": "人気のある",
+      "example": "This song is popular with students."
+    },
+    {
+      "word": "comfortable",
+      "meaning": "快適な",
+      "example": "This chair is more comfortable than mine."
+    },
+    {
+      "word": "dangerous",
+      "meaning": "危険な",
+      "example": "It is dangerous to swim here."
+    },
+    {
+      "word": "crowded",
+      "meaning": "混雑した",
+      "example": "The train was crowded this morning."
+    },
+    {
+      "word": "quiet",
+      "meaning": "静かな",
+      "example": "This room is quieter than ours."
+    },
+    {
+      "word": "instead",
+      "meaning": "その代わりに",
+      "example": "It rained, so we played cards instead."
+    },
+    {
+      "word": "perhaps",
+      "meaning": "ひょっとすると",
+      "example": "Perhaps we can meet on Sunday."
+    },
+    {
+      "word": "during",
+      "meaning": "〜の間に",
+      "example": "I read three books during the break."
+    },
+    {
+      "word": "until",
+      "meaning": "〜まで",
+      "example": "We waited until five."
+    },
+    {
+      "word": "almost",
+      "meaning": "ほとんど、もう少しで",
+      "example": "I almost missed the bus."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "I ___ to join the band.",
+      "hint": "バンドに入ることを決めました。",
+      "answer": "decided"
+    },
+    {
+      "prompt": "She ___ for some advice.",
+      "hint": "彼女は助言を求めました。",
+      "answer": "asked"
+    },
+    {
+      "prompt": "This seat is ___ than that one.",
+      "hint": "この席はあの席より良いです。",
+      "answer": "better"
+    },
+    {
+      "prompt": "The train was ___ this morning.",
+      "hint": "今朝の電車は混雑していました。",
+      "answer": "crowded"
+    },
+    {
+      "prompt": "We waited ___ five.",
+      "hint": "私たちは5時まで待ちました。",
+      "answer": "until"
+    }
+  ]
+}
