@@ -737,7 +737,8 @@ def build_hub_page(items: list):
     cards_html = "\n".join(f'<section class="hub-section" id="{anchor}" aria-labelledby="{anchor}-title">\n'
                            f'  <h2 id="{anchor}-title">{html.escape(title)}</h2>\n'
                            f'  <p>{html.escape(desc)}</p>\n'
-                           f'  <div class="hub-grid">\n{render_cards(group)}\n  </div>\n</section>'
+                           + ('  <p><a href="vocab-toeic-part5.html">TOEIC Part 5 短文穴埋め練習（無料9問・解説付き） →</a></p>\n' if anchor == "category-toeic" else '')
+                           + f'  <div class="hub-grid">\n{render_cards(group)}\n  </div>\n</section>'
                            for anchor, title, desc, group in groups)
 
 
