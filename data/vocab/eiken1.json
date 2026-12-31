@@ -1,0 +1,382 @@
+{
+  "words": [
+    {
+      "word": "abate",
+      "meaning": "弱まる、和らげる",
+      "example": "The strong winds abated shortly before dawn."
+    },
+    {
+      "word": "aberration",
+      "meaning": "逸脱、異常",
+      "example": "The unusual result appeared to be an aberration rather than a trend."
+    },
+    {
+      "word": "abstain",
+      "meaning": "控える、棄権する",
+      "example": "Several members chose to abstain from the vote."
+    },
+    {
+      "word": "acquiesce",
+      "meaning": "不本意ながら同意する",
+      "example": "The board acquiesced to the request after lengthy negotiations."
+    },
+    {
+      "word": "acumen",
+      "meaning": "鋭い判断力",
+      "example": "Her commercial acumen helped the company survive the crisis."
+    },
+    {
+      "word": "admonish",
+      "meaning": "戒める、忠告する",
+      "example": "The editor admonished the writer for citing an unreliable source."
+    },
+    {
+      "word": "alleviate",
+      "meaning": "軽減する",
+      "example": "The new service is intended to alleviate pressure on emergency departments."
+    },
+    {
+      "word": "ambivalence",
+      "meaning": "相反する感情",
+      "example": "His ambivalence about the proposal was evident during the meeting."
+    },
+    {
+      "word": "anomaly",
+      "meaning": "異常、例外",
+      "example": "The software identified an anomaly in the transaction records."
+    },
+    {
+      "word": "antagonize",
+      "meaning": "反感を買う、敵対させる",
+      "example": "The abrupt announcement antagonized local residents."
+    },
+    {
+      "word": "arbitrary",
+      "meaning": "恣意的な、任意の",
+      "example": "The researchers criticized the arbitrary selection of participants."
+    },
+    {
+      "word": "assiduous",
+      "meaning": "勤勉な、丹念な",
+      "example": "Her assiduous review uncovered several overlooked errors."
+    },
+    {
+      "word": "austere",
+      "meaning": "質素な、厳格な",
+      "example": "The monastery was known for its austere buildings."
+    },
+    {
+      "word": "belligerent",
+      "meaning": "好戦的な、けんか腰の",
+      "example": "His belligerent tone made compromise more difficult."
+    },
+    {
+      "word": "bolster",
+      "meaning": "強化する、支える",
+      "example": "The additional evidence bolstered the scientist's argument."
+    },
+    {
+      "word": "candid",
+      "meaning": "率直な",
+      "example": "The committee offered a candid assessment of the failure."
+    },
+    {
+      "word": "capricious",
+      "meaning": "気まぐれな",
+      "example": "Capricious weather made the mountain route unpredictable."
+    },
+    {
+      "word": "circumvent",
+      "meaning": "回避する、うまく避ける",
+      "example": "Some businesses tried to circumvent the regulation through loopholes."
+    },
+    {
+      "word": "coerce",
+      "meaning": "強制する",
+      "example": "The agreement prohibited employers from coercing staff into extra work."
+    },
+    {
+      "word": "cogent",
+      "meaning": "説得力のある",
+      "example": "She gave a cogent explanation for the unexpected results."
+    },
+    {
+      "word": "complacent",
+      "meaning": "現状に満足し油断した",
+      "example": "The team became complacent after several easy victories."
+    },
+    {
+      "word": "conjecture",
+      "meaning": "推測",
+      "example": "Without further evidence, the explanation remains a conjecture."
+    },
+    {
+      "word": "conundrum",
+      "meaning": "難問、難題",
+      "example": "Balancing privacy and public safety presents a conundrum."
+    },
+    {
+      "word": "contentious",
+      "meaning": "論争を呼ぶ",
+      "example": "The proposed tax became a contentious issue in the election."
+    },
+    {
+      "word": "corroborate",
+      "meaning": "裏付ける",
+      "example": "Satellite images corroborated the eyewitness accounts."
+    },
+    {
+      "word": "debunk",
+      "meaning": "誤りを暴く",
+      "example": "The journalist debunked the misleading claim with official records."
+    },
+    {
+      "word": "deference",
+      "meaning": "敬意、服従",
+      "example": "The junior researcher spoke with deference to the experienced professor."
+    },
+    {
+      "word": "deleterious",
+      "meaning": "有害な",
+      "example": "Prolonged exposure to the chemical can have deleterious effects."
+    },
+    {
+      "word": "delineate",
+      "meaning": "明確に示す",
+      "example": "The document delineates the responsibilities of each department."
+    },
+    {
+      "word": "denounce",
+      "meaning": "非難する",
+      "example": "The association denounced the discriminatory practice."
+    },
+    {
+      "word": "detrimental",
+      "meaning": "有害な、不利益な",
+      "example": "Constant interruptions can be detrimental to concentration."
+    },
+    {
+      "word": "didactic",
+      "meaning": "教訓的な、説教調の",
+      "example": "Some readers found the novel's final chapter overly didactic."
+    },
+    {
+      "word": "discrepancy",
+      "meaning": "食い違い、不一致",
+      "example": "The auditor noticed a discrepancy between the two reports."
+    },
+    {
+      "word": "disparate",
+      "meaning": "異質な、ばらばらの",
+      "example": "The study brought together disparate sources of information."
+    },
+    {
+      "word": "disseminate",
+      "meaning": "広める",
+      "example": "The foundation disseminates research findings through public lectures."
+    },
+    {
+      "word": "divulge",
+      "meaning": "漏らす、打ち明ける",
+      "example": "The witness refused to divulge the confidential details."
+    },
+    {
+      "word": "eclectic",
+      "meaning": "多様なものを取り入れた",
+      "example": "The exhibition featured an eclectic collection of modern sculptures."
+    },
+    {
+      "word": "elucidate",
+      "meaning": "明らかにする、解明する",
+      "example": "The diagram elucidates a complex biological process."
+    },
+    {
+      "word": "entrenched",
+      "meaning": "根強い、定着した",
+      "example": "The reform challenged entrenched patterns of inequality."
+    },
+    {
+      "word": "ephemeral",
+      "meaning": "はかない、短命な",
+      "example": "The online campaign generated only ephemeral attention."
+    },
+    {
+      "word": "equivocal",
+      "meaning": "曖昧な、どちらとも取れる",
+      "example": "The minister's equivocal reply satisfied neither side."
+    },
+    {
+      "word": "exacerbate",
+      "meaning": "悪化させる",
+      "example": "A shortage of buses may exacerbate congestion downtown."
+    },
+    {
+      "word": "exonerate",
+      "meaning": "無罪とする、免責する",
+      "example": "The new evidence exonerated the wrongly accused worker."
+    },
+    {
+      "word": "expedient",
+      "meaning": "便宜的な、都合のよい",
+      "example": "The change was politically expedient but scientifically unsound."
+    },
+    {
+      "word": "fallacious",
+      "meaning": "誤った、誤謬のある",
+      "example": "The conclusion depended on a fallacious assumption."
+    },
+    {
+      "word": "fervent",
+      "meaning": "熱烈な",
+      "example": "She was a fervent supporter of the conservation effort."
+    },
+    {
+      "word": "frugal",
+      "meaning": "倹約的な",
+      "example": "The organization adopted a frugal approach to office spending."
+    },
+    {
+      "word": "gratuitous",
+      "meaning": "不必要な、根拠のない",
+      "example": "The review contained several gratuitous insults."
+    },
+    {
+      "word": "impede",
+      "meaning": "妨げる",
+      "example": "Poor ventilation can impede the progress of the drying process."
+    },
+    {
+      "word": "inadvertent",
+      "meaning": "不注意による、意図しない",
+      "example": "An inadvertent omission changed the meaning of the sentence."
+    },
+    {
+      "word": "incongruous",
+      "meaning": "不調和な",
+      "example": "The bright plastic chair looked incongruous in the historic hall."
+    },
+    {
+      "word": "indispensable",
+      "meaning": "不可欠な",
+      "example": "Careful record keeping is indispensable to scientific research."
+    },
+    {
+      "word": "intransigent",
+      "meaning": "妥協しない",
+      "example": "Both negotiating parties remained intransigent throughout the talks."
+    },
+    {
+      "word": "laconic",
+      "meaning": "口数の少ない、簡潔な",
+      "example": "He gave a laconic answer and returned to his work."
+    },
+    {
+      "word": "magnanimous",
+      "meaning": "寛大な",
+      "example": "The winner was magnanimous toward her defeated opponent."
+    },
+    {
+      "word": "meticulous",
+      "meaning": "細心の、綿密な",
+      "example": "The restoration required meticulous attention to detail."
+    },
+    {
+      "word": "obfuscate",
+      "meaning": "分かりにくくする",
+      "example": "Unnecessary technical terms may obfuscate the main point."
+    },
+    {
+      "word": "perfunctory",
+      "meaning": "形式的な、なおざりの",
+      "example": "The inspector gave the equipment only a perfunctory examination."
+    },
+    {
+      "word": "plausible",
+      "meaning": "もっともらしい",
+      "example": "The team developed a plausible explanation for the decline."
+    },
+    {
+      "word": "prudence",
+      "meaning": "慎重さ、思慮分別",
+      "example": "The uncertain forecast called for prudence when planning the budget."
+    },
+    {
+      "word": "recalcitrant",
+      "meaning": "反抗的な、扱いにくい",
+      "example": "The committee struggled to persuade a recalcitrant member."
+    },
+    {
+      "word": "reconcile",
+      "meaning": "調和させる、和解させる",
+      "example": "The accountant reconciled the two sets of financial records."
+    }
+  ],
+  "context_questions": [
+    {
+      "prompt": "The independent records helped ___ the witness's account of the event.",
+      "choices": [
+        "obfuscate",
+        "corroborate",
+        "divulge",
+        "impede"
+      ],
+      "answer": "corroborate",
+      "explanation": "corroborate は別の証拠で証言や主張を裏付けることです。"
+    },
+    {
+      "prompt": "Rather than calming the debate, the careless remark made both sides angrier and threatened to ___ tensions.",
+      "choices": [
+        "alleviate",
+        "delineate",
+        "exacerbate",
+        "exonerate"
+      ],
+      "answer": "exacerbate",
+      "explanation": "exacerbate は問題や緊張を悪化させる意味です。"
+    },
+    {
+      "prompt": "The researchers took a ___ approach, checking every entry against the original records.",
+      "choices": [
+        "perfunctory",
+        "capricious",
+        "belligerent",
+        "meticulous"
+      ],
+      "answer": "meticulous",
+      "explanation": "meticulous は細部まで注意深いこと。全項目を照合する作業に合います。"
+    },
+    {
+      "prompt": "The board's reply was so ___ that neither group could tell whether its request had been accepted.",
+      "choices": [
+        "equivocal",
+        "cogent",
+        "fervent",
+        "frugal"
+      ],
+      "answer": "equivocal",
+      "explanation": "equivocal は二通り以上に解釈できる曖昧さを表します。"
+    },
+    {
+      "prompt": "A ___ inspection lasting only a few seconds failed to reveal the cracks.",
+      "choices": [
+        "meticulous",
+        "perfunctory",
+        "assiduous",
+        "magnanimous"
+      ],
+      "answer": "perfunctory",
+      "explanation": "perfunctory は形式だけで熱意や注意を欠く様子。短時間の検査に合います。"
+    },
+    {
+      "prompt": "The investigation found that the employee had not committed the offense, and the new evidence served to ___ her.",
+      "choices": [
+        "denounce",
+        "antagonize",
+        "exonerate",
+        "admonish"
+      ],
+      "answer": "exonerate",
+      "explanation": "exonerate は罪や責任がないことを明らかにして免責する意味です。"
+    }
+  ]
+}
