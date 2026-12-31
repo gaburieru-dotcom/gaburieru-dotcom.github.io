@@ -272,6 +272,68 @@
     detail[id] = {meaning:entry.definition, structure:`<p><strong>見分け方：</strong>${entry.distinction}</p>`, contrast:`関連する文法項目を参照し、文中でこの用語がどの要素を指すか確認します。`, mistake:`<strong>用語は訳語だけで覚えない：</strong>例文の中で、どの語句がその役割を担うかを確認します。`, reading:`<p><strong>学習の使い方：</strong>本文でこの用語を見つけたら、ここへ戻って定義・例・関連項目を往復してください。</p>`, examples:[entry.example]};
   });
   const translations = {
+    "A researcher proposed a new method.":"ある研究者が新しい方法を提案した。",
+    "The method reduced the cost of production.":"その方法は生産コストを削減した。",
+    "The manager kept the meeting short.":"管理者は会議を短く済ませた。",
+    "The lecture was interesting, but the students were tired.":"講義は面白かったが、学生たちは疲れていた。",
+    "She almost finished the report.":"彼女は報告書をほぼ仕上げた。",
+    "Fortunately, the train arrived on time.":"幸い、電車は時間どおりに到着した。",
+    "She stopped talking when the meeting began.":"会議が始まると、彼女は話すのをやめた。",
+    "She stopped to talk to a customer.":"彼女は顧客と話すために立ち止まった。",
+    "We discussed the proposal in detail.":"私たちはその提案について詳しく議論した。",
+    "The train arrived at the station on time.":"電車は時間どおりに駅に到着した。",
+    "The committee elected her president.":"委員会は彼女を会長に選んだ。",
+    "The sky became dark before the storm.":"嵐の前に空が暗くなった。",
+    "Water boils at 100 degrees Celsius.":"水は摂氏100度で沸騰する。",
+    "The conference starts at nine tomorrow.":"明日の会議は9時に始まる。",
+    "Prices are rising quickly this year.":"今年は物価が急速に上昇している。",
+    "I was cooking when the phone rang.":"電話が鳴ったとき、私は料理をしていた。",
+    "You must wear a helmet in this area.":"この区域ではヘルメットを着用しなければならない。",
+    "She may have missed the train.":"彼女は電車に乗り遅れたのかもしれない。",
+    "The growing market attracts investors.":"成長している市場は投資家を引きつける。",
+    "The documents submitted yesterday are being reviewed.":"昨日提出された書類は現在審査中だ。",
+    "Walking to work, I saw John.":"歩いて出勤する途中、ジョンを見かけた。",
+    "Based on the report, we changed the plan.":"報告書に基づいて、私たちは計画を変更した。",
+    "Although it was late, we continued the discussion.":"遅い時間だったが、私たちは議論を続けた。",
+    "We stayed inside because it was raining.":"雨が降っていたので、私たちは屋内にいた。",
+    "This method is more efficient than the old one.":"この方法は以前の方法より効率がよい。",
+    "The more carefully you read, the fewer mistakes you make.":"注意深く読めば読むほど、間違いは少なくなる。",
+    "Why did the client cancel the order?":"なぜ顧客は注文を取り消したのですか。",
+    "Who sent this email?":"誰がこのメールを送ったのですか。",
+    "She said that she was busy.":"彼女は忙しいと言った。",
+    "He asked whether I was ready.":"彼は私の準備ができているか尋ねた。",
+    "They suggested that he take a break.":"彼らは彼に休憩を取るよう提案した。",
+    "It is essential that every member be informed.":"全員に知らせることが不可欠だ。",
+    "Never have I seen such a view.":"私はこのような景色を見たことがない。",
+    "It was Ken that called me.":"私に電話したのはケンだった。",
+    "I need some information about the course.":"その講座についての情報がいくらか必要です。",
+    "A student asked a question, and the teacher answered it.":"ある学生が質問し、その先生がそれに答えた。",
+    "Only a few students understood the rule.":"その規則を理解した生徒はほんの少数だった。",
+    "There is little time left.":"残り時間はほとんどない。",
+    "The list of required documents is online.":"必要書類の一覧はオンラインにある。",
+    "A number of employees are working remotely.":"多くの従業員がリモートで働いている。",
+    "She studied hard to pass the exam.":"彼女は試験に合格するために一生懸命勉強した。",
+    "I have several emails to answer.":"私は返信すべきメールをいくつか抱えている。",
+    "What she said surprised everyone.":"彼女が言ったことは皆を驚かせた。",
+    "I am not sure whether the plan will work.":"その計画がうまくいくか確信がない。",
+    "When the meeting ends, I will call you.":"会議が終わったら、あなたに電話します。",
+    "Although the task was difficult, the team finished it.":"その課題は難しかったが、チームはそれを終えた。",
+    "Only after the meeting did I understand the problem.":"会議の後になって初めて、私はその問題を理解した。",
+    "It was the final question that caused the problem.":"問題を引き起こしたのは最後の質問だった。",
+    "We put off the meeting because of the storm.":"嵐のため、私たちは会議を延期した。",
+    "The result depends on how carefully you check the data.":"結果はあなたがどれだけ注意深くデータを確認するかにかかっている。",
+    "The three books are mine.":"その3冊の本は私のものです。",
+    "The book on the desk is mine.":"机の上にある本は私のものです。",
+    "What she said surprised me.":"彼女が言ったことは私を驚かせた。",
+    "They gave me a gift.":"彼らは私に贈り物をくれた。",
+    "They found the room empty.":"彼らは部屋が空だと分かった。",
+    "because the train was late":"電車が遅れたので",
+    "The person who called me":"私に電話した人",
+    "The team has completed the report.":"チームは報告書を完成させた。",
+    "She worked yesterday.":"彼女は昨日働いた。",
+    "She has been working since morning.":"彼女は朝からずっと働いている。",
+    "Please look up the word.":"その単語を調べてください。",
+    "We made a decision quickly.":"私たちはすぐに決断した。",
     'We signed the contract on Monday.':'私たちは月曜日に契約書へ署名した。',
     'Did you see the email I sent?':'私が送ったメールを見ましたか。',
     'I have already sent the invoice.':'私はすでに請求書を送った。',
@@ -359,7 +421,7 @@
   function resetQuiz(topic, previousAnswer = '') { const q = pickQuiz(topic, previousAnswer); quizState = {...q, selected:[], poolWords:shuffle(q.answer), message:'', status:''}; renderQuiz(); }
   function restartCurrentQuiz() { quizState = {...quizState, selected:[], poolWords:shuffle(quizState.answer), message:'', status:''}; renderQuiz(); }
   function chooseToken(index) { if (!quizState || quizState.status === 'success') return; const word = quizState.poolWords[index], expected = quizState.answer[quizState.selected.length]; if (word !== expected) { quizState.message = `「${word}」は次の語ではありません。日本語訳と空欄の位置を見直してください。`; quizState.status = 'error'; renderQuiz(); return; } quizState.selected.push(word); quizState.poolWords.splice(index, 1); if (quizState.selected.length === quizState.answer.length) { quizState.message = '正解です！英文を完成できました。'; quizState.status = 'success'; } else { quizState.message = '正解です。次の語を選びましょう。'; quizState.status = ''; } renderQuiz(); }
-  function articleHtml(id){ const t=topics[id], d=detail[id], backlinks=keys.filter(key=>topics[key].related.includes(id)), canPractice=quizzes.some(quiz=>quiz.topic===id); const examples=d?.examples || [t.example]; return `<div class="breadcrumb"><a href="/anki-musou.html">暗記無双</a> / <a href="/english-grammar.html">英文法Wiki</a> / ${t.category}</div><h1>${t.title}</h1><p class="lead">${wikiText(t.lead)}</p><div class="note"><strong>まずここを押さえる</strong><br>${wikiText(t.point)}</div><h2>形</h2><div class="formula">${escapeHtml(t.pattern)}</div>${d?`<h2>意味と使い分け</h2><p>${wikiHTML(d.meaning)}</p>${d.structure ? `<h2>構文を読む手順</h2><section class="textbook-note">${wikiHTML(d.structure)}</section>` : ''}<div class="article-grid"><section><h3>似た形との違い</h3><p>${wikiHTML(d.contrast)}</p></section><section><h3>よくある誤り</h3><div class="mistake">${wikiHTML(d.mistake)}</div></section></div>${d.reading ? `<h2>読解・英作文での判断</h2><section class="textbook-note">${wikiHTML(d.reading)}</section>` : ''}`:''}<h2>例文で確認する</h2>${examples.map(x=>`<div class="example"><strong>${escapeHtml(x[0])}</strong><span>訳：${escapeHtml(x[2] || translations[x[0]] || x[1])}</span>${d ? `<small>確認：${wikiText(x[2] || x[1])}</small>` : ''}</div>`).join('')}<h2>関連する文法</h2><div class="related">${t.related.map(link).join('')}</div>${backlinks.length?`<h2>この項目を参照しているページ</h2><div class="related">${backlinks.map(link).join('')}</div>`:''}${canPractice ? quizMarkup() : `<section class="textbook-note"><p><strong>用語を定着させる：</strong>この用語が使われている関連項目へ進み、例文の中で役割を確認してください。</p></section>`}<h2>暗記無双で練習する</h2><p>Bookモードの詳細解説では、この項目が使われている文にリンクが表示されます。例文を単語帳に保存し、語順並び替えと復習に使ってください。</p><a class="wiki-link" href="/anki-musou.html">暗記無双の使い方を見る →</a>`;  }
+  function articleHtml(id){ const t=topics[id], d=detail[id], backlinks=keys.filter(key=>topics[key].related.includes(id)), canPractice=quizzes.some(quiz=>quiz.topic===id); const examples=d?.examples || [t.example]; return `<div class="breadcrumb"><a href="/anki-musou.html">暗記無双</a> / <a href="/english-grammar.html">英文法Wiki</a> / ${t.category}</div><h1>${t.title}</h1><p class="lead">${wikiText(t.lead)}</p><div class="note"><strong>まずここを押さえる</strong><br>${wikiText(t.point)}</div><h2>形</h2><div class="formula">${escapeHtml(t.pattern)}</div>${d?`<h2>意味と使い分け</h2><p>${wikiHTML(d.meaning)}</p>${d.structure ? `<h2>構文を読む手順</h2><section class="textbook-note">${wikiHTML(d.structure)}</section>` : ''}<div class="article-grid"><section><h3>似た形との違い</h3><p>${wikiHTML(d.contrast)}</p></section><section><h3>よくある誤り</h3><div class="mistake">${wikiHTML(d.mistake)}</div></section></div>${d.reading ? `<h2>読解・英作文での判断</h2><section class="textbook-note">${wikiHTML(d.reading)}</section>` : ''}`:''}<h2>例文で確認する</h2>${examples.map(x=>`<div class="example"><strong>${escapeHtml(x[0])}</strong>${(x[2] || translations[x[0]] || (!d ? x[1] : '')) ? `<span>訳：${escapeHtml(x[2] || translations[x[0]] || x[1])}</span>` : ''}${d ? `<small>確認：${wikiText(x[1])}</small>` : ''}</div>`).join('')}<h2>関連する文法</h2><div class="related">${t.related.map(link).join('')}</div>${backlinks.length?`<h2>この項目を参照しているページ</h2><div class="related">${backlinks.map(link).join('')}</div>`:''}${canPractice ? quizMarkup() : `<section class="textbook-note"><p><strong>用語を定着させる：</strong>この用語が使われている関連項目へ進み、例文の中で役割を確認してください。</p></section>`}<h2>暗記無双で練習する</h2><p>Bookモードの詳細解説では、この項目が使われている文にリンクが表示されます。例文を単語帳に保存し、語順並び替えと復習に使ってください。</p><a class="wiki-link" href="/anki-musou.html">暗記無双の使い方を見る →</a>`;  }
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {topics, topicList, articleHtml, escapeHtml};
@@ -375,5 +437,5 @@
       list.innerHTML = topicList(id, event.target.value);
     });
     if (document.getElementById('quiz-pool')) resetQuiz(id);
-    article.addEventListener('click', event => { const token = event.target.closest('[data-quiz-token]'); const action = event.target.closest('[data-quiz-action]'); if (token) chooseToken(Number(token.dataset.quizToken)); if (action && quizState) { if (action.dataset.quizAction === 'undo' && quizState.selected.length) { quizState.poolWords.push(quizState.selected.pop()); quizState.message = ''; quizState.status = ''; renderQuiz(); } if (action.dataset.quizAction === 'restart') restartCurrentQuiz(); if (action.dataset.quizAction === 'next') resetQuiz(current(), quizState.answer.join(' ')); } });
+    article.addEventListener('click', event => { const token = event.target.closest('[data-quiz-token]'); const action = event.target.closest('[data-quiz-action]'); if (token) chooseToken(Number(token.dataset.quizToken)); if (action && quizState) { if (action.dataset.quizAction === 'undo' && quizState.selected.length) { quizState.poolWords.push(quizState.selected.pop()); quizState.message = ''; quizState.status = ''; renderQuiz(); } if (action.dataset.quizAction === 'restart') restartCurrentQuiz(); if (action.dataset.quizAction === 'next') resetQuiz(id, quizState.answer.join(' ')); } });
   }
