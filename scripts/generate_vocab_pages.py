@@ -241,12 +241,32 @@ PAGES = [
      'slug': 'vocab-junior-high-3.html',
      'summary': '経験を伝える、物の作り方を説明する、社会や環境について意見と根拠を述べる場面を練習します。現在完了・受け身・関係詞を含む短い英文で文脈を確認しましょう。中3・高校入試前の自主学習用であり、公式の必須語一覧や出題範囲ではありません。',
      'title': '中学3年生向け 英単語一覧（無料・例文・音声・穴埋め）'},
+    {'badge': '英検準1級・社会と科学',
+     'custom': True,
+     'desc': '英検準1級を目指す方向けの社会・環境・科学・政策の英単語を独自例文、音声、赤シート、文脈4択で練習。公式単語一覧ではありません。',
+     'json_file': 'eiken_pre1.json',
+     'keywords': '英検準1級向け 英単語, 英単語一覧, 例文, 語彙問題, 暗記無双',
+     'share_id': None,
+     'short_title': '英検準1級向け 英単語',
+     'slug': 'vocab-eiken-pre1.html',
+     'summary': '社会や科学、政策、研究に関する英文の読み取りを練習します。動詞と名詞の組み合わせに注意し、文脈から意味を選びましょう。英検準1級の公式単語一覧・出題範囲ではなく、独自の自主学習教材です。',
+     'title': '英検準1級向け 英単語一覧（無料・例文・文脈4択）'},
+    {'badge': '英検1級・抽象語と精密な語義',
+     'custom': True,
+     'desc': '英検1級を目指す方向けの批評・政策・学術的な上級英単語を独自例文、音声、赤シート、文脈4択で練習する無料一覧。公式頻出語ではありません。',
+     'json_file': 'eiken1.json',
+     'keywords': '英検1級向け 英単語, 英単語一覧, 例文, 語彙問題, 暗記無双',
+     'share_id': None,
+     'short_title': '英検1級向け 英単語',
+     'slug': 'vocab-eiken1.html',
+     'summary': '抽象的な議論、批判、政策評価、文章のニュアンスを読むための上級語彙を選びました。似た語の意味の違いをオリジナル例文で練習します。英検1級の公式出題範囲・頻出語一覧ではなく、独自の自主学習教材です。',
+     'title': '英検1級向け 英単語一覧（無料・例文・文脈4択）'},
 ]
 
 HUB_GROUPS = [('category-eiken',
   '英検：級別の英単語',
   '基礎から社会的なテーマまで、受験する級に合わせて選べます。各リストは独自の自主学習教材で、公式出題範囲・頻出語一覧ではありません。',
-  ['vocab-eiken5.html', 'vocab-eiken4.html', 'vocab-eiken3.html', 'vocab-eiken-pre2.html', 'vocab-eiken-pre2plus.html', 'vocab-eiken2.html']),
+  ['vocab-eiken5.html', 'vocab-eiken4.html', 'vocab-eiken3.html', 'vocab-eiken-pre2.html', 'vocab-eiken-pre2plus.html', 'vocab-eiken2.html', 'vocab-eiken-pre1.html', 'vocab-eiken1.html']),
  ('category-school', '小学生・中学・高校・大学受験', '小学生・中学各学年の自主学習や、全学年の総復習、高校・大学受験に。', ['vocab-elementary.html', 'vocab-junior-high-1.html', 'vocab-junior-high-2.html', 'vocab-junior-high-3.html', 'vocab-junior-high.html', 'vocab-high-school.html']),
  ('category-toeic',
   'TOEIC：目標スコア別',
@@ -391,6 +411,17 @@ def build_detail_page(cfg: dict) -> dict:
             for q in practice
         )
         practice_html = f'<section class="panel" aria-labelledby="context-practice"><h2 id="context-practice" style="font-size:17px;margin:0 0 6px;">例文の穴埋め練習（{len(practice)}問）</h2><p style="margin:0 0 12px;font-size:14px;">日本語のヒントを見て、空欄に入る語を考えましょう。必要に応じて動詞の形も変えます。タップすると例文の答えを確認できます。</p>{drills}</section>'
+    # Original context questions: an explicit answer reveal; study use, not an official exam.
+    context_questions = data.get("context_questions", [])
+    context_html = ""
+    if context_questions:
+        questions = []
+        for n, q in enumerate(context_questions, 1):
+            choices = "".join(f'<li lang="en">{html.escape(c)}</li>' for c in q["choices"])
+            correct = html.escape(q["prompt"].replace("___", q["answer"]))
+            explanation = html.escape(q["explanation"])
+            questions.append(f'<div style="border-top:1px solid #e2e8f0;padding:14px 0;"><strong lang="en">Q{n}. {html.escape(q["prompt"])}</strong><ol type="A" style="margin:8px 0 12px;padding-left:28px;">{choices}</ol><details><summary style="cursor:pointer;font-weight:700;color:#4338ca;">答え・解説を確認</summary><p lang="en" style="color:#4338ca;font-weight:700;margin:8px 0;">{correct}</p><p style="margin:0;">{explanation}</p></details></div>')
+        context_html = f'<section class="panel" aria-labelledby="context-choices"><h2 id="context-choices" style="font-size:17px;margin:0 0 6px;">文脈4択の練習（{len(context_questions)}問）</h2><p style="font-size:14px;margin:0 0 12px;">空欄に入る最も自然な語を選び、答えと日本語の解説を確認してください。独自の練習問題であり、実際の英検の問題ではありません。</p>{"".join(questions)}</section>'
     grade_links = ''
     if cfg['slug'] in ('vocab-junior-high.html', 'vocab-eiken3.html'):
         grade_links = '<section class="panel" aria-labelledby="grade-review"><h2 id="grade-review" style="font-size:17px;margin:0 0 8px;">学年別の英単語・例文練習</h2><p style="font-size:14px;">目的に合わせて、一覧と文脈の穴埋め問題で復習できます。</p><div class="controls"><a class="pill-btn" href="vocab-junior-high-1.html">中学1年生向け</a><a class="pill-btn" href="vocab-junior-high-2.html">中学2年生向け</a><a class="pill-btn" href="vocab-junior-high-3.html">中学3年生向け</a></div></section>'
@@ -461,6 +492,7 @@ def build_detail_page(cfg: dict) -> dict:
     </section>
 
     {practice_html}
+    {context_html}
 
     <section class="panel">
       <div class="controls">
@@ -715,7 +747,7 @@ def build_hub_page(items: list):
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>無料英単語一覧｜英検・TOEIC・小学生・中学・高校・日常英会話 | 暗記無双</title>
-  <meta name="description" content="英検5級〜2級（準2級プラスを含む）の自主学習、TOEIC、小学生、中学1・2・3年生、高校・大学受験、接続詞、不規則動詞、英文メールなどの無料英単語一覧。ブラウザで音声・赤シート・4択テストを試し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
+  <meta name="description" content="英検5級〜1級（準2級プラスを含む）の自主学習、TOEIC、小学生、中学1・2・3年生、高校・大学受験、接続詞、不規則動詞、英文メールなどの無料英単語一覧。ブラウザで音声・赤シート・4択テストを試し、選んだ単語をiPhoneアプリ「暗記無双」に取り込めます。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="{canonical}" />
   <link rel="icon" type="image/png" href="anki_musou_icon.png" />

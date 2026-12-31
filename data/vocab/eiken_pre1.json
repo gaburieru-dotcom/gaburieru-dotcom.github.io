@@ -1,0 +1,382 @@
+{
+  "words": [
+    {
+      "word": "allocate",
+      "meaning": "配分する",
+      "example": "The council will allocate more funds to public transport."
+    },
+    {
+      "word": "implement",
+      "meaning": "実施する",
+      "example": "The school implemented a new attendance policy."
+    },
+    {
+      "word": "regulate",
+      "meaning": "規制する",
+      "example": "The law regulates how companies handle waste."
+    },
+    {
+      "word": "enforce",
+      "meaning": "施行する、徹底する",
+      "example": "Local officials enforce rules on river pollution."
+    },
+    {
+      "word": "subsidy",
+      "meaning": "補助金",
+      "example": "The city offers a subsidy for home insulation."
+    },
+    {
+      "word": "incentive",
+      "meaning": "動機づけ、奨励策",
+      "example": "A small tax incentive encouraged people to cycle."
+    },
+    {
+      "word": "infrastructure",
+      "meaning": "社会基盤、インフラ",
+      "example": "The storm damaged the town's infrastructure."
+    },
+    {
+      "word": "legislation",
+      "meaning": "法律、立法",
+      "example": "New legislation aims to reduce packaging waste."
+    },
+    {
+      "word": "initiative",
+      "meaning": "新しい取り組み、主導権",
+      "example": "The library launched an initiative to support adult learners."
+    },
+    {
+      "word": "advocate",
+      "meaning": "提唱する、支持する",
+      "example": "Several doctors advocate more outdoor activities for children."
+    },
+    {
+      "word": "evaluate",
+      "meaning": "評価する",
+      "example": "Researchers evaluate the effects of the new treatment."
+    },
+    {
+      "word": "assess",
+      "meaning": "査定する、評価する",
+      "example": "Engineers assessed the safety of the old bridge."
+    },
+    {
+      "word": "interpret",
+      "meaning": "解釈する",
+      "example": "The two experts interpreted the results differently."
+    },
+    {
+      "word": "establish",
+      "meaning": "確立する",
+      "example": "The study established a link between sleep and attention."
+    },
+    {
+      "word": "reliable",
+      "meaning": "信頼できる",
+      "example": "The team needs reliable data before making a decision."
+    },
+    {
+      "word": "evident",
+      "meaning": "明らかな",
+      "example": "The improvement was evident after three months."
+    },
+    {
+      "word": "substantial",
+      "meaning": "かなりの、実質的な",
+      "example": "The project requires a substantial investment."
+    },
+    {
+      "word": "significant",
+      "meaning": "重要な、かなりの",
+      "example": "The new process led to a significant reduction in waste."
+    },
+    {
+      "word": "consequence",
+      "meaning": "結果、影響",
+      "example": "One consequence of the closure was a longer commute."
+    },
+    {
+      "word": "implication",
+      "meaning": "含意、影響",
+      "example": "The discovery has important implications for medicine."
+    },
+    {
+      "word": "sustainable",
+      "meaning": "持続可能な",
+      "example": "The company is searching for sustainable packaging."
+    },
+    {
+      "word": "renewable",
+      "meaning": "再生可能な",
+      "example": "The village uses renewable energy to heat the school."
+    },
+    {
+      "word": "conservation",
+      "meaning": "保全、保護",
+      "example": "The park promotes the conservation of local wildlife."
+    },
+    {
+      "word": "emission",
+      "meaning": "排出、排出物",
+      "example": "The factory reduced its carbon emissions last year."
+    },
+    {
+      "word": "contaminate",
+      "meaning": "汚染する",
+      "example": "Heavy rain can contaminate wells near farmland."
+    },
+    {
+      "word": "deplete",
+      "meaning": "使い果たす、減少させる",
+      "example": "Overfishing may deplete stocks of certain species."
+    },
+    {
+      "word": "restore",
+      "meaning": "回復させる",
+      "example": "Volunteers worked to restore the damaged wetland."
+    },
+    {
+      "word": "adapt",
+      "meaning": "適応する、適応させる",
+      "example": "Farmers must adapt to changing rainfall patterns."
+    },
+    {
+      "word": "mitigate",
+      "meaning": "軽減する",
+      "example": "Planting trees can mitigate the effects of extreme heat."
+    },
+    {
+      "word": "vulnerable",
+      "meaning": "弱い、影響を受けやすい",
+      "example": "Elderly residents are particularly vulnerable to heat waves."
+    },
+    {
+      "word": "resilient",
+      "meaning": "回復力のある",
+      "example": "The community built a more resilient power network."
+    },
+    {
+      "word": "scarcity",
+      "meaning": "不足、希少性",
+      "example": "Water scarcity forced the town to limit outdoor use."
+    },
+    {
+      "word": "abundant",
+      "meaning": "豊富な",
+      "example": "The region has abundant sunlight in summer."
+    },
+    {
+      "word": "displacement",
+      "meaning": "移動、立ち退き",
+      "example": "Flooding caused the displacement of hundreds of residents."
+    },
+    {
+      "word": "population",
+      "meaning": "人口、個体群",
+      "example": "The population of sea turtles has slowly increased."
+    },
+    {
+      "word": "diversity",
+      "meaning": "多様性",
+      "example": "A wide diversity of plant species grows in the valley."
+    },
+    {
+      "word": "emerge",
+      "meaning": "現れる",
+      "example": "New problems emerged during the pilot program."
+    },
+    {
+      "word": "accelerate",
+      "meaning": "加速する",
+      "example": "Better roads could accelerate the delivery of supplies."
+    },
+    {
+      "word": "innovation",
+      "meaning": "革新、新技術",
+      "example": "The lab's latest innovation saves both time and energy."
+    },
+    {
+      "word": "efficient",
+      "meaning": "効率的な",
+      "example": "The new heating system is much more efficient."
+    },
+    {
+      "word": "facilitate",
+      "meaning": "促進する、容易にする",
+      "example": "Clear signs facilitate access to the public building."
+    },
+    {
+      "word": "integrate",
+      "meaning": "統合する",
+      "example": "The hospital integrated its appointment systems."
+    },
+    {
+      "word": "detect",
+      "meaning": "検出する",
+      "example": "The sensor can detect tiny changes in temperature."
+    },
+    {
+      "word": "analyze",
+      "meaning": "分析する",
+      "example": "The team analyzed samples from several rivers."
+    },
+    {
+      "word": "expose",
+      "meaning": "さらす、明らかにする",
+      "example": "The report exposed weaknesses in the inspection system."
+    },
+    {
+      "word": "verify",
+      "meaning": "検証する",
+      "example": "A second experiment helped verify the finding."
+    },
+    {
+      "word": "derive",
+      "meaning": "得る、由来する",
+      "example": "The material is derived from plant fibers."
+    },
+    {
+      "word": "contribute",
+      "meaning": "貢献する、要因となる",
+      "example": "Better lighting contributes to safer streets."
+    },
+    {
+      "word": "collaborate",
+      "meaning": "協力する",
+      "example": "Universities collaborate on research projects across borders."
+    },
+    {
+      "word": "negotiate",
+      "meaning": "交渉する",
+      "example": "The union negotiated better working conditions."
+    },
+    {
+      "word": "consensus",
+      "meaning": "合意、総意",
+      "example": "The panel reached a consensus on the proposal."
+    },
+    {
+      "word": "transparent",
+      "meaning": "透明な、明快な",
+      "example": "A transparent process helps maintain public trust."
+    },
+    {
+      "word": "equity",
+      "meaning": "公平性",
+      "example": "The program aims to improve equity in access to education."
+    },
+    {
+      "word": "accessibility",
+      "meaning": "利用しやすさ、アクセス可能性",
+      "example": "The station renovation improved accessibility for passengers."
+    },
+    {
+      "word": "accountability",
+      "meaning": "説明責任",
+      "example": "Independent audits increase accountability in public agencies."
+    },
+    {
+      "word": "coherent",
+      "meaning": "一貫性のある",
+      "example": "The speaker presented a coherent argument."
+    },
+    {
+      "word": "priority",
+      "meaning": "優先事項",
+      "example": "Improving drinking water quality is the council's top priority."
+    },
+    {
+      "word": "feasible",
+      "meaning": "実行可能な",
+      "example": "The engineers proposed a feasible solution."
+    },
+    {
+      "word": "beneficial",
+      "meaning": "有益な",
+      "example": "Regular exercise is beneficial to mental health."
+    },
+    {
+      "word": "adverse",
+      "meaning": "好ましくない、有害な",
+      "example": "The drug may cause adverse effects in some patients."
+    },
+    {
+      "word": "constraint",
+      "meaning": "制約",
+      "example": "Budget constraints delayed construction."
+    },
+    {
+      "word": "trade-off",
+      "meaning": "相反する利点の調整",
+      "example": "The plan involves a trade-off between speed and cost."
+    }
+  ],
+  "context_questions": [
+    {
+      "prompt": "The new timetable will ___ more staff to the busy evening shift.",
+      "choices": [
+        "allocate",
+        "detect",
+        "contaminate",
+        "derive"
+      ],
+      "answer": "allocate",
+      "explanation": "allocate は「配分する」。人員を特定の勤務時間帯に割り当てる文脈です。"
+    },
+    {
+      "prompt": "The town installed shaded shelters to ___ the impact of extreme heat on pedestrians.",
+      "choices": [
+        "enforce",
+        "mitigate",
+        "interpret",
+        "negotiate"
+      ],
+      "answer": "mitigate",
+      "explanation": "mitigate は悪影響やリスクを軽減するという意味です。"
+    },
+    {
+      "prompt": "After two days of discussion, the panel finally reached a ___ on the safety guidelines.",
+      "choices": [
+        "scarcity",
+        "emission",
+        "consensus",
+        "subsidy"
+      ],
+      "answer": "consensus",
+      "explanation": "reach a consensus は「合意に達する」という組み合わせです。"
+    },
+    {
+      "prompt": "The river may be unsafe to drink from because waste can ___ the water.",
+      "choices": [
+        "restore",
+        "assess",
+        "accelerate",
+        "contaminate"
+      ],
+      "answer": "contaminate",
+      "explanation": "contaminate は「汚染する」。廃棄物と飲み水の文脈に合います。"
+    },
+    {
+      "prompt": "The proposal seemed promising, but the committee had to check whether it was financially ___.",
+      "choices": [
+        "feasible",
+        "vulnerable",
+        "abundant",
+        "adverse"
+      ],
+      "answer": "feasible",
+      "explanation": "feasible は「実行可能な」。financially feasible で資金面で実現可能という意味です。"
+    },
+    {
+      "prompt": "The city published detailed spending records to increase public ___.",
+      "choices": [
+        "innovation",
+        "accountability",
+        "displacement",
+        "conservation"
+      ],
+      "answer": "accountability",
+      "explanation": "accountability は「説明責任」。支出の公開によって責任の所在を明確にする文脈です。"
+    }
+  ]
+}
