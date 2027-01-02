@@ -300,5 +300,79 @@
       "meaning": "〜の間に",
       "example": "It snowed during the night."
     }
+  ],
+  "context_questions": [
+    {
+      "prompt": "My bike has a broken chain. Can you ___ it before school tomorrow?",
+      "choices": [
+        "collect",
+        "repair",
+        "invite",
+        "receive"
+      ],
+      "answer": "repair",
+      "translation": "自転車のチェーンが壊れています。明日の登校前に修理してくれますか。",
+      "explanation": "repair は「修理する」。broken chain（壊れたチェーン）が手がかりです。"
+    },
+    {
+      "prompt": "After the school festival, we will ___ the empty bottles from each classroom and take them to the recycling station.",
+      "choices": [
+        "protect",
+        "explain",
+        "believe",
+        "collect"
+      ],
+      "answer": "collect",
+      "translation": "文化祭のあと、各教室の空きボトルを集めてリサイクル回収所へ持っていきます。",
+      "explanation": "collect は「集める」。from each classroom（各教室から）が手がかりです。"
+    },
+    {
+      "prompt": "I don’t know why the gym is closed. Can you ___ the reason to me?",
+      "choices": [
+        "explain",
+        "join",
+        "prepare",
+        "avoid"
+      ],
+      "answer": "explain",
+      "translation": "体育館が閉まっている理由が分かりません。その理由を私に説明してくれますか。",
+      "explanation": "explain は「説明する」。explain the reason to me で「私に理由を説明する」です。"
+    },
+    {
+      "prompt": "Our class wants to ___ the amount of trash we make. We will use the same lunch boxes every day.",
+      "choices": [
+        "receive",
+        "introduce",
+        "reduce",
+        "invite"
+      ],
+      "answer": "reduce",
+      "translation": "私たちのクラスは出すごみの量を減らしたいと思っています。毎日同じ弁当箱を使うつもりです。",
+      "explanation": "reduce は「減らす」。使い捨てではなく同じ弁当箱を使う、という後半が手がかりです。"
+    },
+    {
+      "prompt": "At the museum, we learned about the ___ of another country, including its traditional music and festivals.",
+      "choices": [
+        "culture",
+        "solution",
+        "energy",
+        "reason"
+      ],
+      "answer": "culture",
+      "translation": "博物館で、伝統音楽や祭りなどを含む別の国の文化について学びました。",
+      "explanation": "culture は「文化」。traditional music（伝統音楽）や festivals（祭り）は文化の例です。"
+    },
+    {
+      "prompt": "It is ___ to bring your ticket. You cannot enter the hall without it.",
+      "choices": [
+        "similar",
+        "dangerous",
+        "different",
+        "necessary"
+      ],
+      "answer": "necessary",
+      "translation": "チケットを持ってくる必要があります。それがないと会場には入れません。",
+      "explanation": "necessary は「必要な」。without it（それがなければ）入れないので、必ず必要だと分かります。"
+    }
   ]
 }
