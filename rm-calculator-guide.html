@@ -52,7 +52,7 @@
   },
   "inLanguage": "ja",
   "datePublished": "2026-06-16",
-  "dateModified": "2027-01-01"
+  "dateModified": "2027-01-02"
 }</script>
   
   <!-- OGP Meta Tags -->
@@ -531,12 +531,12 @@
     
     <!-- Interactive Calculator Widget -->
     <div id="calculator" class="calculator-container" style="background: var(--card-bg); border: 2px solid var(--primary-color); border-radius: var(--border-radius-md); padding: 28px; margin-bottom: 35px; box-shadow: var(--shadow-glow);">
-      <h3 style="margin-top: 0; margin-bottom: 20px; color: var(--text-primary); text-align: center; font-size: 1.4rem; font-family: var(--font-display);" class="text-gradient">1RM & RPE リアルタイム計算ツール</h3>
+      <h3 style="margin-top: 0; margin-bottom: 20px; color: var(--text-primary); text-align: center; font-size: 1.4rem; font-family: var(--font-display);" class="text-gradient">推定1RM・トレーニング重量計算ツール</h3>
       
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
         <div>
           <label for="calc-weight" style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600;">使用重量 (kg)</label>
-          <input type="number" id="calc-weight" value="80" step="2.5" min="0" style="width: 100%; padding: 12px; border-radius: var(--border-radius-sm); border: 1px solid var(--card-border); background: rgba(0, 0, 0, 0.2); color: var(--text-primary); font-size: 1.1rem; font-weight: 700; text-align: center;">
+          <input type="number" id="calc-weight" value="80" step="any" min="0.1" max="10000" aria-describedby="calc-input-hint calc-input-status" style="width: 100%; padding: 12px; border-radius: var(--border-radius-sm); border: 1px solid var(--card-border); background: rgba(0, 0, 0, 0.2); color: var(--text-primary); font-size: 1.1rem; font-weight: 700; text-align: center;">
         </div>
         <div>
           <label for="calc-reps" style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600;">レップ数 (回数)</label>
@@ -566,20 +566,21 @@
         </select>
       </div>
 
+      <p id="calc-input-hint" style="font-size:0.85rem;">使用重量は0.1〜10,000kgの範囲で、実際に記録した重量・回数を入力してください。推定値は限界に近いセットを前提にした目安です。</p>
+      <p id="calc-input-status" role="status" aria-live="polite" style="font-size:0.9rem;"></p>
       <div style="background: rgba(0,0,0,0.15); border-radius: var(--border-radius-sm); padding: 20px; text-align: center; margin-bottom: 24px; border: 1px dashed var(--card-border);">
         <span style="font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 4px;">あなたの推定1RM（最大挙上重量）</span>
-        <span id="calc-1rm-result" style="font-size: 2.5rem; font-weight: 800; color: var(--accent-color); font-family: var(--font-display);">96.0 kg</span>
+        <span id="calc-1rm-result" aria-live="polite" style="font-size: 2.5rem; font-weight: 800; color: var(--accent-color); font-family: var(--font-display);">96.0 kg</span>
       </div>
 
-      <h4 style="margin-bottom: 12px; font-size: 1rem; color: var(--text-primary);">目標％・RPE別 推奨トレーニング重量目安</h4>
+      <h4 style="margin-bottom: 12px; font-size: 1rem; color: var(--text-primary);">推定1RMに対する重量・回数の例</h4>
       <div style="overflow-x: auto;">
         <table style="margin: 0; font-size: 0.85rem; width: 100%;">
           <thead>
             <tr>
               <th>目標強度</th>
-              <th>RPE目安</th>
-              <th>目標レップ数</th>
-              <th>推奨セット重量 (2.5kg単位丸め)</th>
+              <th>回数の例</th>
+              <th>計算例（2.5kg刻み）</th>
             </tr>
           </thead>
           <tbody id="calc-target-table">
@@ -588,9 +589,10 @@
         </table>
       </div>
 
+      <p style="font-size:0.85rem;">回数は一例です。RPE（主観的なきつさ）は重量の割合だけでは決まらず、実際にあと何回できそうかなどで判断します。2.5kg未満は「丸め単位未満」と表示します。器具に合う重量を選び、無理のない範囲で調整してください。</p>
       <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--card-border); text-align: center;">
         <p id="calc-cta-copy" style="font-size: 0.92rem; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">
-          推定1RM <span id="calc-cta-1rm" style="color: var(--accent-color);">96.0 kg</span> をアプリに記録して、次回の重量アップを自動化しましょう（無料・登録不要）
+          推定1RM <span id="calc-cta-1rm" style="color: var(--accent-color);">96.0 kg</span> を参考に、アプリでトレーニングを記録しましょう（無料・登録不要）
         </p>
         <div style="display: inline-flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center;">
           <a href="https://apps.apple.com/jp/app/%E3%83%88%E3%83%AC%E3%83%AA%E3%83%B3%E3%82%AF-%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%A7%E5%85%B1%E6%9C%89%E3%81%A7%E3%81%8D%E3%82%8B%E7%AD%8B%E3%83%88%E3%83%ACmemo%E3%82%A2%E3%83%97%E3%83%AA/id6776552419" target="_blank" rel="noopener noreferrer" data-cta-placement="rm_calculator_result" style="text-decoration: none; display: inline-block; transition: transform var(--transition-fast);" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
@@ -614,12 +616,26 @@
       const result1rm = document.getElementById('calc-1rm-result');
       const targetTableBody = document.getElementById('calc-target-table');
 
-      if (!weightInput || !repsInput) return;
+      const status = document.getElementById("calc-input-status");
+      const cta = document.getElementById("calc-cta-copy");
+      if (!weightInput || !repsInput || !catInput || !result1rm || !targetTableBody || !status || !cta) return;
 
       function calculate1RM() {
-        const w = parseFloat(weightInput.value) || 0;
-        const r = parseInt(repsInput.value) || 1;
+        const w = Number(weightInput.value);
+        const r = Number(repsInput.value);
         const cat = catInput.value;
+        if (!weightInput.value.trim() || !Number.isFinite(w) || w < 0.1 || w > 10000 ||
+            !Number.isInteger(r) || r < 1 || r > 12 || !['bench','squat','other'].includes(cat)) {
+          result1rm.textContent = '—';
+          status.textContent = '0.1〜10,000kgの正の重量と回数を入力してください。';
+          weightInput.setAttribute('aria-invalid','true');
+          targetTableBody.innerHTML = '<tr><td colspan="3">有効な入力をすると重量の例が表示されます。</td></tr>';
+          cta.hidden = true;
+          document.getElementById("calc-cta-1rm").textContent = "—";
+          return;
+        }
+        status.textContent = '';
+        weightInput.removeAttribute('aria-invalid');
         
         let oneRM = 0;
         if (r === 1) {
@@ -635,31 +651,30 @@
         }
 
         result1rm.textContent = oneRM.toFixed(1) + ' kg';
-        const cta1rm = document.getElementById('calc-cta-1rm');
-        if (cta1rm) cta1rm.textContent = oneRM.toFixed(1) + ' kg';
+        cta.hidden = false;
+        document.getElementById("calc-cta-1rm").textContent = oneRM.toFixed(1) + " kg";
         updateTable(oneRM);
       }
 
       function roundTo2_5(val) {
-        return (Math.round(val / 2.5) * 2.5).toFixed(1);
+        return val < 2.5 ? "丸め単位未満" : (Math.round(val / 2.5) * 2.5).toFixed(1) + " kg";
       }
 
       function updateTable(oneRM) {
         const intensities = [
-          { pct: 90, rpe: '9.0 - 9.5', reps: '2 - 3', purpose: '筋力向上' },
-          { pct: 85, rpe: '8.5 - 9.0', reps: '5', purpose: '筋肥大＆ストレングス' },
-          { pct: 80, rpe: '8.0', reps: '8', purpose: '筋肥大（中強度）' },
-          { pct: 75, rpe: '7.5', reps: '10', purpose: '筋肥大（ボリューム）' },
-          { pct: 70, rpe: '7.0', reps: '12', purpose: '筋肥大＆持久力' }
+          { pct: 90, reps: '2 - 3', purpose: '筋力向上' },
+          { pct: 85, reps: '5', purpose: '筋肥大＆ストレングス' },
+          { pct: 80, reps: '8', purpose: '筋肥大（中強度）' },
+          { pct: 75, reps: '10', purpose: '筋肥大（ボリューム）' },
+          { pct: 70, reps: '12', purpose: '筋肥大＆持久力' }
         ];
 
         targetTableBody.innerHTML = intensities.map(item => {
           const w = roundTo2_5(oneRM * (item.pct / 100));
           return `<tr>
             <td style="font-weight: 700; color: var(--text-primary);">${item.pct}%</td>
-            <td>${item.rpe}</td>
             <td>${item.reps} 回</td>
-            <td style="font-weight: 700; color: var(--accent-color); font-size: 1rem;">${w} kg</td>
+            <td style="font-weight: 700; color: var(--accent-color); font-size: 1rem;">${w}</td>
           </tr>`;
         }).join('');
       }
