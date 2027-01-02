@@ -119,12 +119,13 @@ PAGES = [
         "slug": "vocab-eiken3.html",
         "short_title": "英検3級向け 英単語",
         "badge": "英検3級の自主学習",
-        "desc": "英検3級を目指す方向けの意見、身近な社会、環境、説明に役立つ英単語を例文・音声・4択で練習。公式単語一覧ではありません。",
+        "desc": "英検3級向け英単語60語を無料で練習。日本語の意味・例文・音声・赤シート、短文穴埋め6問（解説・復習付き）と5問のミニテスト。独自の練習用リストです。",
         "summary": "自分の意見や理由を表す動詞、身近な社会や環境の語を練習します。例文を読み、単語の意味だけでなく文の中の使われ方を確認しましょう。英検3級向けの自主学習リストであり、公式の出題範囲ではありません。",
         "share_id": None,
         "json_file": "eiken3.json",
         "custom": True,
-        "title": "英検3級向け 英単語一覧（練習用・例文・音声）",
+        "title": "英検3級向け 英単語一覧（60語・例文・穴埋めテスト）",
+        "interactive_context": True,
         "keywords": "英検3級向け 英単語一覧,例文,英単語,暗記無双"
     },
     {
@@ -330,6 +331,35 @@ COMMON_HEAD_STYLES = """
 """
 
 
+def interactive_context_html(questions):
+    cards = []
+    for n, q in enumerate(questions, 1):
+        key = q["choices"].index(q["answer"])
+        options = "".join(f'<li lang="en">{html.escape(c)}</li>' for c in q["choices"])
+        buttons = "".join(f'<button type="button" class="choice-btn" lang="en" data-cq-choice="{i}">{html.escape(c)}</button>' for i, c in enumerate(q["choices"]))
+        cards.append(f'''<article data-cq-question data-key="{key}" style="border-top:1px solid #e2e8f0;padding:14px 0;">
+          <h3 data-cq-prompt tabindex="-1" lang="en" style="font-size:17px;margin:0 0 10px;">Q{n}. {html.escape(q["prompt"])}</h3>
+          <ol data-cq-static type="A" style="padding-left:28px;">{options}</ol>
+          <div data-cq-options hidden>{buttons}</div>
+          <p data-cq-feedback role="status" tabindex="-1" style="font-weight:800;"></p>
+          <details data-cq-answer style="margin:12px 0;"><summary style="cursor:pointer;font-weight:700;color:#4338ca;">答え・解説を見る</summary>
+            <p lang="en" style="font-weight:800;color:#4338ca;">{html.escape(q["prompt"].replace("___", q["answer"]))}</p>
+            <p>{html.escape(q["translation"])}</p><p>{html.escape(q["explanation"])}</p>
+          </details>
+          <button data-cq-next type="button" class="pill-btn" hidden>{"結果を見る" if n == len(questions) else "次の問題 →"}</button>
+        </article>''')
+    return f'''<section class="quiz-box" id="context-choices" data-context-quiz aria-labelledby="context-choices-heading" style="scroll-margin-top:90px;">
+      <h2 id="context-choices-heading" style="font-size:18px;margin:0 0 8px;">英検3級の単語を例文で確認｜短文穴埋め（{len(questions)}問）</h2>
+      <p style="font-size:14px;margin:0 0 12px;">空欄に入る最も自然な語を選びましょう。日本語訳と理由を確認してから次へ進めます。独自の練習問題で、英検の公式問題・合否判定ではありません。<a href="https://www.eiken.or.jp/eiken/exam/grade_3/solutions.html" target="_blank" rel="noopener noreferrer">公式の試験内容</a></p>
+      <p data-cq-progress hidden style="font-weight:800;color:#4338ca;" aria-live="polite"></p>
+      {"".join(cards)}
+      <div data-cq-result hidden><h3 data-cq-score tabindex="-1" style="font-size:20px;margin:12px 0;"></h3>
+        <h4>間違えた問題の復習</h4><p data-cq-perfect hidden>全問正解です！ 次は一覧で別の単語を復習しましょう。</p><ol data-cq-review style="padding-left:22px;"></ol>
+        <div class="controls"><button type="button" class="pill-btn" data-cq-retry>もう一度</button><a class="pill-btn" href="#wordGrid">単語一覧で復習 ↓</a></div>
+      </div>
+    </section>'''
+
+
 def build_detail_page(cfg: dict) -> dict:
     data = json.loads(((CUSTOM_DIR if cfg.get("custom") else PRESETS_DIR) / cfg["json_file"]).read_text(encoding="utf-8"))
     words = [w for w in data.get("words", []) if w.get("word") and w.get("meaning")]
@@ -337,7 +367,7 @@ def build_detail_page(cfg: dict) -> dict:
     canonical = f"{SITE_ORIGIN}/{cfg['slug']}"
     has_preset = bool(cfg.get("share_id"))
     share_url = f"{SITE_ORIGIN}/s/{cfg['share_id']}" if has_preset else "#wordGrid"
-    hero_cta = f"📲 全{count}語を「暗記無双」に取り込む" if has_preset else "英単語を選んで取り込む ↓"
+    hero_cta = f"📲 全{count}語を「暗記無双」に取り込む" if has_preset else (f"{count}語の単語一覧・選択取込 ↓" if cfg.get("interactive_context") else "英単語を選んで取り込む ↓")
     quiz_cta = f"📲 全{count}語を取り込む" if has_preset else "一覧で復習・単語を選ぶ ↓"
 
     item_list_elements = [
@@ -414,7 +444,9 @@ def build_detail_page(cfg: dict) -> dict:
     # Original context questions: an explicit answer reveal; study use, not an official exam.
     context_questions = data.get("context_questions", [])
     context_html = ""
-    if context_questions:
+    if context_questions and cfg.get("interactive_context"):
+        context_html = interactive_context_html(context_questions)
+    elif context_questions:
         questions = []
         for n, q in enumerate(context_questions, 1):
             choices = "".join(f'<li lang="en">{html.escape(c)}</li>' for c in q["choices"])
@@ -422,6 +454,10 @@ def build_detail_page(cfg: dict) -> dict:
             explanation = html.escape(q["explanation"])
             questions.append(f'<div style="border-top:1px solid #e2e8f0;padding:14px 0;"><strong lang="en">Q{n}. {html.escape(q["prompt"])}</strong><ol type="A" style="margin:8px 0 12px;padding-left:28px;">{choices}</ol><details><summary style="cursor:pointer;font-weight:700;color:#4338ca;">答え・解説を確認</summary><p lang="en" style="color:#4338ca;font-weight:700;margin:8px 0;">{correct}</p><p style="margin:0;">{explanation}</p></details></div>')
         context_html = f'<section class="panel" aria-labelledby="context-choices"><h2 id="context-choices" style="font-size:17px;margin:0 0 6px;">文脈4択の練習（{len(context_questions)}問）</h2><p style="font-size:14px;margin:0 0 12px;">空欄に入る最も自然な語を選び、答えと日本語の解説を確認してください。独自の練習問題であり、実際の英検の問題ではありません。</p>{"".join(questions)}</section>'
+    context_before = "    " + context_html + "\n" if cfg.get("interactive_context") else ""
+    context_after = "" if cfg.get("interactive_context") else context_html
+    context_script = '  <script defer src="assets/js/vocab-context-quiz.js"></script>\n' if cfg.get("interactive_context") else ""
+    context_nav = '        <a class="btn btn-ghost" href="#context-choices">短文穴埋め6問を始める ↓</a>\n' if cfg.get("interactive_context") else ""
     grade_links = ''
     if cfg['slug'] in ('vocab-junior-high.html', 'vocab-eiken3.html'):
         grade_links = '<section class="panel" aria-labelledby="grade-review"><h2 id="grade-review" style="font-size:17px;margin:0 0 8px;">学年別の英単語・例文練習</h2><p style="font-size:14px;">目的に合わせて、一覧と文脈の穴埋め問題で復習できます。</p><div class="controls"><a class="pill-btn" href="vocab-junior-high-1.html">中学1年生向け</a><a class="pill-btn" href="vocab-junior-high-2.html">中学2年生向け</a><a class="pill-btn" href="vocab-junior-high-3.html">中学3年生向け</a></div></section>'
@@ -455,7 +491,7 @@ def build_detail_page(cfg: dict) -> dict:
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2KWG97NY59"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-2KWG97NY59');</script>
   <script defer src="assets/js/home.js"></script>
-  <script type="application/ld+json">{json_ld}</script>
+{context_script}  <script type="application/ld+json">{json_ld}</script>
   {COMMON_HEAD_STYLES}
 </head>
 <body>
@@ -477,12 +513,12 @@ def build_detail_page(cfg: dict) -> dict:
       <h1>{html.escape(cfg['short_title'])} 一覧</h1>
       <p>{html.escape(cfg['summary'])}</p>
       <div class="cta-row">
-        <a class="btn btn-white" href="{share_url}">{hero_cta}</a>
+{context_nav}        <a class="btn btn-white" href="{share_url}">{hero_cta}</a>
         <a class="btn btn-ghost" href="{APP_STORE_URL}" target="_blank" rel="noopener">App Store で無料ダウンロード</a>
       </div>
     </section>
 
-    {grade_links}
+{context_before}    {grade_links}
     <section class="quiz-box" id="mini-quiz-section">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="font-size:15px;color:#312e81;">⚡️ この単語帳から5問ミニテスト</strong>
@@ -492,7 +528,7 @@ def build_detail_page(cfg: dict) -> dict:
     </section>
 
     {practice_html}
-    {context_html}
+    {context_after}
 
     <section class="panel">
       <div class="controls">
@@ -717,7 +753,7 @@ def build_hub_page(items: list):
           <p style="margin:0;font-size:13px;color:#475569;">{html.escape(it['desc'])}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="{it['slug']}">一覧・テストを見る</a>
+          <a class="btn" style="background:#eef2ff;color:#4338ca;padding:9px 12px;font-size:12.5px;" href="{it['slug']}">{html.escape(it['short_title'])} 一覧・テスト</a>
           <a class="btn" style="background:#4f46e5;color:#fff;padding:9px 12px;font-size:12.5px;" href="{card_import_url(it)}">{card_import_label(it)}</a>
         </div>
       </div>"""
