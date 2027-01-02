@@ -43,43 +43,6 @@
         "price": "0.00",
         "priceCurrency": "JPY"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "なぜ滞空時間から垂直跳びの高さが正確にわかるのですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "地上でジャンプした物体は足が床から離れた瞬間に重力（9.81m/s²）のみの影響を受けます。放物運動の物理法則により滞空時間（t）が決まれば、最高到達高度は h = 1/8 * g * t² で一意に算出されます。これはバイオメカニクスの学術研究でも妥当性が実証された国際標準の測定手法です。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "iPhoneのスローモーション撮影（240fps）で撮るにはどうすればいいですか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "iPhone標準の「カメラ」アプリを開き、「スロー」モードを選択します。画面右上の表示が「HD・240」になっていることを確認して撮影してください。1秒に240コマ撮影できるため、約0.004秒単位の圧倒的な高精度でコマ送り解析が可能です。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "一人だけでも測定できますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "はい。スマホスタンドや地面・壁にiPhoneを固定して動画を録画し、カメラの前でジャンプやスプリントを行ってください。撮影後にアプリで離地・着地フレームを指定して簡単に測定できます。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "アプリの利用料金や月額課金はありますか？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "タイム測定、垂直跳び算出、AI骨格表示、2画面比較などの主要機能は完全無料でご利用いただけます。App Storeからどなたでもすぐにダウンロードしてお使いいただけます。"
-          }
-        }
-      ]
     }
   ]
 }</script>
@@ -489,8 +452,8 @@
         「formX」は、スポーツやトレーニングの動作解析に特化した多機能ビデオ分析アプリです（App Storeでの登録名：タイム測定 - 垂直跳び測定）。
       </p>
 
-      <h3>① 動画からタイム・垂直跳びの精密測定</h3>
-      <p>iPhoneで撮影した動画から、離地（テイクオフ）と着地（ランディング）のフレームを1コマずつ確認して指定するだけで、ミリ秒単位の滞空時間と物理計算による正確な垂直跳びの高さを自動算出します。</p>
+      <h3>① 動画からタイム・垂直跳びを測定</h3>
+      <p>iPhoneで撮影した動画から、離地（テイクオフ）と着地（ランディング）のフレームを1コマずつ確認して指定するだけで、滞空時間を求め、物理式で跳躍高を推定します。</p>
 
       <h3>② 骨格表示による動作解析（スケルトン表示）</h3>
       <p>AIが動画内の人物の関節・骨格を自動検出し、線画オーバーレイで可視化します。ジャンプの溜め動作、膝の角度、踏み込み時の重心移動、腕の振り上げタイミングなどを科学的に分析できます。</p>
@@ -505,7 +468,7 @@
     <article class="guide-card">
       <h2 id="section-2">2. 垂直跳びの測定方法（チュートリアル＆計算の仕組み）</h2>
       <p>
-        動画から離地・着地フレームを指定して、滞空時間から正確に垂直跳びの高さを算出する方法を解説します。
+        動画から離地・着地フレームを指定して、滞空時間から垂直跳びの高さを推定する方法を解説します。
       </p>
       
       <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin-top: 24px; margin-bottom: 24px; border-radius: 12px; box-shadow: var(--shadow-md);">
@@ -514,7 +477,7 @@
 
       <h3>垂直跳び算出の物理計算式</h3>
       <p>
-        本アプリでは、地球上の重力加速度（\(g = 9.81\text{m/s}^2\)）をもとに、放物運動の物理公式から跳躍高（\(h\)）を厳密に逆算しています。
+        本アプリでは、地球上の重力加速度（\(g = 9.81\text{m/s}^2\)）をもとに、離地時と着地時の重心の高さが同じという仮定で、重心の上昇幅（\(h\)）を推定しています。
       </p>
       <div style="background: rgba(var(--primary-rgb), 0.05); border: 1px dashed var(--primary-color); border-radius: var(--border-radius-sm); padding: 16px; margin: 16px 0; text-align: center;">
         <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">跳躍高の計算式</span>
@@ -522,15 +485,15 @@
         <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-top: 6px;">（t: 離地から着地までの滞空時間 / g: 重力加速度 9.81m/s²）</span>
       </div>
       <p>
-        壁にチョークをつけて測る従来の方法と異なり、「手の伸ばし具合による誤差」や「壁にぶつかるリスク」が一切なく、スマホ1台で誰でも安全かつ客観的に真のジャンプ力を記録できます。
+        壁タッチ法とは異なり指先の位置を使わずに推定できます。ただし着地姿勢、離地・着地フレームの選択、撮影条件で値が変わります。同じ条件で比較し、安全な着地を優先してください。
       </p>
 
       <!-- Link to Average Guide -->
       <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--border-radius-md); padding: 20px; margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
         <div>
           <span style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700;">関連記事</span>
-          <h4 style="margin: 4px 0; font-size: 1.05rem;">年代別・男女別の垂直跳び平均値まとめ</h4>
-          <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">中学生・高校生・大人の平均データと、ジャンプ力を伸ばす筋トレメニューを解説。</p>
+          <h4 style="margin: 4px 0; font-size: 1.05rem;">垂直跳びの平均値と測り方</h4>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">中学生・高校生・大学生の研究例と、全国平均・測定法の注意点。</p>
         </div>
         <a href="vertical-jump-average.html" class="btn btn-secondary" style="font-size: 0.85rem; white-space: nowrap;">
           平均値ガイドを見る &rarr;
@@ -549,11 +512,11 @@
       <ul>
         <li><strong>トリプル・エクステンション（三関節伸展）</strong>: テイクオフの瞬間、股関節・膝関節・足関節が一直線に力強く伸びているか。エネルギー伝達のロスを防ぐための必須条件です。</li>
         <li><strong>踏み込み時の膝角度（SSCの最適化）</strong>: 膝が深すぎず（約90〜100度）、筋肉の弾性反発（ストレッチ・ショートニング・サイクル）を活かせる角度で沈み込めているか。</li>
-        <li><strong>体幹の前傾角と腕の振り上げ</strong>: 脚の伸展と腕の振り上げのタイミングが同期しているか。腕の反動（アームスイング）だけで跳躍高は約10〜15%向上することが証明されています。</li>
+        <li><strong>体幹の前傾角と腕の振り上げ</strong>: 脚の伸展と腕の振り上げのタイミングが同期しているか。腕振りが跳躍高に影響することが報告されています。効果には個人差があります。</li>
       </ul>
 
       <h3>フレームレート（fps）と測定精度の科学的関係</h3>
-      <p>動画測定の精度は、カメラの撮影フレームレート（1秒あたりのコマ数）に直接依存します。Balsalobre-Fernándezら（2015）の研究でも、高速度カメラによるフライトタイム測定は接触マット（フォースプレート）と同等の極めて高い妥当性（r = 0.995）を持つことが実証されています。</p>
+      <p>フレームレートが高いほど、離地・着地を細かい時間刻みで確認できます。Balsalobre-Fernándezら（2015）は別のアプリMy Jumpを検証した研究で、formXの精度を検証したものではありません。着地姿勢による影響も<a href="https://www.mdpi.com/2076-3417/10/3/776" target="_blank" rel="noopener noreferrer">Yamashitaら（2020）</a>が報告しています。</p>
 
       <div style="overflow-x: auto; margin: 20px 0;">
         <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; background: rgba(0,0,0,0.02);">
@@ -561,33 +524,33 @@
             <tr style="border-bottom: 2px solid var(--card-border); text-align: left;">
               <th style="padding: 10px;">フレームレート</th>
               <th style="padding: 10px;">1フレームの時間</th>
-              <th style="padding: 10px;">滞空時間の測定分解能</th>
-              <th style="padding: 10px;">垂直跳び測定の理論誤差</th>
+              <th style="padding: 10px;">時間刻みの例</th>
+              <th style="padding: 10px;">0.60秒より1コマ長い場合の推定高の変化</th>
             </tr>
           </thead>
           <tbody>
             <tr style="border-bottom: 1px solid var(--card-border);">
               <td style="padding: 10px;">30 fps（標準動画）</td>
               <td style="padding: 10px;">約 33.3 ms</td>
-              <td style="padding: 10px;">± 33.3 ms</td>
-              <td style="padding: 10px;">約 ± 2.5〜4.0 cm</td>
+              <td style="padding: 10px;">1コマ（33.3 ms）</td>
+              <td style="padding: 10px;">約 +5.0 cm</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--card-border);">
               <td style="padding: 10px;">60 fps（なめらか動画）</td>
               <td style="padding: 10px;">約 16.7 ms</td>
-              <td style="padding: 10px;">± 16.7 ms</td>
-              <td style="padding: 10px;">約 ± 1.2〜2.0 cm</td>
+              <td style="padding: 10px;">1コマ（16.7 ms）</td>
+              <td style="padding: 10px;">約 +2.5 cm</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--card-border); background: rgba(var(--primary-rgb), 0.05); font-weight: 600;">
               <td style="padding: 10px; color: var(--primary-color);">240 fps（iPhoneスロー）</td>
-              <td style="padding: 10px; color: var(--primary-color);">約 4.16 ms</td>
-              <td style="padding: 10px; color: var(--primary-color);">± 4.16 ms</td>
-              <td style="padding: 10px; color: var(--primary-color);">約 ± 0.3〜0.5 cm（ミリ単位）</td>
+              <td style="padding: 10px; color: var(--primary-color);">約 4.17 ms</td>
+              <td style="padding: 10px; color: var(--primary-color);">1コマ（4.17 ms）</td>
+              <td style="padding: 10px; color: var(--primary-color);">約 +0.6 cm</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size: 0.85rem; color: var(--text-secondary);">※iPhoneの「スロー」モード（240fps）で撮影することで、プロ用計測マットに匹敵するミリ単位の測定精度を実現できます。</p>
+      <p style="font-size: 0.85rem; color: var(--text-secondary);">※この表は h = gt²/8 による計算例であり、測定誤差やformXの精度保証ではありません。姿勢やフレーム選択も推定値に影響します。</p>
     </article>
 
     <article class="guide-card">
@@ -603,13 +566,13 @@
       <div style="background: rgba(0, 0, 0, 0.03); border: 1px solid var(--card-border); border-radius: var(--border-radius-sm); padding: 18px; font-size: 0.85rem; line-height: 1.8;">
         <ul style="margin: 0; padding-left: 20px;">
           <li style="margin-bottom: 8px;">
-            <strong>Balsalobre-Fernández, C., et al. (2015).</strong> The validity and reliability of an iPhone app for measuring vertical jump countermovement jump. <em>Journal of Sports Sciences</em>, 33(15), 1574-1579. <a href="https://pubmed.ncbi.nlm.nih.gov/25562725/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color);">[PubMed: 25562725]</a>
+            <strong>Balsalobre-Fernández, C., et al. (2015).</strong> The validity and reliability of an iPhone app for measuring vertical jump performance. <em>Journal of Sports Sciences</em>, 33(15), 1574-1579. <a href="https://pubmed.ncbi.nlm.nih.gov/25555023/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color);">[PubMed: 25555023]</a>
           </li>
           <li style="margin-bottom: 8px;">
             <strong>Bosco, C., Luhtanen, P., & Komi, P. V. (1983).</strong> A simple method for measurement of mechanical power in jumping. <em>Eur J Appl Physiol</em>, 50(2), 273-282. <a href="https://pubmed.ncbi.nlm.nih.gov/6684033/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color);">[PubMed: 6684033]</a>
           </li>
           <li>
-            <strong>Lees, A., Vanrenterghem, J., & De Clercq, D. (2004).</strong> The biomechanics of jumping. <em>Journal of Sports Sciences</em>, 22(8), 759-775. <a href="https://pubmed.ncbi.nlm.nih.gov/15370487/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color);">[PubMed: 15370487]</a>
+            <strong>Lees, A., Vanrenterghem, J., & De Clercq, D. (2004).</strong> Understanding how an arm swing enhances performance in the vertical jump. <em>Journal of Biomechanics</em>, 37(12), 1929-1940. <a href="https://pubmed.ncbi.nlm.nih.gov/15519601/" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color);">[PubMed: 15519601]</a>
           </li>
         </ul>
       </div>
@@ -619,7 +582,7 @@
     <article class="guide-card">
       <h2 id="section-5">5. 従来測定器との徹底比較（手動ストップウォッチ・光電管・マットとの違い）</h2>
       <p>
-        タイム測定やジャンプ力測定には様々な器具が存在しますが、formXは「スマホ1台で手軽に、かつプロ用機材レベルの精密データとフォーム映像を同時に取得できる」点で決定的な優位性を持っています。
+        タイム測定やジャンプ力測定には様々な器具が存在しますが、formXはスマホ1台で測定値の推定とフォーム映像を同時に確認できる方法です。目的に応じて測定器を選びましょう。
       </p>
 
       <div style="overflow-x: auto; margin: 24px 0;">
@@ -627,7 +590,7 @@
           <thead>
             <tr style="border-bottom: 2px solid var(--card-border); background: rgba(0,0,0,0.03);">
               <th style="padding: 12px 14px;">測定方法</th>
-              <th style="padding: 12px 14px;">測定精度・誤差</th>
+              <th style="padding: 12px 14px;">測定上の注意点</th>
               <th style="padding: 12px 14px;">導入費用</th>
               <th style="padding: 12px 14px;">フォーム分析</th>
               <th style="padding: 12px 14px;">手軽さ・一人測定</th>
@@ -636,35 +599,35 @@
           <tbody>
             <tr style="border-bottom: 1px solid var(--card-border); background: rgba(var(--primary-rgb), 0.06); font-weight: 600;">
               <td style="padding: 12px 14px; color: var(--primary-color);">📱 formX（動画解析）</td>
-              <td style="padding: 12px 14px; color: var(--primary-color);">±0.004秒 / ±0.3cm（240fps時）</td>
+              <td style="padding: 12px 14px; color: var(--primary-color);">240fpsで1コマ約4.17ms（精度とは別）</td>
               <td style="padding: 12px 14px; color: var(--primary-color);">無料（iOSアプリ）</td>
               <td style="padding: 12px 14px; color: var(--primary-color);">◎ AI骨格＋2動画比較</td>
               <td style="padding: 12px 14px; color: var(--primary-color);">◎ スマホ1台・一人でOK</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--card-border);">
               <td style="padding: 12px 14px;">⏱️ 手動ストップウォッチ</td>
-              <td style="padding: 12px 14px;">±0.2〜0.3秒（人の反応遅れ）</td>
+              <td style="padding: 12px 14px;">計測者の反応遅れ</td>
               <td style="padding: 12px 14px;">数千円</td>
               <td style="padding: 12px 14px;">× 数値のみ（映像なし）</td>
               <td style="padding: 12px 14px;">× 計測者が必要</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--card-border);">
               <td style="padding: 12px 14px;">📡 光電管タイマー</td>
-              <td style="padding: 12px 14px;">±0.001〜0.01秒</td>
+              <td style="padding: 12px 14px;">機器と設置条件による</td>
               <td style="padding: 12px 14px;">15万〜50万円以上</td>
               <td style="padding: 12px 14px;">× 数値のみ</td>
               <td style="padding: 12px 14px;">△ 設置・運搬に手間</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--card-border);">
               <td style="padding: 12px 14px;">🧱 壁チョーク（垂直跳び）</td>
-              <td style="padding: 12px 14px;">±3〜6cm（手の伸ばし誤差大）</td>
+              <td style="padding: 12px 14px;">指先の伸ばし方やタッチ位置</td>
               <td style="padding: 12px 14px;">数百円</td>
               <td style="padding: 12px 14px;">× なし（壁衝突リスク）</td>
               <td style="padding: 12px 14px;">△ 指標塗り直しが必要</td>
             </tr>
             <tr>
               <td style="padding: 12px 14px;">🦶 ジャンプマット（接地センサー）</td>
-              <td style="padding: 12px 14px;">±0.5〜1.0cm</td>
+              <td style="padding: 12px 14px;">機器・離地と着地姿勢による</td>
               <td style="padding: 12px 14px;">10万〜40万円</td>
               <td style="padding: 12px 14px;">× 滞空時間数値のみ</td>
               <td style="padding: 12px 14px;">△ マット上への正確な着地必須</td>
@@ -674,8 +637,8 @@
       </div>
 
       <div class="highlight-box">
-        <strong>💡 手動ストップウォッチ最大の弱点「反応遅れ」をゼロに</strong><br>
-        人間が目視でスタートを見て指でストップウォッチを押すまでには、生理学的に平均約0.15〜0.25秒の反応遅延が生じます。formXなら、撮影動画のコマ送り（フレーム単位）で「足が地面を離れた瞬間」「ゴールラインを切った瞬間」をピンポイント指定できるため、人間の反応遅延による誤差が完全に排除されます。
+        <strong>💡 手動ストップウォッチ最大の弱点「反応遅れ」に左右されにくく</strong><br>
+        手動ストップウォッチでは計測者の反応時間が測定値に影響します。formXなら、撮影動画のコマ送り（フレーム単位）で「足が地面を離れた瞬間」「ゴールラインを切った瞬間」をピンポイント指定できるため、手押しの反応遅れは直接生じませんが、フレーム選択などの誤差は残ります。
       </div>
     </article>
 
@@ -696,7 +659,7 @@
             <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-primary);">陸上短距離・スプリント・球技の走力</h3>
           </div>
           <ul style="padding-left: 18px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px;">
-            <li><strong>30m/50mダッシュの精密計測</strong>: 1コマ単位でスタートの飛び出しからゴール通過を計測。</li>
+            <li><strong>30m/50mダッシュの動画計測</strong>: 1コマ単位でスタートの飛び出しからゴール通過を計測。</li>
             <li><strong>スタート姿勢の前傾角チェック</strong>: AI骨格表示でクラウチングスタート時の頭・腰・足の直線性を確認。</li>
             <li><strong>接地時間とストライドの比較</strong>: 2画面で自己ベスト時と現在の動画を並べてピッチの差を分析。</li>
           </ul>
@@ -709,7 +672,7 @@
             <h3 style="margin: 0; font-size: 1.15rem; color: var(--text-primary);">バレーボール・バスケットボール</h3>
           </div>
           <ul style="padding-left: 18px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px;">
-            <li><strong>最高到達点・ダンク・ブロックのジャンプ高</strong>: 滞空時間から真の垂直跳びをミリ単位で算出。</li>
+            <li><strong>最高到達点・ダンク・ブロックのジャンプ高</strong>: 滞空時間から跳躍高を推定し、同条件の記録を比較。最高到達点は別途測定。</li>
             <li><strong>助走からのステップ動作（ブロック＆スパイク）</strong>: 踏み込みのタメ、腕のバックスイングの振り上げタイミングを可視化。</li>
             <li><strong>SSC（伸張-短縮サイクル）の向上度合い</strong>: 反動ジャンプ（CMJ）とノーハンドジャンプの差を比較。</li>
           </ul>
@@ -724,7 +687,7 @@
           <ul style="padding-left: 18px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px;">
             <li><strong>ピッチングフォームの軸足のタメ</strong>: 軸足の膝の割れ、腰の回転、リリースポイントの高さを骨格線画でチェック。</li>
             <li><strong>バッティング・ゴルフスイングの並列比較</strong>: お手本プロ選手のスイング動画と自分のスイングをインパクトで同期再生。</li>
-            <li><strong>ベースランニング・盗塁のタイム計測</strong>: リードから次塁到達までの初動タイムを正確に測定。</li>
+            <li><strong>ベースランニング・盗塁のタイム計測</strong>: リードから次塁到達までのタイムをフレーム指定で測定。</li>
           </ul>
         </div>
 
@@ -762,16 +725,16 @@
       
       <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 24px;">
         <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--border-radius-sm); padding: 18px 22px;">
-          <h4 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--primary-color);">Q. なぜ滞空時間から垂直跳びの高さが正確にわかるのですか？</h4>
+          <h4 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--primary-color);">Q. 滞空時間から垂直跳びの高さをどう推定するのですか？</h4>
           <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
-            地上でジャンプした物体は、足が床から離れた瞬間に重力（\(9.81\text{m/s}^2\)）のみの影響を受けます。放物運動の物理法則により「滞空時間（\(t\)）」が決まれば、最高到達高度は \(h = \frac{1}{8} g t^2\) で一意に算出されます。これはバイオメカニクスの学術研究（Bosco et al., 1983; Balsalobre-Fernández et al., 2015）でも妥当性が証明された国際標準の測定手法です。
+            離地時と着地時の重心の高さが同じと仮定すると、滞空時間 t と重力加速度 g から h = gt²/8 で重心の上昇幅を推定できます。着地姿勢やフレームの指定で変わるため、同じ条件で比較する目安として使います。
           </p>
         </div>
 
         <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--border-radius-sm); padding: 18px 22px;">
           <h4 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--primary-color);">Q. iPhoneのスローモーション撮影（240fps）で撮るにはどうすればいいですか？</h4>
           <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
-            iPhone標準の「カメラ」アプリを開き、シャッターボタン上をスワイプして「スロー」モードを選択するだけです。画面右上の解像度・フレームレート表示が「HD・240」になっていることをご確認ください。240fps（1秒に240コマ）で撮影すると、約0.004秒単位の圧倒的な高精度でコマ送り解析ができます。
+            iPhone標準の「カメラ」アプリを開き、シャッターボタン上をスワイプして「スロー」モードを選択するだけです。画面右上の解像度・フレームレート表示が「HD・240」になっていることをご確認ください。240fps（1秒に240コマ）で撮影すると、1コマ約4.17ミリ秒でコマ送りできます。これは撮影間隔であり、測定精度の保証ではありません。
           </p>
         </div>
 
@@ -803,10 +766,10 @@
       <div style="display: flex; justify-content: center; margin-bottom: 16px;">
         <img src="vertical_jump_icon_new.png" alt="formX アイコン" style="width: 72px; height: 72px; border-radius: 18px; box-shadow: var(--shadow-md);">
       </div>
-      <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--text-primary); margin-bottom: 8px;">スマホ1台で、プロ級の動作解析を体験しよう</h3>
+      <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--text-primary); margin-bottom: 8px;">スマホ1台で、動画から動作を比較しよう</h3>
       <p style="color: var(--text-secondary); font-size: 1rem; max-width: 620px; margin: 0 auto 24px; line-height: 1.7;">
-        高額な測定器やストップウォッチの手押し誤差はもう必要ありません。<br>
-        0.01秒単位のタイム測定、滞空時間からの垂直跳び自動算出、AI骨格表示、2画面比較まで今すぐ無料で使えます。
+        撮影した動画を見返しながら、離地・着地やスタート・ゴールを確認できます。<br>
+        フレーム単位のタイム測定、滞空時間からの垂直跳び自動算出、AI骨格表示、2画面比較まで今すぐ無料で使えます。
       </p>
       <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; align-items: center;">
         <a href="https://apps.apple.com/jp/app/%E3%82%BF%E3%82%A4%E3%83%A0%E6%B8%AC%E5%AE%9A-%E5%9E%82%E7%9B%B4%E8%B7%B3%E3%81%B3%E6%B8%AC%E5%AE%9A/id6759228838" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; padding: 13px 26px; border-radius: var(--border-radius-full); text-decoration: none; font-weight: 700; box-shadow: 0 4px 14px rgba(var(--primary-rgb), 0.35);">
